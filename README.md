@@ -109,6 +109,13 @@ Do not publish port 8000. On **adler**, Nginx should proxy `https://ai.adler-bac
 | `POST /match/image/decide` | header `X-API-Key` | OpenAI verifier JSON → `match` or `uncertain` |
 | `POST /embeddings/text` | header `X-API-Key` | multilingual text → normalized embedding(s) |
 | `POST /similarity/text` | header `X-API-Key` | query text + candidate vectors → cosine Top-K |
+| `POST /analyst-memory/upsert` | header `X-API-Key` | batch upsert of one RRAI analyst namespace; absent ids are kept |
+| `POST /analyst-memory/search` | header `X-API-Key` | query text + namespace → cosine Top-K from the stored index |
+| `GET /analyst-memory/status` | header `X-API-Key` | per-namespace counts, model, and open reconcile sessions |
+| `POST /analyst-memory/reconcile/begin` | header `X-API-Key` | start a staged rebuild for one namespace |
+| `POST /analyst-memory/reconcile/items` | header `X-API-Key` | stage authoritative items; not searchable yet |
+| `POST /analyst-memory/reconcile/commit` | header `X-API-Key` | swap the staged set in one transaction |
+| `POST /analyst-memory/reconcile/abort` | header `X-API-Key` | drop a staged rebuild |
 | `POST /memory/recognize` | header `X-API-Key` | Pretty recognition memory from the CRM snapshot (`current.json`) |
 | `POST /memory/similar` | header `X-API-Key` | Pretty case/handling memory from the CRM snapshot |
 | `POST /memory/reload` | header `X-API-Key` | 04:00 load of `current.json`; swaps the live index only after a full rebuild |
@@ -288,5 +295,28 @@ This writes `local/outputs/like_score_report.md`. Snapshots, ranking dumps, and 
 `POST /embeddings/text` accepts up to 64 texts and returns normalized **passage** vectors.
 
 `POST /similarity/text` encodes `query_text` with the E5 **query** prefix, then ranks caller-supplied candidate vectors (up to 5,000) by cosine Top-K. Store those candidates with `/embeddings/text` so query and passage stay in the matching E5 spaces.
+
+## Analyst memory index
+
+RRAI remains authoritative for analyst memory. This service stores the derived documents and passage vectors for retrieval. It does not decide whether an observation matches a memory, and it does not use the Pretty case snapshot (`/memory/recognize`, `/memory/similar`).
+
+Identity is `(app_key, worker_key, memory_id)`. `app_key` is `rrai`. `worker_key` is one of `reddit-analyst`, `trends-analyst`, `financial-news-analyst`, `x-analyst`, `app-store-analyst`. Namespaces are filtered before Top-K. There is no 200-item or 5,000-item cap on the stored namespace. `top_k` limits only the response (1–100).
+
+Stored text is a compact document (subject, assessment, entities, and other descriptive lines). Dates and open/closed status are metadata. The E5 encoder truncates every input at 512 tokens. Memory documents use the passage prefix. Observation search uses the query prefix. `score` is cosine similarity, not a probability.
+
+Upsert rules:
+
+- A new `memory_id` is inserted. Changed text at a higher `version` replaces the vector. The same text at a newer version, or a status/date change at the same text, updates metadata and does not re-encode.
+- Repeating the same version and text is an unchanged no-op.
+- An older version is `rejected_stale` and does not overwrite. The same version with different text is `rejected_conflict`.
+- Items missing from a batch are left in place.
+
+The index file is `ANALYST_MEMORY_INDEX_DIR/index.sqlite` (default `/home/ubuntu/analyst-memory`). A process restart loads that file. Reconcile stages rows first; search keeps the previous namespace until `commit`, which replaces the namespace in one transaction. `expected_count` must match the staged rows, so a partial upload cannot commit. Abort discards the stage. A normal upsert is not a rebuild.
+
+```bash
+python -m evaluation.analyst_memory_eval
+```
+
+That report lists neighbor memories for a small reviewed set (paraphrase, opposing evidence, same company on another development). It is a retrieval readout, not a match decision.
 
 For stable Pretty 2.0 telemetry, every candidate must have a non-empty unique `id`. Results contain explicit `rank` (1-based), `id`, and cosine `score`. Equal scores are ordered by candidate id so ranking is deterministic. `GET /health` exposes `text_embedding_model` without forcing the text encoder to load.
