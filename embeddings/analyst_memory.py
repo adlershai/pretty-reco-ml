@@ -96,6 +96,20 @@ def _parse_item(raw: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _reject_regressive_stage(staged_rows: list[sqlite3.Row], live: dict[str, sqlite3.Row]) -> None:
+    """A staged row must not roll a live memory backward or change text at the same version."""
+    for row in staged_rows:
+        current = live.get(str(row["memory_id"]))
+        if current is None:
+            continue
+        staged_version = int(row["version"])
+        live_version = int(current["version"])
+        if staged_version < live_version:
+            raise AnalystMemoryError("RECONCILE_STALE", 409)
+        if staged_version == live_version and str(row["text_hash"]) != str(current["text_hash"]):
+            raise AnalystMemoryError("RECONCILE_CONFLICT", 409)
+
+
 def _classify(existing: sqlite3.Row | None, item: dict[str, Any]) -> str:
     if existing is None:
         return "created"
@@ -593,13 +607,14 @@ class AnalystMemoryIndex:
                 str(row["memory_id"]): row
                 for row in self._conn.execute(
                     """
-                    SELECT memory_id, text_hash, embedding_model, embedding_dimension, vector
+                    SELECT memory_id, version, text_hash, embedding_model, embedding_dimension, vector
                     FROM items
                     WHERE app_key = ? AND worker_key = ?
                     """,
                     (app_key, worker_key),
                 )
             }
+            _reject_regressive_stage(staged_rows, live)
             model = self._model_name()
             encode_texts: list[str] = []
             encode_ids: list[str] = []

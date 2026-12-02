@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import threading
+from types import SimpleNamespace
 from typing import Any
 
 import numpy as np
@@ -182,6 +184,31 @@ def test_reconcile_is_atomic_and_partial_upsert_does_not_delete(tmp_path: Any) -
     assert mismatch.value.code == "RECONCILE_COUNT_MISMATCH"
     assert index.search("rrai", "reddit-analyst", "beta", top_k=5)["indexed"] == 2
 
+    advanced = index.upsert(
+        "rrai",
+        "reddit-analyst",
+        [_item("keep", 2, "Subject: Alpha signal\nAssessment: newer")],
+    )
+    assert advanced["results"][0]["action"] == "updated"
+    with pytest.raises(AnalystMemoryError) as stale_stage:
+        index.commit_reconcile(begun["reconcile_id"], 1)
+    assert stale_stage.value.code == "RECONCILE_STALE"
+    assert index.search("rrai", "reddit-analyst", "alpha signal", top_k=1)["results"][0]["version"] == 2
+    index.abort_reconcile(begun["reconcile_id"])
+
+    begun = index.begin_reconcile("rrai", "reddit-analyst")
+    index.stage_reconcile(
+        begun["reconcile_id"],
+        [_item("keep", 2, "Subject: Alpha signal\nAssessment: conflicting")],
+    )
+    with pytest.raises(AnalystMemoryError) as conflict_stage:
+        index.commit_reconcile(begun["reconcile_id"], 1)
+    assert conflict_stage.value.code == "RECONCILE_CONFLICT"
+    assert index.search("rrai", "reddit-analyst", "alpha signal", top_k=1)["results"][0]["version"] == 2
+    index.abort_reconcile(begun["reconcile_id"])
+
+    begun = index.begin_reconcile("rrai", "reddit-analyst")
+    index.stage_reconcile(begun["reconcile_id"], [_item("keep", 2, "Subject: Alpha signal\nAssessment: newer")])
     calls_before = encoder.passage_calls
     committed = index.commit_reconcile(begun["reconcile_id"], 1)
     assert committed["indexed"] == 1
@@ -263,6 +290,46 @@ class _StubRecommender:
 
     def recommend(self, model_code: str, *, limit: int = 100) -> list[dict[str, Any]]:
         return []
+
+
+def test_concurrent_first_use_shares_one_index(monkeypatch: pytest.MonkeyPatch, tmp_path: Any) -> None:
+    created: list[int] = []
+    started = threading.Event()
+    release = threading.Event()
+
+    class SlowIndex:
+        def __init__(self, _directory: str | None, encoder: Any) -> None:
+            created.append(1)
+            self.encoder = encoder
+            started.set()
+            assert release.wait(2)
+
+        def close(self) -> None:
+            return None
+
+    monkeypatch.setattr(app_module, "AnalystMemoryIndex", SlowIndex)
+    monkeypatch.setenv("ANALYST_MEMORY_INDEX_DIR", str(tmp_path))
+    request = SimpleNamespace(app=SimpleNamespace(state=SimpleNamespace(analyst_memory=None)))
+    encoder = AnalystEncoder()
+    errors: list[BaseException] = []
+
+    def open_store() -> None:
+        try:
+            app_module._analyst_memory(request, encoder)
+        except BaseException as exc:  # noqa: BLE001 - thread boundary
+            errors.append(exc)
+
+    first = threading.Thread(target=open_store)
+    second = threading.Thread(target=open_store)
+    first.start()
+    assert started.wait(2)
+    second.start()
+    release.set()
+    first.join(2)
+    second.join(2)
+    assert errors == []
+    assert created == [1]
+    assert request.app.state.analyst_memory.encoder is encoder
 
 
 def test_http_contract_and_auth(client: TestClient) -> None:

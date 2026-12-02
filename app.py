@@ -123,6 +123,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(title="pretty-reco-ml", lifespan=lifespan)
 _TEXT_ENCODER_LOCK = threading.Lock()
+_ANALYST_MEMORY_LOCK = threading.Lock()
 
 
 def _catalog(request: Request) -> CatalogIndex:
@@ -173,14 +174,25 @@ def _analyst_memory(
     encoder: TextEncoder = Depends(_text_encoder),
 ) -> AnalystMemoryIndex:
     store: AnalystMemoryIndex | None = getattr(request.app.state, "analyst_memory", None)
-    if store is None or store.encoder is not encoder:
+    if store is not None and store.encoder is encoder:
+        return store
+    with _ANALYST_MEMORY_LOCK:
+        store = getattr(request.app.state, "analyst_memory", None)
+        if store is not None and store.encoder is encoder:
+            return store
+        previous = store
         try:
             store = AnalystMemoryIndex(os.environ.get("ANALYST_MEMORY_INDEX_DIR"), encoder)
         except Exception:
             logger.exception("analyst memory index open failure")
             raise HTTPException(status_code=503, detail="analyst memory index is not available") from None
+        if previous is not None:
+            try:
+                previous.close()
+            except Exception:
+                logger.exception("analyst memory index close failure")
         request.app.state.analyst_memory = store
-    return store
+        return store
 
 
 def _analyst_memory_call(fn: Any) -> Any:

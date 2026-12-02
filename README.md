@@ -311,7 +311,7 @@ Upsert rules:
 - An older version is `rejected_stale` and does not overwrite. The same version with different text is `rejected_conflict`.
 - Items missing from a batch are left in place.
 
-The index file is `ANALYST_MEMORY_INDEX_DIR/index.sqlite` (default `/home/ubuntu/analyst-memory`). A process restart loads that file. Reconcile stages rows first; search keeps the previous namespace until `commit`, which replaces the namespace in one transaction. `expected_count` must match the staged rows, so a partial upload cannot commit. Abort discards the stage. A normal upsert is not a rebuild.
+The index file is `ANALYST_MEMORY_INDEX_DIR/index.sqlite` (default `/home/ubuntu/analyst-memory`). A process restart loads that file. One process shares a single index instance and its lock. Reconcile stages rows first; search keeps the previous namespace until `commit`, which replaces the namespace in one transaction. `expected_count` must match the staged rows, so a partial upload cannot commit. A staged version older than the live version, or the same version with different text, rejects the commit and leaves the searchable namespace unchanged. Abort discards the stage. A normal upsert is not a rebuild.
 
 ```bash
 python -m evaluation.analyst_memory_eval
