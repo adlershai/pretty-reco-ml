@@ -1,0 +1,72 @@
+{
+  "note": "Reviewed retrieval probes. Scores are cosine similarity. They are not match decisions.",
+  "namespace": { "app_key": "rrai", "worker_key": "reddit-analyst" },
+  "memories": [
+    {
+      "memory_id": "apple-services-growth",
+      "version": 3,
+      "status": "open",
+      "first_seen": "2026-11-01T00:00:00Z",
+      "last_seen": "2026-12-01T00:00:00Z",
+      "text": "Subject: Apple services demand\nAssessment: App Store and subscription commentary keeps describing firm demand.\nEntities: Apple, App Store\nDirection: up\nState: active"
+    },
+    {
+      "memory_id": "apple-services-reversal",
+      "version": 2,
+      "status": "open",
+      "first_seen": "2026-11-20T00:00:00Z",
+      "last_seen": "2026-12-02T00:00:00Z",
+      "text": "Subject: Apple services demand\nAssessment: Later posts say services spending is cooling and earlier strength is reversing.\nEntities: Apple, App Store\nDirection: down\nState: active"
+    },
+    {
+      "memory_id": "apple-supply",
+      "version": 1,
+      "status": "open",
+      "first_seen": "2026-10-01T00:00:00Z",
+      "last_seen": "2026-10-15T00:00:00Z",
+      "text": "Subject: Apple iPhone supply\nAssessment: Assembly delays are the topic, not services demand.\nEntities: Apple, Foxconn\nDirection: down\nState: active"
+    },
+    {
+      "memory_id": "microsoft-cloud",
+      "version": 4,
+      "status": "open",
+      "first_seen": "2026-09-01T00:00:00Z",
+      "last_seen": "2026-12-01T00:00:00Z",
+      "text": "Subject: Microsoft cloud growth\nAssessment: Azure commentary describes continued enterprise demand.\nEntities: Microsoft, Azure\nDirection: up\nState: active"
+    },
+    {
+      "memory_id": "apple-retail-closed",
+      "version": 5,
+      "status": "closed",
+      "first_seen": "2026-01-01T00:00:00Z",
+      "last_seen": "2026-06-01T00:00:00Z",
+      "text": "Subject: Apple retail expansion\nAssessment: Store opening posts have gone quiet.\nEntities: Apple\nDirection: flat\nState: faded"
+    }
+  ],
+  "probes": [
+    {
+      "id": "paraphrase-services",
+      "kind": "paraphrase",
+      "query_text": "People keep saying Apple's subscription business still looks strong.",
+      "neighbor_note": "The services-growth memory should be near this paraphrase. Rank is not a match decision."
+    },
+    {
+      "id": "opposing-services",
+      "kind": "opposing-evidence",
+      "query_text": "New posts claim Apple services demand is now weakening after earlier optimism.",
+      "neighbor_note": "The reversal and the earlier growth memory are both about the same development and can both rank high."
+    },
+    {
+      "id": "same-company-other-development",
+      "kind": "same-company-different-development",
+      "query_text": "Foxconn is behind schedule building iPhones.",
+      "neighbor_note": "The iPhone supply memory is a different Apple development from services demand."
+    },
+    {
+      "id": "other-company",
+      "kind": "different-company",
+      "query_text": "Enterprise customers are still expanding Azure usage.",
+      "neighbor_note": "Microsoft cloud should separate from the Apple memories."
+    }
+  ]
+}

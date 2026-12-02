@@ -19,7 +19,21 @@ from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+from embeddings.analyst_memory import AnalystMemoryError, AnalystMemoryIndex
 from embeddings.contract import (
+    AnalystMemoryReconcileAbortRequest,
+    AnalystMemoryReconcileAbortResponse,
+    AnalystMemoryReconcileBeginRequest,
+    AnalystMemoryReconcileBeginResponse,
+    AnalystMemoryReconcileCommitRequest,
+    AnalystMemoryReconcileCommitResponse,
+    AnalystMemoryReconcileItemsRequest,
+    AnalystMemoryReconcileItemsResponse,
+    AnalystMemorySearchRequest,
+    AnalystMemorySearchResponse,
+    AnalystMemoryStatusResponse,
+    AnalystMemoryUpsertRequest,
+    AnalystMemoryUpsertResponse,
     CatalogRefreshResponse,
     EmbeddingsRequest,
     EmbeddingsResponse,
@@ -96,6 +110,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.recommender = RecommenderService.load()
     app.state.text_encoder = None
     app.state.pretty_memory = None
+    app.state.analyst_memory = None
     app.state.catalog = None
     app.state.load_catalog = load_catalog_index
     app.state.catalog_refresh = CatalogRefreshService(
@@ -108,6 +123,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(title="pretty-reco-ml", lifespan=lifespan)
 _TEXT_ENCODER_LOCK = threading.Lock()
+_ANALYST_MEMORY_LOCK = threading.Lock()
 
 
 def _catalog(request: Request) -> CatalogIndex:
@@ -151,6 +167,44 @@ def _text_encoder(
             raise HTTPException(status_code=503, detail="text encoder is not loaded") from None
         request.app.state.text_encoder = encoder
         return encoder
+
+
+def _analyst_memory(
+    request: Request,
+    encoder: TextEncoder = Depends(_text_encoder),
+) -> AnalystMemoryIndex:
+    store: AnalystMemoryIndex | None = getattr(request.app.state, "analyst_memory", None)
+    if store is not None and store.encoder is encoder:
+        return store
+    with _ANALYST_MEMORY_LOCK:
+        store = getattr(request.app.state, "analyst_memory", None)
+        if store is not None and store.encoder is encoder:
+            return store
+        previous = store
+        try:
+            store = AnalystMemoryIndex(os.environ.get("ANALYST_MEMORY_INDEX_DIR"), encoder)
+        except Exception:
+            logger.exception("analyst memory index open failure")
+            raise HTTPException(status_code=503, detail="analyst memory index is not available") from None
+        if previous is not None:
+            try:
+                previous.close()
+            except Exception:
+                logger.exception("analyst memory index close failure")
+        request.app.state.analyst_memory = store
+        return store
+
+
+def _analyst_memory_call(fn: Any) -> Any:
+    try:
+        return fn()
+    except AnalystMemoryError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.code) from None
+    except HTTPException:
+        raise
+    except Exception:
+        logger.exception("analyst memory failure")
+        raise HTTPException(status_code=500, detail="analyst memory failure") from None
 
 
 def _pretty_memory(
@@ -377,6 +431,80 @@ def similarity_text(
     except Exception:
         logger.exception("text similarity failure")
         raise HTTPException(status_code=500, detail="text encoder/service-level failure") from None
+
+
+@app.post("/analyst-memory/upsert", response_model=AnalystMemoryUpsertResponse)
+def analyst_memory_upsert(
+    payload: AnalystMemoryUpsertRequest,
+    store: AnalystMemoryIndex = Depends(_analyst_memory),
+) -> AnalystMemoryUpsertResponse:
+    body = _analyst_memory_call(
+        lambda: store.upsert(payload.app_key, payload.worker_key, [item.model_dump() for item in payload.items])
+    )
+    return AnalystMemoryUpsertResponse.model_validate(body)
+
+
+@app.post("/analyst-memory/search", response_model=AnalystMemorySearchResponse)
+def analyst_memory_search(
+    payload: AnalystMemorySearchRequest,
+    store: AnalystMemoryIndex = Depends(_analyst_memory),
+) -> AnalystMemorySearchResponse:
+    body = _analyst_memory_call(
+        lambda: store.search(
+            payload.app_key,
+            payload.worker_key,
+            payload.query_text,
+            payload.top_k,
+            payload.status,
+        )
+    )
+    return AnalystMemorySearchResponse.model_validate(body)
+
+
+@app.get("/analyst-memory/status", response_model=AnalystMemoryStatusResponse)
+def analyst_memory_status(
+    store: AnalystMemoryIndex = Depends(_analyst_memory),
+    app_key: str | None = Query(default=None),
+    worker_key: str | None = Query(default=None),
+) -> AnalystMemoryStatusResponse:
+    body = _analyst_memory_call(lambda: store.status(app_key, worker_key))
+    return AnalystMemoryStatusResponse.model_validate(body)
+
+
+@app.post("/analyst-memory/reconcile/begin", response_model=AnalystMemoryReconcileBeginResponse)
+def analyst_memory_reconcile_begin(
+    payload: AnalystMemoryReconcileBeginRequest,
+    store: AnalystMemoryIndex = Depends(_analyst_memory),
+) -> AnalystMemoryReconcileBeginResponse:
+    body = _analyst_memory_call(lambda: store.begin_reconcile(payload.app_key, payload.worker_key))
+    return AnalystMemoryReconcileBeginResponse.model_validate(body)
+
+
+@app.post("/analyst-memory/reconcile/items", response_model=AnalystMemoryReconcileItemsResponse)
+def analyst_memory_reconcile_items(
+    payload: AnalystMemoryReconcileItemsRequest,
+    store: AnalystMemoryIndex = Depends(_analyst_memory),
+) -> AnalystMemoryReconcileItemsResponse:
+    body = _analyst_memory_call(lambda: store.stage_reconcile(payload.reconcile_id, [item.model_dump() for item in payload.items]))
+    return AnalystMemoryReconcileItemsResponse.model_validate(body)
+
+
+@app.post("/analyst-memory/reconcile/commit", response_model=AnalystMemoryReconcileCommitResponse)
+def analyst_memory_reconcile_commit(
+    payload: AnalystMemoryReconcileCommitRequest,
+    store: AnalystMemoryIndex = Depends(_analyst_memory),
+) -> AnalystMemoryReconcileCommitResponse:
+    body = _analyst_memory_call(lambda: store.commit_reconcile(payload.reconcile_id, payload.expected_count))
+    return AnalystMemoryReconcileCommitResponse.model_validate(body)
+
+
+@app.post("/analyst-memory/reconcile/abort", response_model=AnalystMemoryReconcileAbortResponse)
+def analyst_memory_reconcile_abort(
+    payload: AnalystMemoryReconcileAbortRequest,
+    store: AnalystMemoryIndex = Depends(_analyst_memory),
+) -> AnalystMemoryReconcileAbortResponse:
+    body = _analyst_memory_call(lambda: store.abort_reconcile(payload.reconcile_id))
+    return AnalystMemoryReconcileAbortResponse.model_validate(body)
 
 
 def _catalog_refresh_service(request: Request) -> CatalogRefreshService:

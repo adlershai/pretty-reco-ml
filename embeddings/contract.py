@@ -229,3 +229,124 @@ class CatalogRefreshResponse(BaseModel):
     image_count: int = 0
     model_count: int = 0
     error: str | None = None
+
+
+class AnalystMemoryItem(BaseModel):
+    memory_id: str = Field(min_length=1, max_length=128)
+    version: int = Field(ge=1, le=1_000_000)
+    text: str = Field(min_length=1, max_length=4000)
+    status: str = Field(min_length=1, max_length=32)
+    first_seen: str | None = None
+    last_seen: str | None = None
+
+
+class AnalystMemoryUpsertRequest(BaseModel):
+    app_key: str = Field(min_length=1, max_length=64)
+    worker_key: str = Field(min_length=1, max_length=64)
+    items: list[AnalystMemoryItem] = Field(min_length=1, max_length=200)
+
+
+class AnalystMemoryUpsertResult(BaseModel):
+    memory_id: str
+    version: int
+    indexed_version: int | None = None
+    action: Literal["created", "updated", "metadata", "unchanged", "rejected_stale", "rejected_conflict"]
+    encoded: bool
+
+
+class AnalystMemoryUpsertResponse(BaseModel):
+    embedding_model: str
+    embedding_dimension: int
+    input_truncation: str = "e5_max_512_tokens"
+    results: list[AnalystMemoryUpsertResult]
+
+
+class AnalystMemorySearchRequest(BaseModel):
+    app_key: str = Field(min_length=1, max_length=64)
+    worker_key: str = Field(min_length=1, max_length=64)
+    query_text: str = Field(min_length=1)
+    top_k: int = Field(default=10, ge=1, le=100)
+    status: str | None = None
+
+
+class AnalystMemoryHit(BaseModel):
+    memory_id: str
+    version: int
+    status: str
+    rank: int = Field(ge=1)
+    score: float
+
+
+class AnalystMemorySearchResponse(BaseModel):
+    embedding_model: str
+    embedding_dimension: int
+    app_key: str
+    worker_key: str
+    indexed: int
+    searched: int
+    input_truncation: str = "e5_max_512_tokens"
+    score_kind: Literal["cosine_similarity"] = "cosine_similarity"
+    results: list[AnalystMemoryHit]
+
+
+class AnalystMemoryNamespaceStatus(BaseModel):
+    app_key: str
+    worker_key: str
+    count: int
+    by_status: dict[str, int]
+    embedding_model: str
+    embedding_dimension: int
+    model_compatible: bool
+
+
+class AnalystMemoryStatusResponse(BaseModel):
+    embedding_model: str
+    namespaces: list[AnalystMemoryNamespaceStatus]
+    open_reconciles: int
+
+
+class AnalystMemoryReconcileBeginRequest(BaseModel):
+    app_key: str = Field(min_length=1, max_length=64)
+    worker_key: str = Field(min_length=1, max_length=64)
+
+
+class AnalystMemoryReconcileBeginResponse(BaseModel):
+    reconcile_id: str
+    app_key: str
+    worker_key: str
+
+
+class AnalystMemoryReconcileItemsRequest(BaseModel):
+    reconcile_id: str = Field(min_length=1)
+    items: list[AnalystMemoryItem] = Field(min_length=1, max_length=200)
+
+
+class AnalystMemoryReconcileItemsResponse(BaseModel):
+    reconcile_id: str
+    staged: int
+
+
+class AnalystMemoryReconcileCommitRequest(BaseModel):
+    reconcile_id: str = Field(min_length=1)
+    expected_count: int = Field(ge=0)
+
+
+class AnalystMemoryReconcileCommitResponse(BaseModel):
+    reconcile_id: str
+    app_key: str
+    worker_key: str
+    indexed: int
+    encoded: int
+    reused: int
+    removed: int
+    embedding_model: str
+    embedding_dimension: int
+
+
+class AnalystMemoryReconcileAbortRequest(BaseModel):
+    reconcile_id: str = Field(min_length=1)
+
+
+class AnalystMemoryReconcileAbortResponse(BaseModel):
+    reconcile_id: str
+    aborted: bool = True
