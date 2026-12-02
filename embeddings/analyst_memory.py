@@ -96,8 +96,18 @@ def _parse_item(raw: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _same_identity(left: Any, right: Any) -> bool:
+    return (
+        int(left["version"]) == int(right["version"])
+        and str(left["text_hash"]) == str(right["text_hash"])
+        and str(left["status"]) == str(right["status"])
+        and left["first_seen"] == right["first_seen"]
+        and left["last_seen"] == right["last_seen"]
+    )
+
+
 def _reject_regressive_stage(staged_rows: list[sqlite3.Row], live: dict[str, sqlite3.Row]) -> None:
-    """A staged row must not roll a live memory backward or change text at the same version."""
+    """A staged row must not roll a live memory backward or change one version's identity."""
     for row in staged_rows:
         current = live.get(str(row["memory_id"]))
         if current is None:
@@ -106,8 +116,23 @@ def _reject_regressive_stage(staged_rows: list[sqlite3.Row], live: dict[str, sql
         live_version = int(current["version"])
         if staged_version < live_version:
             raise AnalystMemoryError("RECONCILE_STALE", 409)
-        if staged_version == live_version and str(row["text_hash"]) != str(current["text_hash"]):
+        if staged_version == live_version and not _same_identity(row, current):
             raise AnalystMemoryError("RECONCILE_CONFLICT", 409)
+
+
+def _reject_untracked_live(
+    staged_rows: list[sqlite3.Row],
+    live: dict[str, sqlite3.Row],
+    baseline: dict[str, sqlite3.Row],
+) -> None:
+    """A full replacement may remove only rows that still match the begin snapshot."""
+    staged_ids = {str(row["memory_id"]) for row in staged_rows}
+    for memory_id, current in live.items():
+        if memory_id in staged_ids:
+            continue
+        base = baseline.get(memory_id)
+        if base is None or not _same_identity(base, current):
+            raise AnalystMemoryError("RECONCILE_CHANGED", 409)
 
 
 def _classify(existing: sqlite3.Row | None, item: dict[str, Any]) -> str:
@@ -115,17 +140,11 @@ def _classify(existing: sqlite3.Row | None, item: dict[str, Any]) -> str:
         return "created"
     if item["version"] < int(existing["version"]):
         return "rejected_stale"
-    if item["version"] == int(existing["version"]) and item["text_hash"] != str(existing["text_hash"]):
-        return "rejected_conflict"
+    if item["version"] == int(existing["version"]):
+        return "unchanged" if _same_identity(item, existing) else "rejected_conflict"
     if item["text_hash"] != str(existing["text_hash"]):
         return "updated"
-    changed = (
-        item["version"] != int(existing["version"])
-        or item["status"] != str(existing["status"])
-        or item["first_seen"] != existing["first_seen"]
-        or item["last_seen"] != existing["last_seen"]
-    )
-    return "metadata" if changed else "unchanged"
+    return "metadata"
 
 
 class AnalystMemoryIndex:
@@ -168,7 +187,18 @@ class AnalystMemoryIndex:
               id TEXT PRIMARY KEY,
               app_key TEXT NOT NULL,
               worker_key TEXT NOT NULL,
-              created_at TEXT NOT NULL
+              created_at TEXT NOT NULL,
+              baseline_ready INTEGER NOT NULL DEFAULT 0
+            );
+            CREATE TABLE IF NOT EXISTS reconcile_baseline (
+              session_id TEXT NOT NULL,
+              memory_id TEXT NOT NULL,
+              version INTEGER NOT NULL,
+              text_hash TEXT NOT NULL,
+              status TEXT NOT NULL,
+              first_seen TEXT,
+              last_seen TEXT,
+              PRIMARY KEY (session_id, memory_id)
             );
             CREATE TABLE IF NOT EXISTS reconcile_items (
               session_id TEXT NOT NULL,
@@ -183,6 +213,11 @@ class AnalystMemoryIndex:
             );
             """
         )
+        session_columns = {str(row[1]) for row in self._conn.execute("PRAGMA table_info(reconcile_sessions)")}
+        if "baseline_ready" not in session_columns:
+            self._conn.execute(
+                "ALTER TABLE reconcile_sessions ADD COLUMN baseline_ready INTEGER NOT NULL DEFAULT 0"
+            )
 
     def _model_name(self) -> str:
         return str(getattr(self.encoder, "model_name", "") or "")
@@ -526,14 +561,30 @@ class AnalystMemoryIndex:
         worker_key = _require_key(worker_key, "WORKER_KEY_REQUIRED")
         session_id = str(uuid.uuid4())
         with self._lock:
-            self._conn.execute(
-                """
-                INSERT INTO reconcile_sessions (id, app_key, worker_key, created_at)
-                VALUES (?, ?, ?, ?)
-                """,
-                (session_id, app_key, worker_key, _utcnow()),
-            )
-            self._conn.commit()
+            try:
+                self._conn.execute("BEGIN")
+                self._conn.execute(
+                    """
+                    INSERT INTO reconcile_sessions (id, app_key, worker_key, created_at, baseline_ready)
+                    VALUES (?, ?, ?, ?, 1)
+                    """,
+                    (session_id, app_key, worker_key, _utcnow()),
+                )
+                self._conn.execute(
+                    """
+                    INSERT INTO reconcile_baseline (
+                      session_id, memory_id, version, text_hash, status, first_seen, last_seen
+                    )
+                    SELECT ?, memory_id, version, text_hash, status, first_seen, last_seen
+                    FROM items
+                    WHERE app_key = ? AND worker_key = ?
+                    """,
+                    (session_id, app_key, worker_key),
+                )
+                self._conn.commit()
+            except Exception:
+                self._conn.rollback()
+                raise
         return {"reconcile_id": session_id, "app_key": app_key, "worker_key": worker_key}
 
     def stage_reconcile(self, session_id: str, items: list[dict[str, Any]]) -> dict[str, Any]:
@@ -607,7 +658,8 @@ class AnalystMemoryIndex:
                 str(row["memory_id"]): row
                 for row in self._conn.execute(
                     """
-                    SELECT memory_id, version, text_hash, embedding_model, embedding_dimension, vector
+                    SELECT memory_id, version, text_hash, status, first_seen, last_seen,
+                           embedding_model, embedding_dimension, vector
                     FROM items
                     WHERE app_key = ? AND worker_key = ?
                     """,
@@ -615,6 +667,20 @@ class AnalystMemoryIndex:
                 )
             }
             _reject_regressive_stage(staged_rows, live)
+            if int(session["baseline_ready"] or 0) != 1:
+                raise AnalystMemoryError("RECONCILE_CHANGED", 409)
+            baseline = {
+                str(row["memory_id"]): row
+                for row in self._conn.execute(
+                    """
+                    SELECT memory_id, version, text_hash, status, first_seen, last_seen
+                    FROM reconcile_baseline
+                    WHERE session_id = ?
+                    """,
+                    (session["id"],),
+                )
+            }
+            _reject_untracked_live(staged_rows, live, baseline)
             model = self._model_name()
             encode_texts: list[str] = []
             encode_ids: list[str] = []
@@ -677,6 +743,7 @@ class AnalystMemoryIndex:
                         ),
                     )
                 self._conn.execute("DELETE FROM reconcile_items WHERE session_id = ?", (session["id"],))
+                self._conn.execute("DELETE FROM reconcile_baseline WHERE session_id = ?", (session["id"],))
                 self._conn.execute("DELETE FROM reconcile_sessions WHERE id = ?", (session["id"],))
                 self._conn.commit()
             except Exception:
@@ -707,6 +774,7 @@ class AnalystMemoryIndex:
         with self._lock:
             self._conn.execute("BEGIN")
             self._conn.execute("DELETE FROM reconcile_items WHERE session_id = ?", (session["id"],))
+            self._conn.execute("DELETE FROM reconcile_baseline WHERE session_id = ?", (session["id"],))
             self._conn.execute("DELETE FROM reconcile_sessions WHERE id = ?", (session["id"],))
             self._conn.commit()
         return {"reconcile_id": session["id"], "aborted": True}
@@ -717,7 +785,7 @@ class AnalystMemoryIndex:
             raise AnalystMemoryError("RECONCILE_NOT_FOUND", 404)
         with self._lock:
             row = self._conn.execute(
-                "SELECT id, app_key, worker_key FROM reconcile_sessions WHERE id = ?",
+                "SELECT id, app_key, worker_key, baseline_ready FROM reconcile_sessions WHERE id = ?",
                 (text,),
             ).fetchone()
         if row is None:

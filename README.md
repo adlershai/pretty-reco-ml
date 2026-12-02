@@ -306,12 +306,12 @@ Stored text is a compact document (subject, assessment, entities, and other desc
 
 Upsert rules:
 
-- A new `memory_id` is inserted. Changed text at a higher `version` replaces the vector. The same text at a newer version, or a status/date change at the same text, updates metadata and does not re-encode.
-- Repeating the same version and text is an unchanged no-op.
-- An older version is `rejected_stale` and does not overwrite. The same version with different text is `rejected_conflict`.
+- A new `memory_id` is inserted. Changed text at a higher `version` replaces the vector. The same text at a newer `version` updates status and dates and does not re-encode.
+- Repeating the same version, text, status, and dates is an unchanged no-op.
+- An older version is `rejected_stale` and does not overwrite. The same version with different text, status, or dates is `rejected_conflict`.
 - Items missing from a batch are left in place.
 
-The index file is `ANALYST_MEMORY_INDEX_DIR/index.sqlite` (default `/home/ubuntu/analyst-memory`). A process restart loads that file. One process shares a single index instance and its lock. Reconcile stages rows first; search keeps the previous namespace until `commit`, which replaces the namespace in one transaction. `expected_count` must match the staged rows, so a partial upload cannot commit. A staged version older than the live version, or the same version with different text, rejects the commit and leaves the searchable namespace unchanged. Abort discards the stage. A normal upsert is not a rebuild.
+The index file is `ANALYST_MEMORY_INDEX_DIR/index.sqlite` (default `/home/ubuntu/analyst-memory`). A process restart loads that file. One process shares a single index instance and its lock. Reconcile stages rows first; search keeps the previous namespace until `commit`, which replaces the namespace in one transaction. `expected_count` must match the staged rows, so a partial upload cannot commit. A staged version older than the live version, or the same version with different text, status, or dates, rejects the commit and leaves the searchable namespace unchanged. A live memory that was added or changed after the session began, and is missing from the staged set, also rejects the commit. Rows that still match the snapshot taken at `begin` can be removed. Abort discards the stage. A normal upsert is not a rebuild.
 
 ```bash
 python -m evaluation.analyst_memory_eval

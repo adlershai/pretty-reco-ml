@@ -97,10 +97,19 @@ def test_namespace_isolation_versions_metadata_and_restart(tmp_path: Any) -> Non
     assert retry["results"][0]["encoded"] is False
     assert encoder.passage_calls == encoded_after_create + 1
 
+    same_version = index.upsert(
+        "rrai",
+        "reddit-analyst",
+        [_item("mem-alpha", 1, "Subject: Alpha signal\nAssessment: rising", status="closed")],
+    )
+    assert same_version["results"][0]["action"] == "rejected_conflict"
+    assert encoder.passage_calls == encoded_after_create + 1
+    assert index.search("rrai", "reddit-analyst", "alpha signal", status="open")["results"][0]["memory_id"] == "mem-alpha"
+
     metadata = index.upsert(
         "rrai",
         "reddit-analyst",
-        [_item("mem-alpha", 1, "Subject: Alpha signal\nAssessment: rising", last_seen="2026-12-03T00:00:00Z")],
+        [_item("mem-alpha", 2, "Subject: Alpha signal\nAssessment: rising", last_seen="2026-12-03T00:00:00Z")],
     )
     assert metadata["results"][0]["action"] == "metadata"
     assert metadata["results"][0]["encoded"] is False
@@ -109,7 +118,7 @@ def test_namespace_isolation_versions_metadata_and_restart(tmp_path: Any) -> Non
     updated = index.upsert(
         "rrai",
         "reddit-analyst",
-        [_item("mem-alpha", 2, "Subject: Alpha signal\nAssessment: reversed")],
+        [_item("mem-alpha", 3, "Subject: Alpha signal\nAssessment: reversed")],
     )
     assert updated["results"][0]["action"] == "updated"
     assert updated["results"][0]["encoded"] is True
@@ -120,19 +129,19 @@ def test_namespace_isolation_versions_metadata_and_restart(tmp_path: Any) -> Non
         [_item("mem-alpha", 1, "Subject: Alpha signal\nAssessment: old")],
     )
     assert stale["results"][0]["action"] == "rejected_stale"
-    assert stale["results"][0]["indexed_version"] == 2
+    assert stale["results"][0]["indexed_version"] == 3
 
     conflict = index.upsert(
         "rrai",
         "reddit-analyst",
-        [_item("mem-alpha", 2, "Subject: Alpha signal\nAssessment: different text")],
+        [_item("mem-alpha", 3, "Subject: Alpha signal\nAssessment: different text")],
     )
     assert conflict["results"][0]["action"] == "rejected_conflict"
-    assert conflict["results"][0]["indexed_version"] == 2
+    assert conflict["results"][0]["indexed_version"] == 3
 
     still = index.search("rrai", "reddit-analyst", "alpha signal", top_k=1)
     assert still["results"][0]["memory_id"] == "mem-alpha"
-    assert still["results"][0]["version"] == 2
+    assert still["results"][0]["version"] == 3
 
     partial = index.upsert(
         "rrai",
@@ -147,7 +156,7 @@ def test_namespace_isolation_versions_metadata_and_restart(tmp_path: Any) -> Non
     restored = AnalystMemoryIndex(str(tmp_path), encoder)
     again = restored.search("rrai", "reddit-analyst", "alpha signal", top_k=1)
     assert again["results"][0]["memory_id"] == "mem-alpha"
-    assert again["results"][0]["version"] == 2
+    assert again["results"][0]["version"] == 3
     assert again["indexed"] == 2
     restored.close()
 
@@ -221,6 +230,32 @@ def test_reconcile_is_atomic_and_partial_upsert_does_not_delete(tmp_path: Any) -
     status = index.status(app_key="rrai", worker_key="reddit-analyst")
     assert status["namespaces"][0]["count"] == 1
     assert status["open_reconciles"] == 0
+    index.close()
+
+
+def test_commit_keeps_a_memory_added_after_staging_begins(tmp_path: Any) -> None:
+    encoder = AnalystEncoder()
+    index = AnalystMemoryIndex(str(tmp_path), encoder)
+    index.upsert("rrai", "reddit-analyst", [_item("keep", 1, "Subject: Alpha signal")])
+    begun = index.begin_reconcile("rrai", "reddit-analyst")
+    index.upsert("rrai", "reddit-analyst", [_item("added", 1, "Subject: Beta signal")])
+    index.stage_reconcile(begun["reconcile_id"], [_item("keep", 1, "Subject: Alpha signal")])
+    with pytest.raises(AnalystMemoryError) as changed:
+        index.commit_reconcile(begun["reconcile_id"], 1)
+    assert changed.value.code == "RECONCILE_CHANGED"
+    found = index.search("rrai", "reddit-analyst", "beta signal", top_k=5)
+    assert {row["memory_id"] for row in found["results"]} == {"keep", "added"}
+    index.abort_reconcile(begun["reconcile_id"])
+
+    begun = index.begin_reconcile("rrai", "reddit-analyst")
+    index.stage_reconcile(
+        begun["reconcile_id"],
+        [_item("keep", 1, "Subject: Alpha signal", status="closed"), _item("added", 1, "Subject: Beta signal")],
+    )
+    with pytest.raises(AnalystMemoryError) as conflict:
+        index.commit_reconcile(begun["reconcile_id"], 2)
+    assert conflict.value.code == "RECONCILE_CONFLICT"
+    assert index.search("rrai", "reddit-analyst", "alpha signal", status="open")["results"][0]["memory_id"] == "keep"
     index.close()
 
 
