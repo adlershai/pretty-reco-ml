@@ -65,7 +65,7 @@ def test_named_ballerinas_train_and_girls_stay_out() -> None:
     by_model = {row["model"]: row for row in manifest}
     assert by_model["46407.B"]["category"] == "Ballerinas"
     assert by_model["46407.B"]["split"] == "train"
-    assert by_model["51074_004"]["split"] == "held_out"
+    assert by_model["51074_004"]["split"] == "train"
     assert by_model["51074_004"]["category"] == "Ballerinas"
     assert by_model["46407.B"]["sub_category"] == "New Collection"
     assert by_model["38170.GB"]["category"] == "Girls"
@@ -73,20 +73,47 @@ def test_named_ballerinas_train_and_girls_stay_out() -> None:
     assert by_model["38170.GB"]["split"] == "excluded"
 
 
-def test_holdout_is_newest_and_keeps_one_training_model() -> None:
+def test_holdout_is_newest_and_keeps_two_training_models() -> None:
     models = [
         {"model_id": 1, "category": "Boots", "views": ["main"]},
         {"model_id": 2, "category": "Boots", "views": ["main", "side"]},
-        {"model_id": 3, "category": "Sandals", "views": ["side"]},
-        {"model_id": 9, "category": "Ballerinas", "views": ["main"]},
+        {"model_id": 3, "category": "Boots", "views": ["main"]},
+        {"model_id": 4, "category": "Boots", "views": ["main"]},
+        {"model_id": 8, "category": "Sandals", "views": ["side"]},
+        {"model_id": 9, "category": "Sandals", "views": ["side"]},
         {"model_id": 10, "category": "Ballerinas", "views": ["main"]},
+        {"model_id": 11, "category": "Ballerinas", "views": ["main"]},
+        {"model_id": 12, "category": "Ballerinas", "views": ["main"]},
     ]
     first = choose_held_out(models, fraction=0.4)
     assert first == choose_held_out(models, fraction=0.4)
-    assert 1 not in first or 2 not in first
-    boots_held = {row["model_id"] for row in models if row["category"] == "Boots"} & first
-    assert len(boots_held) <= 1
-    assert max(first) == 10
+    assert 12 in first
+    assert 8 not in first and 9 not in first
+    for category in ("Boots", "Sandals", "Ballerinas"):
+        ids = {row["model_id"] for row in models if row["category"] == category}
+        assert len(ids - first) >= 2
+
+
+def test_pinned_holdout_stays_out_when_models_are_added() -> None:
+    models = [
+        {"id": index, "model": f"B{index}", "sub_category": "Boots"}
+        for index in range(1, 8)
+    ]
+    keys = [(index, "main") for index in range(1, 8)]
+    first = build_manifest(models, keys, holdout_fraction=0.4)
+    pinned = {row["model_id"] for row in first if row["split"] == "held_out"}
+    assert pinned
+    extended = models + [{"id": 100, "model": "NEW", "sub_category": "Boots"}]
+    second = build_manifest(
+        extended,
+        keys + [(100, "main")],
+        holdout_fraction=0.4,
+        held_out_ids=pinned,
+    )
+    still_held = {row["model_id"] for row in second if row["split"] == "held_out"}
+    assert pinned <= still_held
+    added = next(row for row in second if row["model_id"] == 100)
+    assert added["split"] == "train"
 
 
 def test_manifest_splits_and_balance_weight() -> None:
@@ -97,6 +124,8 @@ def test_manifest_splits_and_balance_weight() -> None:
         {"id": 4, "model": "D", "sub_category": "Ballerinas"},
         {"id": 5, "model": "E", "sub_category": "heels"},
         {"id": 6, "model": "F", "sub_category": "Boots"},
+        {"id": 7, "model": "G", "sub_category": "Ballerinas"},
+        {"id": 8, "model": "H", "sub_category": "Ballerinas"},
     ]
     keys = [
         (1, "main"),
@@ -105,6 +134,10 @@ def test_manifest_splits_and_balance_weight() -> None:
         (4, "pers"),
         (5, "main"),
         (6, "main"),
+        (7, "main"),
+        (7, "pers"),
+        (8, "main"),
+        (8, "pers"),
     ]
     manifest = build_manifest(models, keys, holdout_fraction=0.5, toe_shape_status="column_absent")
     by_id = {row["model_id"]: row for row in manifest}
@@ -132,7 +165,10 @@ def test_manifest_splits_and_balance_weight() -> None:
     assert "heels" not in report["unmapped"]
     assert report["by_mapped_category"]["Girls"] == 1
     assert report["by_mapped_category"]["Heels"] == 1
-    assert report["by_mapped_category"]["Ballerinas"] == 2
+    assert report["by_mapped_category"]["Ballerinas"] == 4
+    assert report["categories_under_two_training_models"]["Loafers"]["train"] == 1
+    assert report["categories_under_two_training_models"]["Heels"]["eligible"] == 1
+    assert "Ballerinas" not in report["categories_under_two_training_models"]
     assert report["by_mapped_category"]["Loafers"] == 1
     assert report["siglip"] == "frozen"
     assert report["missing_views_by_category"]["pers"]["Ballerinas"] == 1

@@ -18,6 +18,7 @@ from typing import Any, Mapping
 VIEWS = ("main", "pers", "side")
 EMBEDDING_MODEL = "google/siglip-base-patch16-224"
 DEFAULT_HOLDOUT_FRACTION = 0.10
+MIN_TRAIN_MODELS = 2
 
 # Keys are matched after trimming, collapsing whitespace, and ignoring case.
 # "Low Heel" is girls, not Heels. New Collection and Little Ones are girls,
@@ -81,12 +82,17 @@ def choose_held_out(
     models: list[dict[str, Any]],
     *,
     fraction: float = DEFAULT_HOLDOUT_FRACTION,
+    minimum_train: int = MIN_TRAIN_MODELS,
+    pinned: set[int] | None = None,
 ) -> set[int]:
-    """Newest eligible model ids. Every view of a model shares this split.
+    """Model ids reserved from projection training.
 
-    Eligible models have a mapped category and at least one stored view.
-    A category is never reduced to zero training models.
+    A pinned set is reused as-is. Eligible pinned ids stay held out when new
+    models are added. Pass pinned=None to choose a new split: newest eligible
+    ids, leaving at least ``minimum_train`` models in each category.
     """
+    if minimum_train < 1:
+        raise ValueError("minimum_train must be at least 1")
     if fraction < 0 or fraction >= 1:
         raise ValueError("holdout fraction must be in [0, 1)")
     eligible = [
@@ -94,6 +100,9 @@ def choose_held_out(
         for row in models
         if row.get("category") and list(row.get("views") or [])
     ]
+    eligible_ids = {int(row["model_id"]) for row in eligible}
+    if pinned is not None:
+        return {int(model_id) for model_id in pinned if int(model_id) in eligible_ids}
     target = int(round(len(eligible) * float(fraction)))
     if target <= 0:
         return set()
@@ -105,7 +114,7 @@ def choose_held_out(
         if len(held) >= target:
             break
         category = str(row["category"])
-        if remaining.get(category, 0) <= 1:
+        if remaining.get(category, 0) <= minimum_train:
             continue
         held.add(int(row["model_id"]))
         remaining[category] -= 1
@@ -118,6 +127,7 @@ def build_manifest(
     *,
     mapping: Mapping[str, str] | None = None,
     holdout_fraction: float = DEFAULT_HOLDOUT_FRACTION,
+    held_out_ids: set[int] | None = None,
     embedding_model: str = EMBEDDING_MODEL,
     toe_shape_status: str = "column_absent",
 ) -> list[dict[str, Any]]:
@@ -152,7 +162,11 @@ def build_manifest(
         )
 
     trainable = [row for row in draft if row["category"] not in NON_TRAINING_CATEGORIES]
-    held = choose_held_out(trainable, fraction=holdout_fraction)
+    held = choose_held_out(
+        trainable,
+        fraction=holdout_fraction,
+        pinned=held_out_ids,
+    )
     train_counts = Counter(
         str(row["category"])
         for row in trainable
@@ -189,6 +203,30 @@ def build_manifest(
     return manifest
 
 
+def categories_under_minimum(
+    manifest: list[dict[str, Any]],
+    *,
+    minimum_train: int = MIN_TRAIN_MODELS,
+) -> dict[str, dict[str, int]]:
+    """Footwear categories that cannot supply two distinct training models."""
+    eligible: Counter[str] = Counter()
+    trained: Counter[str] = Counter()
+    for row in manifest:
+        category = row.get("category")
+        if not category or category in NON_TRAINING_CATEGORIES:
+            continue
+        if row.get("split") in {"train", "held_out"}:
+            eligible[str(category)] += 1
+        if row.get("split") == "train":
+            trained[str(category)] += 1
+    short: dict[str, dict[str, int]] = {}
+    for category, count in sorted(eligible.items()):
+        train_count = int(trained[category])
+        if count < minimum_train or train_count < minimum_train:
+            short[category] = {"eligible": count, "train": train_count}
+    return short
+
+
 def summarize(manifest: list[dict[str, Any]], *, holdout_fraction: float) -> dict[str, Any]:
     raw = Counter(row["sub_category"] or "(empty)" for row in manifest)
     mapped = Counter(str(row["category"]) for row in manifest if row["category"])
@@ -220,12 +258,15 @@ def summarize(manifest: list[dict[str, Any]], *, holdout_fraction: float) -> dic
         "embedding_model": EMBEDDING_MODEL,
         "holdout_fraction": holdout_fraction,
         "holdout_rule": (
-            "Newest model id among footwear categories that already have a SigLIP view. "
-            "All views of a model stay in one split. A mapped category keeps at least "
-            "one training model. Girls, Accessories, unmapped labels, and models with "
-            "no embeddings are not used to train or to hold out. Existing embedding "
-            "rows are not rewritten."
+            "Persisted model ids stay held out across catalog updates. A new split "
+            "is chosen only when requested: newest footwear model ids that already "
+            "have a SigLIP view, leaving at least two training models in each "
+            "category. All views of a model stay in one split. Girls, Accessories, "
+            "unmapped labels, and models with no embeddings are not used to train "
+            "or to hold out. Existing embedding rows are not rewritten."
         ),
+        "minimum_train_models": MIN_TRAIN_MODELS,
+        "categories_under_two_training_models": categories_under_minimum(manifest),
         "by_raw_sub_category": dict(raw.most_common()),
         "by_mapped_category": dict(mapped.most_common()),
         "unmapped": dict(unmapped.most_common()),
