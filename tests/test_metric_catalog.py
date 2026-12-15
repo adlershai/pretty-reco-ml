@@ -36,16 +36,22 @@ def test_map_uses_exact_stored_strings() -> None:
     assert map_training_category("48405.C", "New Collection") == "Girls"
     assert map_training_category("69111_B", "") == "Accessories"
     assert map_training_category("69111_F", "ACCESSORIES") == "Accessories"
+    assert map_training_category("202375852", "0") == "Accessories"
+    assert map_training_category("202375850", "0") == "Accessories"
     assert map_training_category("69152_A", "") is None
 
 
-def test_69111_prefix_is_accessories() -> None:
-    models = [{"id": 1, "model": "69111_B", "sub_category": ""}]
-    manifest = build_manifest(models, [(1, "main")], holdout_fraction=0.5)
-    row = manifest[0]
-    assert row["category"] == "Accessories"
-    assert row["sub_category"] == "Accessories"
-    assert row["split"] == "excluded"
+def test_accessory_prefixes_stay_out() -> None:
+    models = [
+        {"id": 1, "model": "69111_B", "sub_category": ""},
+        {"id": 2, "model": "202375852", "sub_category": "0"},
+    ]
+    manifest = build_manifest(models, [(1, "main"), (2, "side")], holdout_fraction=0.5)
+    by_model = {row["model"]: row for row in manifest}
+    for code in ("69111_B", "202375852"):
+        assert by_model[code]["category"] == "Accessories"
+        assert by_model[code]["sub_category"] == "Accessories"
+        assert by_model[code]["split"] == "excluded"
 
 
 def test_named_ballerinas_train_and_girls_stay_out() -> None:

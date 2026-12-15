@@ -43,7 +43,7 @@ NON_TRAINING_CATEGORIES = frozenset({"Girls", "Accessories"})
 # Adult ballerinas stored under a seasonal commercial label.
 BALLERINA_MODELS = frozenset({"51074_004", "51074_010"})
 BALLERINA_STYLES = frozenset({"46407"})
-ACCESSORY_PREFIXES = ("69111_",)
+ACCESSORY_PREFIXES = ("69111_", "20237585")
 
 
 def normalize_label(raw: Any) -> str:
