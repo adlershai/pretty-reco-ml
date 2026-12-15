@@ -1,8 +1,10 @@
 """Recognition-catalog manifest for later footwear metric learning.
 
 Reads commercial ``models.sub_category`` and existing SigLIP rows. Does not
-change ranking, the verifier, or the sales recommender. Does not invent a
-``type`` column or rewrite ``sub_category``.
+change ranking, the verifier, or the sales recommender, and does not write
+``models.sub_category``. The manifest uses a normalized label: Girls and
+Accessories replace the stored bucket name, and a Girls category always
+carries sub_category Girls.
 
 ``toe_shape`` is reported only when a caller supplies it. The payments
 ``models`` table has no ``toe_shape`` column; this step does not add one.
@@ -17,26 +19,58 @@ VIEWS = ("main", "pers", "side")
 EMBEDDING_MODEL = "google/siglip-base-patch16-224"
 DEFAULT_HOLDOUT_FRACTION = 0.10
 
-# Exact stored strings. Case variants stay unmapped until added here.
+# Keys are matched after trimming, collapsing whitespace, and ignoring case.
+# "Low Heel" is girls, not Heels. New Collection is girls except the adult
+# ballerina codes in BALLERINA_MODELS / BALLERINA_STYLES.
 DEFAULT_CATEGORY_MAP: dict[str, str] = {
     "Ballerinas": "Ballerinas",
+    "Classics": "Ballerinas",
     "Shoes": "Shoes",
     "Loafers": "Loafers",
     "Mules": "Loafers",
     "Heels": "Heels",
     "Boots": "Boots",
     "Sandals": "Sandals",
+    "Low Heel": "Girls",
+    "New Collection": "Girls",
+    "Accessories": "Accessories",
 }
+
+# Labeled for the manifest, and kept out of projection training.
+NON_TRAINING_CATEGORIES = frozenset({"Girls", "Accessories"})
+
+# Adult ballerinas stored under a seasonal commercial label.
+BALLERINA_MODELS = frozenset({"51074_004", "51074_010"})
+BALLERINA_STYLES = frozenset({"46407"})
+
+
+def normalize_label(raw: Any) -> str:
+    """Trim and collapse whitespace. Case is handled by the category lookup."""
+    return " ".join(str(raw or "").split())
 
 
 def map_sub_category(raw: Any, mapping: Mapping[str, str] | None = None) -> str | None:
-    """Return a training category, or None when the stored value is unmapped."""
-    text = str(raw or "").strip()
+    """Return a category after normalizing capitalization and whitespace."""
+    text = normalize_label(raw)
     if not text:
         return None
     table = DEFAULT_CATEGORY_MAP if mapping is None else mapping
-    mapped = table.get(text)
+    folded = {normalize_label(key).casefold(): value for key, value in table.items()}
+    mapped = folded.get(text.casefold())
     return str(mapped) if mapped else None
+
+
+def map_training_category(
+    model: Any,
+    raw: Any,
+    mapping: Mapping[str, str] | None = None,
+) -> str | None:
+    """Category for one model. Named ballerina codes override the stored label."""
+    code = str(model or "").strip()
+    style = code.split(".", 1)[0]
+    if code in BALLERINA_MODELS or style in BALLERINA_STYLES:
+        return "Ballerinas"
+    return map_sub_category(raw, mapping)
 
 
 def choose_held_out(
@@ -97,23 +131,27 @@ def build_manifest(
     for row in models:
         model_id = int(row["id"] if "id" in row else row["model_id"])
         raw = row.get("sub_category")
-        category = map_sub_category(raw, mapping)
+        category = map_training_category(row.get("model"), raw, mapping)
+        stored = normalize_label(raw)
+        if category in NON_TRAINING_CATEGORIES:
+            stored = category
         present = [view for view in VIEWS if view in views_by_model.get(model_id, [])]
         draft.append(
             {
                 "model_id": model_id,
                 "model": str(row.get("model") or ""),
-                "sub_category": str(raw or "").strip(),
+                "sub_category": stored,
                 "category": category,
                 "toe_shape": row.get("toe_shape"),
                 "views": present,
             }
         )
 
-    held = choose_held_out(draft, fraction=holdout_fraction)
+    trainable = [row for row in draft if row["category"] not in NON_TRAINING_CATEGORIES]
+    held = choose_held_out(trainable, fraction=holdout_fraction)
     train_counts = Counter(
         str(row["category"])
-        for row in draft
+        for row in trainable
         if row["category"] and row["views"] and int(row["model_id"]) not in held
     )
     manifest: list[dict[str, Any]] = []
@@ -121,7 +159,7 @@ def build_manifest(
         category = row["category"]
         if not row["views"]:
             split = "unembedded"
-        elif not category:
+        elif not category or category in NON_TRAINING_CATEGORIES:
             split = "excluded"
         elif int(row["model_id"]) in held:
             split = "held_out"
@@ -178,10 +216,11 @@ def summarize(manifest: list[dict[str, Any]], *, holdout_fraction: float) -> dic
         "embedding_model": EMBEDDING_MODEL,
         "holdout_fraction": holdout_fraction,
         "holdout_rule": (
-            "Newest model id among mapped models that already have a SigLIP view. "
+            "Newest model id among footwear categories that already have a SigLIP view. "
             "All views of a model stay in one split. A mapped category keeps at least "
-            "one training model. Unmapped labels and models with no embeddings are "
-            "not used to train or to hold out. Existing embedding rows are not rewritten."
+            "one training model. Girls, Accessories, unmapped labels, and models with "
+            "no embeddings are not used to train or to hold out. Existing embedding "
+            "rows are not rewritten."
         ),
         "by_raw_sub_category": dict(raw.most_common()),
         "by_mapped_category": dict(mapped.most_common()),

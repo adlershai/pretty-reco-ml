@@ -6,6 +6,7 @@ from embeddings.metric_catalog import (
     build_manifest,
     choose_held_out,
     map_sub_category,
+    map_training_category,
     summarize,
 )
 
@@ -14,12 +15,42 @@ def test_map_uses_exact_stored_strings() -> None:
     assert map_sub_category("Ballerinas") == "Ballerinas"
     assert map_sub_category(" Shoes ") == "Shoes"
     assert map_sub_category("Mules") == "Loafers"
-    assert map_sub_category("heels") is None
-    assert map_sub_category("loafers") is None
-    assert map_sub_category("Low Heel") is None
-    assert map_sub_category("New Collection") is None
+    assert map_sub_category("Classics") == "Ballerinas"
+    assert map_sub_category("heels") == "Heels"
+    assert map_sub_category("loafers") == "Loafers"
+    assert map_sub_category("  HEELS ") == "Heels"
+    assert map_sub_category("Low Heel") == "Girls"
+    assert map_sub_category("low   heel") == "Girls"
+    assert map_sub_category("New Collection") == "Girls"
+    assert map_sub_category("ACCESSORIES") == "Accessories"
+    assert map_sub_category(" accessories ") == "Accessories"
+    assert map_sub_category("New Arrivals") is None
     assert map_sub_category("") is None
     assert map_sub_category(None) is None
+    assert map_training_category("46407.B", "New Collection") == "Ballerinas"
+    assert map_training_category("51074_004", "New Arrivals") == "Ballerinas"
+    assert map_training_category("51074_010", "New Arrivals") == "Ballerinas"
+    assert map_training_category("38170.GB", "New Collection") == "Girls"
+    assert map_training_category("48405.C", "New Collection") == "Girls"
+
+
+def test_named_ballerinas_train_and_girls_stay_out() -> None:
+    models = [
+        {"id": 1, "model": "46407.B", "sub_category": "New Collection"},
+        {"id": 2, "model": "51074_004", "sub_category": "New Arrivals"},
+        {"id": 3, "model": "38170.GB", "sub_category": "New Collection"},
+    ]
+    keys = [(1, "main"), (2, "main"), (3, "main")]
+    manifest = build_manifest(models, keys, holdout_fraction=0.5)
+    by_model = {row["model"]: row for row in manifest}
+    assert by_model["46407.B"]["category"] == "Ballerinas"
+    assert by_model["46407.B"]["split"] == "train"
+    assert by_model["51074_004"]["split"] == "held_out"
+    assert by_model["51074_004"]["category"] == "Ballerinas"
+    assert by_model["46407.B"]["sub_category"] == "New Collection"
+    assert by_model["38170.GB"]["category"] == "Girls"
+    assert by_model["38170.GB"]["sub_category"] == "Girls"
+    assert by_model["38170.GB"]["split"] == "excluded"
 
 
 def test_holdout_is_newest_and_keeps_one_training_model() -> None:
@@ -58,9 +89,10 @@ def test_manifest_splits_and_balance_weight() -> None:
     manifest = build_manifest(models, keys, holdout_fraction=0.5, toe_shape_status="column_absent")
     by_id = {row["model_id"]: row for row in manifest}
     assert by_id[3]["split"] == "unembedded"
-    assert by_id[3]["category"] is None
-    assert by_id[5]["split"] == "excluded"
-    assert by_id[5]["category"] is None
+    assert by_id[3]["category"] == "Girls"
+    assert by_id[3]["sub_category"] == "Girls"
+    assert by_id[5]["category"] == "Heels"
+    assert by_id[5]["split"] in {"train", "held_out"}
     assert by_id[1]["views"] == ["main", "side"]
     assert by_id[1]["missing_views"] == ["pers"]
     assert by_id[1]["toe_shape"] is None
@@ -76,8 +108,10 @@ def test_manifest_splits_and_balance_weight() -> None:
         assert row["balance_weight"] is None
         assert row["views"]
     report = summarize(manifest, holdout_fraction=0.5)
-    assert report["unmapped"]["Low Heel"] == 1
-    assert report["unmapped"]["heels"] == 1
+    assert "Low Heel" not in report["unmapped"]
+    assert "heels" not in report["unmapped"]
+    assert report["by_mapped_category"]["Girls"] == 1
+    assert report["by_mapped_category"]["Heels"] == 1
     assert report["by_mapped_category"]["Ballerinas"] == 2
     assert report["by_mapped_category"]["Loafers"] == 1
     assert report["siglip"] == "frozen"
