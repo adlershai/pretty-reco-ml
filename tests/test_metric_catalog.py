@@ -34,6 +34,18 @@ def test_map_uses_exact_stored_strings() -> None:
     assert map_training_category("51074_010", "New Arrivals") == "Ballerinas"
     assert map_training_category("38170.GB", "New Collection") == "Girls"
     assert map_training_category("48405.C", "New Collection") == "Girls"
+    assert map_training_category("69111_B", "") == "Accessories"
+    assert map_training_category("69111_F", "ACCESSORIES") == "Accessories"
+    assert map_training_category("69152_A", "") is None
+
+
+def test_69111_prefix_is_accessories() -> None:
+    models = [{"id": 1, "model": "69111_B", "sub_category": ""}]
+    manifest = build_manifest(models, [(1, "main")], holdout_fraction=0.5)
+    row = manifest[0]
+    assert row["category"] == "Accessories"
+    assert row["sub_category"] == "Accessories"
+    assert row["split"] == "excluded"
 
 
 def test_named_ballerinas_train_and_girls_stay_out() -> None:

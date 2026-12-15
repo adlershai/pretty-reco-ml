@@ -43,6 +43,7 @@ NON_TRAINING_CATEGORIES = frozenset({"Girls", "Accessories"})
 # Adult ballerinas stored under a seasonal commercial label.
 BALLERINA_MODELS = frozenset({"51074_004", "51074_010"})
 BALLERINA_STYLES = frozenset({"46407"})
+ACCESSORY_PREFIXES = ("69111_",)
 
 
 def normalize_label(raw: Any) -> str:
@@ -66,11 +67,13 @@ def map_training_category(
     raw: Any,
     mapping: Mapping[str, str] | None = None,
 ) -> str | None:
-    """Category for one model. Named ballerina codes override the stored label."""
+    """Category for one model. Named codes override the stored label."""
     code = str(model or "").strip()
     style = code.split(".", 1)[0]
     if code in BALLERINA_MODELS or style in BALLERINA_STYLES:
         return "Ballerinas"
+    if code.startswith(ACCESSORY_PREFIXES):
+        return "Accessories"
     return map_sub_category(raw, mapping)
 
 
