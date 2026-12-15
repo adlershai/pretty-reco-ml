@@ -8,10 +8,18 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+from dataclasses import dataclass
 from typing import Any, Callable
 
 TOE_SHAPES = frozenset({"round", "square", "pointed"})
-TOE_SHAPE_MODEL = "gpt-4.1"
+DEFAULT_TOE_SHAPE_MODEL = "gpt-6.1-terra"
+DEFAULT_REASONING_EFFORT = "none"
+DEFAULT_IMAGE_DETAIL = "high"
+# Standard gpt-6.1-terra rates, USD per token. Reasoning tokens are included in output.
+TERRA_INPUT_USD_PER_TOKEN = 1.0 / 1_000_000
+TERRA_CACHED_INPUT_USD_PER_TOKEN = 0.05 / 1_000_000
+TERRA_OUTPUT_USD_PER_TOKEN = 5.0 / 1_000_000
 IMAGE_BASE = "https://media.adler.co.il/app/products"
 VIEW_SUFFIX = {"main": ".jpg", "pers": "_pers.jpg", "side": "_side.jpg"}
 
@@ -39,6 +47,25 @@ RESPONSE_SCHEMA: dict[str, Any] = {
 }
 
 
+@dataclass(frozen=True)
+class ToeShapeSettings:
+    model: str
+    reasoning_effort: str
+    image_detail: str
+
+
+def toe_shape_settings() -> ToeShapeSettings:
+    """Read the classifier model from the environment. The identity verifier is separate."""
+    model = os.environ.get("TOE_SHAPE_MODEL", DEFAULT_TOE_SHAPE_MODEL).strip()
+    effort = os.environ.get("TOE_SHAPE_REASONING_EFFORT", DEFAULT_REASONING_EFFORT).strip()
+    detail = os.environ.get("TOE_SHAPE_IMAGE_DETAIL", DEFAULT_IMAGE_DETAIL).strip()
+    return ToeShapeSettings(
+        model=model or DEFAULT_TOE_SHAPE_MODEL,
+        reasoning_effort=effort or DEFAULT_REASONING_EFFORT,
+        image_detail=detail or DEFAULT_IMAGE_DETAIL,
+    )
+
+
 def canonical_toe_shape(raw: Any) -> str | None:
     """Return one of the three labels, or None for empty, uncertain, or unknown."""
     if raw is None:
@@ -47,6 +74,25 @@ def canonical_toe_shape(raw: Any) -> str | None:
     if text in {"", "null", "none", "uncertain", "unknown"}:
         return None
     return text if text in TOE_SHAPES else None
+
+
+def reachable_urls(
+    urls: dict[str, str],
+    head: Callable[..., Any] | None = None,
+) -> dict[str, str]:
+    """Keep catalog URLs that still return the image. Do not resize the file."""
+    import requests
+
+    request_head = head or requests.head
+    kept: dict[str, str] = {}
+    for view, url in urls.items():
+        try:
+            response = request_head(url, timeout=20, allow_redirects=True)
+        except Exception:
+            continue
+        if getattr(response, "status_code", None) == 200:
+            kept[view] = url
+    return kept
 
 
 def packshot_urls(model: str, views: list[str]) -> dict[str, str]:
@@ -103,7 +149,14 @@ def parse_classification(payload: Any) -> str | None:
     return canonical_toe_shape(payload.get("toe_shape"))
 
 
-def build_vision_request(model: str, urls: dict[str, str]) -> dict[str, Any]:
+def build_vision_request(
+    model: str,
+    urls: dict[str, str],
+    *,
+    settings: ToeShapeSettings | None = None,
+) -> dict[str, Any]:
+    """One request. Image URLs are the stored catalog files, not resized copies."""
+    chosen = settings or toe_shape_settings()
     content: list[dict[str, str]] = [
         {"type": "input_text", "text": f"Model {model}. {PROMPT}"}
     ]
@@ -112,15 +165,23 @@ def build_vision_request(model: str, urls: dict[str, str]) -> dict[str, Any]:
         if not url:
             continue
         content.append({"type": "input_text", "text": f"{view} view"})
-        content.append({"type": "input_image", "image_url": url})
+        content.append(
+            {
+                "type": "input_image",
+                "image_url": url,
+                "detail": chosen.image_detail,
+            }
+        )
     return {
-        "model": TOE_SHAPE_MODEL,
+        "model": chosen.model,
+        "reasoning": {"effort": chosen.reasoning_effort},
         "input": [{"role": "user", "content": content}],
         "max_output_tokens": 200,
         "text": {
             "format": {
                 "type": "json_schema",
                 "name": "toe_shape",
+                "strict": True,
                 "schema": RESPONSE_SCHEMA,
             }
         },
@@ -151,13 +212,111 @@ def extract_response_text(output: Any) -> str:
     return ""
 
 
+@dataclass(frozen=True)
+class ToeShapeCall:
+    label: str | None
+    model: str
+    input_tokens: int
+    output_tokens: int
+    reasoning_tokens: int | None
+    cached_input_tokens: int
+    estimated_cost_usd: float | None
+
+
+def estimate_cost_usd(
+    *,
+    model: str,
+    input_tokens: int,
+    output_tokens: int,
+    cached_input_tokens: int = 0,
+) -> float | None:
+    """Standard-rate estimate. Unknown model IDs stay unpriced."""
+    if model != DEFAULT_TOE_SHAPE_MODEL:
+        return None
+    uncached = max(int(input_tokens) - int(cached_input_tokens), 0)
+    return round(
+        uncached * TERRA_INPUT_USD_PER_TOKEN
+        + int(cached_input_tokens) * TERRA_CACHED_INPUT_USD_PER_TOKEN
+        + int(output_tokens) * TERRA_OUTPUT_USD_PER_TOKEN,
+        8,
+    )
+
+
+def usage_from_response(body: Any, *, requested_model: str) -> ToeShapeCall:
+    usage = body.get("usage") if isinstance(body, dict) else None
+    usage = usage if isinstance(usage, dict) else {}
+    output_details = usage.get("output_tokens_details")
+    input_details = usage.get("input_tokens_details")
+    reasoning = None
+    if isinstance(output_details, dict) and output_details.get("reasoning_tokens") is not None:
+        reasoning = int(output_details["reasoning_tokens"])
+    cached = 0
+    if isinstance(input_details, dict) and input_details.get("cached_tokens") is not None:
+        cached = int(input_details["cached_tokens"])
+    model = str((body or {}).get("model") or requested_model) if isinstance(body, dict) else requested_model
+    input_tokens = int(usage.get("input_tokens") or 0)
+    output_tokens = int(usage.get("output_tokens") or 0)
+    output = body.get("output") if isinstance(body, dict) and "output" in body else body
+    label = parse_classification(extract_response_text(output) or output)
+    return ToeShapeCall(
+        label=label,
+        model=model,
+        input_tokens=input_tokens,
+        output_tokens=output_tokens,
+        reasoning_tokens=reasoning,
+        cached_input_tokens=cached,
+        estimated_cost_usd=estimate_cost_usd(
+            model=model,
+            input_tokens=input_tokens,
+            output_tokens=output_tokens,
+            cached_input_tokens=cached,
+        ),
+    )
+
+
 def classify_views(
     model: str,
     urls: dict[str, str],
     complete: Callable[[dict[str, Any]], Any],
-) -> str | None:
-    """One structured request for every available view. Returns a label or None."""
+    *,
+    settings: ToeShapeSettings | None = None,
+) -> ToeShapeCall:
+    """One structured request for every available view."""
+    chosen = settings or toe_shape_settings()
     if not urls:
-        return None
-    output = complete(build_vision_request(model, urls))
-    return parse_classification(extract_response_text(output) or output)
+        return ToeShapeCall(
+            label=None,
+            model=chosen.model,
+            input_tokens=0,
+            output_tokens=0,
+            reasoning_tokens=None,
+            cached_input_tokens=0,
+            estimated_cost_usd=0.0 if chosen.model == DEFAULT_TOE_SHAPE_MODEL else None,
+        )
+    request = build_vision_request(model, urls, settings=chosen)
+    return usage_from_response(complete(request), requested_model=chosen.model)
+
+
+def representative_models(rows: list[dict[str, Any]], *, limit: int = 100) -> list[dict[str, Any]]:
+    """Spread a batch across footwear categories. Girls and Accessories stay out."""
+    from embeddings.metric_catalog import NON_TRAINING_CATEGORIES
+
+    grouped: dict[str, list[dict[str, Any]]] = {}
+    for row in rows:
+        category = row.get("category")
+        if not category or category in NON_TRAINING_CATEGORIES:
+            continue
+        grouped.setdefault(str(category), []).append(row)
+    for bucket in grouped.values():
+        bucket.sort(key=lambda item: int(item["model_id"]))
+    order = sorted(grouped)
+    picked: list[dict[str, Any]] = []
+    cursor = 0
+    while len(picked) < limit and any(grouped.values()):
+        category = order[cursor % len(order)]
+        cursor += 1
+        bucket = grouped[category]
+        if not bucket:
+            continue
+        picked.append(bucket.pop(0))
+    return picked

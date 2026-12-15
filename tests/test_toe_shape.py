@@ -4,13 +4,18 @@ from __future__ import annotations
 
 from embeddings.metric_catalog import build_manifest
 from embeddings.toe_shape import (
+    ToeShapeSettings,
     build_vision_request,
     canonical_toe_shape,
     classification_action,
     classify_views,
+    estimate_cost_usd,
     image_fingerprint,
     packshot_urls,
     parse_classification,
+    reachable_urls,
+    representative_models,
+    usage_from_response,
 )
 
 
@@ -63,6 +68,24 @@ def test_manual_and_unchanged_labels_are_skipped() -> None:
     ) == "classify"
 
 
+def test_missing_packshot_url_is_not_sent() -> None:
+    class Response:
+        def __init__(self, status_code: int) -> None:
+            self.status_code = status_code
+
+    urls = {
+        "main": "https://media.example/main.jpg",
+        "pers": "https://media.example/pers.jpg",
+        "side": "https://media.example/side.jpg",
+    }
+
+    def head(url: str, timeout: int = 20, allow_redirects: bool = True) -> Response:
+        return Response(404 if url.endswith("pers.jpg") else 200)
+
+    kept = reachable_urls(urls, head)
+    assert list(kept) == ["main", "side"]
+
+
 def test_one_request_uses_every_available_view() -> None:
     urls = packshot_urls("42768.S", ["main", "side"])
     assert urls["main"].endswith("/42768_S.jpg")
@@ -73,10 +96,52 @@ def test_one_request_uses_every_available_view() -> None:
         seen["request"] = request
         return {"text": '{"toe_shape":"pointed","confident":true}'}
 
-    assert classify_views("42768.S", urls, complete) == "pointed"
-    request = build_vision_request("42768.S", urls)
+    settings = ToeShapeSettings("gpt-6.1-terra", "none", "high")
+    assert classify_views("42768.S", urls, complete, settings=settings).label == "pointed"
+    request = build_vision_request("42768.S", urls, settings=settings)
+    assert request["model"] == "gpt-6.1-terra"
+    assert request["reasoning"] == {"effort": "none"}
     images = [part for part in request["input"][0]["content"] if part["type"] == "input_image"]
     assert len(images) == 2
+    assert all(part["detail"] == "high" for part in images)
+    assert "gpt-4.1" not in request["model"]
+
+
+def test_usage_cost_uses_terra_rates() -> None:
+    body = {
+        "model": "gpt-6.1-terra",
+        "output": [{"content": [{"text": '{"toe_shape":"round","confident":true}'}]}],
+        "usage": {
+            "input_tokens": 1000,
+            "output_tokens": 20,
+            "input_tokens_details": {"cached_tokens": 200},
+            "output_tokens_details": {"reasoning_tokens": 0},
+        },
+    }
+    call = usage_from_response(body, requested_model="gpt-6.1-terra")
+    assert call.label == "round"
+    assert call.reasoning_tokens == 0
+    assert call.estimated_cost_usd == estimate_cost_usd(
+        model="gpt-6.1-terra",
+        input_tokens=1000,
+        output_tokens=20,
+        cached_input_tokens=200,
+    )
+    assert estimate_cost_usd(model="other", input_tokens=1, output_tokens=1) is None
+
+
+def test_representative_batch_spreads_categories() -> None:
+    rows = []
+    for index in range(1, 11):
+        rows.append({"model_id": index, "category": "Ballerinas"})
+    rows.append({"model_id": 100, "category": "Heels"})
+    rows.append({"model_id": 101, "category": "Heels"})
+    rows.append({"model_id": 200, "category": "Girls"})
+    picked = representative_models(rows, limit=4)
+    categories = [row["category"] for row in picked]
+    assert categories.count("Heels") == 2
+    assert categories.count("Ballerinas") == 2
+    assert "Girls" not in categories
 
 
 def test_null_toe_shape_still_trains_category() -> None:

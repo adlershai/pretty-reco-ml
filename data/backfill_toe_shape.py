@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
@@ -22,12 +23,15 @@ import requests
 
 from data.config import LOCAL_ROOT, load_dotenv
 from data.db_client import DbApiClient, DbApiError
+from embeddings.metric_catalog import map_training_category
 from embeddings.toe_shape import (
-    TOE_SHAPE_MODEL,
     classification_action,
     classify_views,
     image_fingerprint,
     packshot_urls,
+    reachable_urls,
+    representative_models,
+    toe_shape_settings,
 )
 from embeddings.vision_encoder import SIGLIP_MODEL_ID
 
@@ -35,6 +39,7 @@ OUT_DIR = LOCAL_ROOT / "outputs" / "toe_shape"
 MODEL_FIELDS = [
     "id",
     "model",
+    "sub_category",
     "toe_shape",
     "toe_shape_source",
     "toe_shape_image_hash",
@@ -45,6 +50,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Backfill model toe_shape from catalog images")
     parser.add_argument("--model", default="", help="One model code")
     parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument(
+        "--representative",
+        action="store_true",
+        help="Spread the limit across footwear categories instead of taking the first ids",
+    )
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--reclassify", action="store_true", help="Ask again when the images are unchanged")
     parser.add_argument(
@@ -93,11 +103,12 @@ def openai_complete(request: dict[str, Any]) -> Any:
         "https://api.openai.com/v1/responses",
         headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
         json=request,
-        timeout=60,
+        timeout=120,
     )
-    response.raise_for_status()
-    body = response.json()
-    return body.get("output")
+    if not response.ok:
+        detail = response.text[:300].replace("\n", " ")
+        raise RuntimeError(f"{response.status_code} {detail}")
+    return response.json()
 
 
 def run(argv: list[str] | None = None) -> dict[str, Any]:
@@ -108,16 +119,41 @@ def run(argv: list[str] | None = None) -> dict[str, Any]:
     if args.model:
         code = args.model.strip()
         models = [row for row in models if str(row.get("model") or "") == code]
-    if args.limit and args.limit > 0:
-        models = models[: args.limit]
     hashes = load_view_hashes(client, [int(row["id"]) for row in models]) if models else {}
+    if args.representative:
+        candidates = []
+        for row in models:
+            model_id = int(row["id"])
+            if not hashes.get(model_id):
+                continue
+            candidates.append(
+                {
+                    **row,
+                    "model_id": model_id,
+                    "category": map_training_category(row.get("model"), row.get("sub_category")),
+                }
+            )
+        models = representative_models(candidates, limit=args.limit or 100)
+    elif args.limit and args.limit > 0:
+        models = models[: args.limit]
+    settings = toe_shape_settings()
     counts: Counter[str] = Counter()
+    labels: Counter[str] = Counter()
     failures: list[dict[str, Any]] = []
+    input_tokens = 0
+    output_tokens = 0
+    reasoning_tokens = 0
+    reasoning_seen = False
+    cached_input_tokens = 0
+    estimated_cost_usd = 0.0
+    models_used: set[str] = set()
     for row in models:
         model_id = int(row["id"])
         code = str(row.get("model") or "")
         view_hashes = hashes.get(model_id) or []
         views = [view for view, _digest in view_hashes]
+        urls = reachable_urls(packshot_urls(code, views))
+        views = [view for view in views if view in urls]
         if not views:
             counts["missing_images"] += 1
             continue
@@ -135,12 +171,28 @@ def run(argv: list[str] | None = None) -> dict[str, Any]:
         if args.dry_run:
             counts["dry_run"] += 1
             continue
+        print(f"classify {code}", file=sys.stderr)
         try:
-            label = classify_views(code, packshot_urls(code, views), openai_complete)
+            result = classify_views(
+                code,
+                urls,
+                openai_complete,
+                settings=settings,
+            )
         except Exception as exc:  # noqa: BLE001 - one model must not stop the backfill
             counts["failed"] += 1
             failures.append({"model_id": model_id, "model": code, "error": str(exc)})
             continue
+        label = result.label
+        input_tokens += result.input_tokens
+        output_tokens += result.output_tokens
+        cached_input_tokens += result.cached_input_tokens
+        if result.reasoning_tokens is not None:
+            reasoning_seen = True
+            reasoning_tokens += result.reasoning_tokens
+        if result.estimated_cost_usd is not None:
+            estimated_cost_usd += result.estimated_cost_usd
+        models_used.add(result.model)
         client.update(
             "models",
             model_id,
@@ -148,13 +200,26 @@ def run(argv: list[str] | None = None) -> dict[str, Any]:
             [label, "auto", fingerprint],
         )
         counts["classified" if label else "uncertain"] += 1
+        labels[label or "null"] += 1
     report = {
         "embedding_model": SIGLIP_MODEL_ID,
-        "classifier": TOE_SHAPE_MODEL,
+        "classifier": settings.model,
+        "reasoning_effort": settings.reasoning_effort,
+        "image_detail": settings.image_detail,
+        "models_returned": sorted(models_used),
         "models": len(models),
         "counts": dict(counts),
+        "labels": dict(labels),
+        "usage": {
+            "input_tokens": input_tokens,
+            "cached_input_tokens": cached_input_tokens,
+            "output_tokens": output_tokens,
+            "reasoning_tokens": reasoning_tokens if reasoning_seen else None,
+            "estimated_cost_usd": round(estimated_cost_usd, 6),
+        },
         "failures": failures,
         "dry_run": bool(args.dry_run),
+        "images": "Catalog URLs are sent unchanged. Stored app packshots measure 1000x1024.",
     }
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "report.json").write_text(
