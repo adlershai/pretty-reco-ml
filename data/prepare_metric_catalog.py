@@ -15,7 +15,7 @@ import json
 from pathlib import Path
 
 from data.config import LOCAL_ROOT, load_dotenv
-from data.db_client import DbApiClient
+from data.db_client import DbApiClient, DbApiHttpError
 from embeddings.metric_catalog import (
     DEFAULT_HOLDOUT_FRACTION,
     EMBEDDING_MODEL,
@@ -57,6 +57,26 @@ def save_held_out_ids(path: Path, model_ids: set[int], *, fraction: float) -> No
     path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
 
+def load_catalog_models(client: DbApiClient) -> tuple[list[dict], str]:
+    """Read models, including toe_shape once that column exists."""
+    try:
+        rows = client.select(
+            "models",
+            fields=["id", "model", "sub_category", "toe_shape"],
+            order_by="id ASC",
+        )
+        return rows, "present"
+    except DbApiHttpError as exc:
+        if "toe_shape" not in str(exc).lower():
+            raise
+        rows = client.select(
+            "models",
+            fields=["id", "model", "sub_category"],
+            order_by="id ASC",
+        )
+        return rows, "column_absent"
+
+
 def load_embedding_keys(client: DbApiClient, model_ids: list[int]) -> list[tuple[int, str]]:
     keys: list[tuple[int, str]] = []
     for start in range(0, len(model_ids), KEY_CHUNK):
@@ -86,7 +106,7 @@ def run(argv: list[str] | None = None) -> dict:
     args = parse_args(argv)
     load_dotenv()
     client = DbApiClient()
-    models = client.select("models", fields=["id", "model", "sub_category"], order_by="id ASC")
+    models, toe_shape_status = load_catalog_models(client)
     model_ids = [int(row["id"]) for row in models]
     keys = load_embedding_keys(client, model_ids)
     fraction = float(args.holdout_fraction)
@@ -97,7 +117,7 @@ def run(argv: list[str] | None = None) -> dict:
         holdout_fraction=fraction,
         held_out_ids=pinned,
         embedding_model=EMBEDDING_MODEL,
-        toe_shape_status="column_absent",
+        toe_shape_status=toe_shape_status,
     )
     if pinned is None:
         save_held_out_ids(
