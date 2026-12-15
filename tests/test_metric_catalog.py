@@ -22,6 +22,8 @@ def test_map_uses_exact_stored_strings() -> None:
     assert map_sub_category("Low Heel") == "Girls"
     assert map_sub_category("low   heel") == "Girls"
     assert map_sub_category("New Collection") == "Girls"
+    assert map_sub_category("Little Ones") == "Girls"
+    assert map_sub_category("little ones") == "Girls"
     assert map_sub_category("ACCESSORIES") == "Accessories"
     assert map_sub_category(" accessories ") == "Accessories"
     assert map_sub_category("New Arrivals") is None

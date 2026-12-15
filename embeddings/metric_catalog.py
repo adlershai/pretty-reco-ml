@@ -20,8 +20,8 @@ EMBEDDING_MODEL = "google/siglip-base-patch16-224"
 DEFAULT_HOLDOUT_FRACTION = 0.10
 
 # Keys are matched after trimming, collapsing whitespace, and ignoring case.
-# "Low Heel" is girls, not Heels. New Collection is girls except the adult
-# ballerina codes in BALLERINA_MODELS / BALLERINA_STYLES.
+# "Low Heel" is girls, not Heels. New Collection and Little Ones are girls,
+# except the adult ballerina codes in BALLERINA_MODELS / BALLERINA_STYLES.
 DEFAULT_CATEGORY_MAP: dict[str, str] = {
     "Ballerinas": "Ballerinas",
     "Classics": "Ballerinas",
@@ -33,6 +33,7 @@ DEFAULT_CATEGORY_MAP: dict[str, str] = {
     "Sandals": "Sandals",
     "Low Heel": "Girls",
     "New Collection": "Girls",
+    "Little Ones": "Girls",
     "Accessories": "Accessories",
 }
 
