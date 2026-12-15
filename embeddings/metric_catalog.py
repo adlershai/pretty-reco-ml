@@ -1,0 +1,198 @@
+"""Recognition-catalog manifest for later footwear metric learning.
+
+Reads commercial ``models.sub_category`` and existing SigLIP rows. Does not
+change ranking, the verifier, or the sales recommender. Does not invent a
+``type`` column or rewrite ``sub_category``.
+
+``toe_shape`` is reported only when a caller supplies it. The payments
+``models`` table has no ``toe_shape`` column; this step does not add one.
+"""
+
+from __future__ import annotations
+
+from collections import Counter
+from typing import Any, Mapping
+
+VIEWS = ("main", "pers", "side")
+EMBEDDING_MODEL = "google/siglip-base-patch16-224"
+DEFAULT_HOLDOUT_FRACTION = 0.10
+
+# Exact stored strings. Case variants stay unmapped until added here.
+DEFAULT_CATEGORY_MAP: dict[str, str] = {
+    "Ballerinas": "Ballerinas",
+    "Shoes": "Shoes",
+    "Loafers": "Loafers",
+    "Mules": "Loafers",
+    "Heels": "Heels",
+    "Boots": "Boots",
+    "Sandals": "Sandals",
+}
+
+
+def map_sub_category(raw: Any, mapping: Mapping[str, str] | None = None) -> str | None:
+    """Return a training category, or None when the stored value is unmapped."""
+    text = str(raw or "").strip()
+    if not text:
+        return None
+    table = DEFAULT_CATEGORY_MAP if mapping is None else mapping
+    mapped = table.get(text)
+    return str(mapped) if mapped else None
+
+
+def choose_held_out(
+    models: list[dict[str, Any]],
+    *,
+    fraction: float = DEFAULT_HOLDOUT_FRACTION,
+) -> set[int]:
+    """Newest eligible model ids. Every view of a model shares this split.
+
+    Eligible models have a mapped category and at least one stored view.
+    A category is never reduced to zero training models.
+    """
+    if fraction < 0 or fraction >= 1:
+        raise ValueError("holdout fraction must be in [0, 1)")
+    eligible = [
+        row
+        for row in models
+        if row.get("category") and list(row.get("views") or [])
+    ]
+    target = int(round(len(eligible) * float(fraction)))
+    if target <= 0:
+        return set()
+    counts = Counter(str(row["category"]) for row in eligible)
+    remaining = dict(counts)
+    held: set[int] = set()
+    ordered = sorted(eligible, key=lambda row: int(row["model_id"]), reverse=True)
+    for row in ordered:
+        if len(held) >= target:
+            break
+        category = str(row["category"])
+        if remaining.get(category, 0) <= 1:
+            continue
+        held.add(int(row["model_id"]))
+        remaining[category] -= 1
+    return held
+
+
+def build_manifest(
+    models: list[dict[str, Any]],
+    embedding_keys: list[tuple[int, str]],
+    *,
+    mapping: Mapping[str, str] | None = None,
+    holdout_fraction: float = DEFAULT_HOLDOUT_FRACTION,
+    embedding_model: str = EMBEDDING_MODEL,
+    toe_shape_status: str = "column_absent",
+) -> list[dict[str, Any]]:
+    """One row per model. Embeddings stay in reco_model_image_embeddings."""
+    views_by_model: dict[int, list[str]] = {}
+    for model_id, image_type in embedding_keys:
+        view = str(image_type or "").strip()
+        if view not in VIEWS:
+            continue
+        views_by_model.setdefault(int(model_id), [])
+        if view not in views_by_model[int(model_id)]:
+            views_by_model[int(model_id)].append(view)
+
+    draft: list[dict[str, Any]] = []
+    for row in models:
+        model_id = int(row["id"] if "id" in row else row["model_id"])
+        raw = row.get("sub_category")
+        category = map_sub_category(raw, mapping)
+        present = [view for view in VIEWS if view in views_by_model.get(model_id, [])]
+        draft.append(
+            {
+                "model_id": model_id,
+                "model": str(row.get("model") or ""),
+                "sub_category": str(raw or "").strip(),
+                "category": category,
+                "toe_shape": row.get("toe_shape"),
+                "views": present,
+            }
+        )
+
+    held = choose_held_out(draft, fraction=holdout_fraction)
+    train_counts = Counter(
+        str(row["category"])
+        for row in draft
+        if row["category"] and row["views"] and int(row["model_id"]) not in held
+    )
+    manifest: list[dict[str, Any]] = []
+    for row in sorted(draft, key=lambda item: int(item["model_id"])):
+        category = row["category"]
+        if not row["views"]:
+            split = "unembedded"
+        elif not category:
+            split = "excluded"
+        elif int(row["model_id"]) in held:
+            split = "held_out"
+        else:
+            split = "train"
+        count = int(train_counts.get(str(category), 0)) if category and split == "train" else 0
+        manifest.append(
+            {
+                "model_id": row["model_id"],
+                "model": row["model"],
+                "sub_category": row["sub_category"],
+                "category": category,
+                "toe_shape": row["toe_shape"] if toe_shape_status == "present" else None,
+                "toe_shape_status": toe_shape_status,
+                "split": split,
+                "views": row["views"],
+                "missing_views": [view for view in VIEWS if view not in row["views"]],
+                "embedding_model": embedding_model,
+                "train_category_count": count if split == "train" else None,
+                "balance_weight": (round(1.0 / count, 8) if count else None),
+            }
+        )
+    return manifest
+
+
+def summarize(manifest: list[dict[str, Any]], *, holdout_fraction: float) -> dict[str, Any]:
+    raw = Counter(row["sub_category"] or "(empty)" for row in manifest)
+    mapped = Counter(str(row["category"]) for row in manifest if row["category"])
+    unmapped = Counter(
+        row["sub_category"] or "(empty)"
+        for row in manifest
+        if not row["category"]
+    )
+    splits = Counter(row["split"] for row in manifest)
+    view_counts = {view: 0 for view in VIEWS}
+    missing_by_view = {view: Counter() for view in VIEWS}
+    missing_listed = {view: [] for view in VIEWS}
+    for row in manifest:
+        label = str(row["category"] or row["sub_category"] or "(empty)")
+        for view in row["views"]:
+            view_counts[view] += 1
+        for view in row["missing_views"]:
+            missing_by_view[view][label] += 1
+            if view != "pers":
+                missing_listed[view].append(
+                    {
+                        "model_id": row["model_id"],
+                        "model": row["model"],
+                        "sub_category": row["sub_category"],
+                    }
+                )
+    return {
+        "models": len(manifest),
+        "embedding_model": EMBEDDING_MODEL,
+        "holdout_fraction": holdout_fraction,
+        "holdout_rule": (
+            "Newest model id among mapped models that already have a SigLIP view. "
+            "All views of a model stay in one split. A mapped category keeps at least "
+            "one training model. Unmapped labels and models with no embeddings are "
+            "not used to train or to hold out. Existing embedding rows are not rewritten."
+        ),
+        "by_raw_sub_category": dict(raw.most_common()),
+        "by_mapped_category": dict(mapped.most_common()),
+        "unmapped": dict(unmapped.most_common()),
+        "splits": dict(splits),
+        "views_embedded": view_counts,
+        "missing_views_by_category": {
+            view: dict(counts.most_common()) for view, counts in missing_by_view.items()
+        },
+        "models_missing_main": missing_listed["main"],
+        "models_missing_side": missing_listed["side"],
+        "toe_shape": manifest[0]["toe_shape_status"] if manifest else "column_absent",
+        "siglip": "frozen",
+    }
