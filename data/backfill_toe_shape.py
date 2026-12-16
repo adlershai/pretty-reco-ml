@@ -171,7 +171,7 @@ def run(argv: list[str] | None = None) -> dict[str, Any]:
         if args.dry_run:
             counts["dry_run"] += 1
             continue
-        print(f"classify {code}", file=sys.stderr)
+        print(f"classify {code}", file=sys.stderr, flush=True)
         try:
             result = classify_views(
                 code,
@@ -179,11 +179,18 @@ def run(argv: list[str] | None = None) -> dict[str, Any]:
                 openai_complete,
                 settings=settings,
             )
+            label = result.label
+            client.update(
+                "models",
+                model_id,
+                ["toe_shape", "toe_shape_source", "toe_shape_image_hash"],
+                [label, "auto", fingerprint],
+            )
         except Exception as exc:  # noqa: BLE001 - one model must not stop the backfill
             counts["failed"] += 1
             failures.append({"model_id": model_id, "model": code, "error": str(exc)})
+            print(f"fail {code}: {exc}", file=sys.stderr, flush=True)
             continue
-        label = result.label
         input_tokens += result.input_tokens
         output_tokens += result.output_tokens
         cached_input_tokens += result.cached_input_tokens
@@ -193,12 +200,6 @@ def run(argv: list[str] | None = None) -> dict[str, Any]:
         if result.estimated_cost_usd is not None:
             estimated_cost_usd += result.estimated_cost_usd
         models_used.add(result.model)
-        client.update(
-            "models",
-            model_id,
-            ["toe_shape", "toe_shape_source", "toe_shape_image_hash"],
-            [label, "auto", fingerprint],
-        )
         counts["classified" if label else "uncertain"] += 1
         labels[label or "null"] += 1
     report = {
