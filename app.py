@@ -35,6 +35,10 @@ from embeddings.contract import (
     AnalystMemoryUpsertRequest,
     AnalystMemoryUpsertResponse,
     CatalogRefreshResponse,
+    ToeShapeFailure,
+    ToeShapeOnboardRequest,
+    ToeShapeOnboardResponse,
+    ToeShapeOutcome,
     EmbeddingsRequest,
     EmbeddingsResponse,
     ImageMatchDecideRequest,
@@ -531,6 +535,28 @@ def catalog_refresh(
     if payload.get("status") == "ready":
         return CatalogRefreshResponse.model_validate(payload)
     return JSONResponse(status_code=503, content=payload)
+
+
+@app.post("/catalog/toe-shape", response_model=ToeShapeOnboardResponse)
+def catalog_toe_shape(
+    payload: ToeShapeOnboardRequest,
+    _: None = Depends(require_api_key),
+) -> ToeShapeOnboardResponse:
+    """Classify toe shape after catalog images exist. Uses the backfill skip rules."""
+    from data.backfill_toe_shape import classify_onboarded
+    from embeddings.toe_shape import INCOMPLETE_OUTCOMES
+
+    report = classify_onboarded(payload.models)
+    failures = [ToeShapeFailure.model_validate(item) for item in (report.get("failures") or [])]
+    outcomes = [ToeShapeOutcome.model_validate(item) for item in (report.get("outcomes") or [])]
+    incomplete = any(item.outcome in INCOMPLETE_OUTCOMES for item in outcomes) or bool(failures)
+    return ToeShapeOnboardResponse(
+        ok=not incomplete,
+        models=len(outcomes) or int(report.get("models") or 0),
+        counts={str(key): int(value) for key, value in dict(report.get("counts") or {}).items()},
+        failures=failures,
+        outcomes=outcomes,
+    )
 
 
 @app.post("/memory/reload", response_model=PrettyMemoryReloadResponse)

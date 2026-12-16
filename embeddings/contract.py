@@ -231,6 +231,37 @@ class CatalogRefreshResponse(BaseModel):
     error: str | None = None
 
 
+class ToeShapeOnboardRequest(BaseModel):
+    """Model codes whose catalog images were just stored."""
+
+    models: list[str] = Field(min_length=1, max_length=40)
+
+
+class ToeShapeFailure(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    model_id: int | None = None
+    model: str = ""
+    error: str = ""
+
+
+class ToeShapeOutcome(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    model: str = ""
+    model_id: int | None = None
+    outcome: str = ""
+    error: str = ""
+
+
+class ToeShapeOnboardResponse(BaseModel):
+    ok: bool = True
+    models: int = 0
+    counts: dict[str, int] = Field(default_factory=dict)
+    failures: list[ToeShapeFailure] = Field(default_factory=list)
+    outcomes: list[ToeShapeOutcome] = Field(default_factory=list)
+
+
 class AnalystMemoryItem(BaseModel):
     memory_id: str = Field(min_length=1, max_length=128)
     version: int = Field(ge=1, le=1_000_000)

@@ -168,6 +168,57 @@ def client(monkeypatch: pytest.MonkeyPatch) -> Any:
         yield test_client
 
 
+def test_toe_shape_onboarding_uses_the_backfill(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    def fake(codes: list[str]) -> dict[str, Any]:
+        assert codes == ["49558_B"]
+        return {
+            "models": 1,
+            "counts": {"skip_unchanged": 1},
+            "failures": [],
+            "outcomes": [{"model": "49558_B", "model_id": 1, "outcome": "skip_unchanged"}],
+        }
+
+    monkeypatch.setattr("data.backfill_toe_shape.classify_onboarded", fake)
+    denied = client.post("/catalog/toe-shape", json={"models": ["49558_B"]})
+    assert denied.status_code == 401
+    response = client.post(
+        "/catalog/toe-shape",
+        headers={"X-API-Key": "test-key"},
+        json={"models": ["49558_B"]},
+    )
+    assert response.status_code == 200
+    body = response.json()
+    assert body["ok"] is True
+    assert body["counts"]["skip_unchanged"] == 1
+    assert body["outcomes"][0]["outcome"] == "skip_unchanged"
+
+
+def test_toe_shape_onboarding_is_not_ok_when_a_model_is_missing(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def fake(codes: list[str]) -> dict[str, Any]:
+        return {
+            "models": 2,
+            "counts": {"uncertain": 1, "not_found": 1},
+            "failures": [],
+            "outcomes": [
+                {"model": "49558_B", "model_id": 1, "outcome": "uncertain"},
+                {"model": "missing", "model_id": None, "outcome": "not_found"},
+            ],
+        }
+
+    monkeypatch.setattr("data.backfill_toe_shape.classify_onboarded", fake)
+    response = client.post(
+        "/catalog/toe-shape",
+        headers={"X-API-Key": "test-key"},
+        json={"models": ["49558_B", "missing"]},
+    )
+    assert response.status_code == 200
+    body = response.json()
+    assert body["ok"] is False
+    assert {item["outcome"] for item in body["outcomes"]} == {"uncertain", "not_found"}
+
+
 def test_catalog_refresh_endpoint_requires_key(client: TestClient) -> None:
     response = client.post("/catalog/refresh")
     assert response.status_code == 401

@@ -15,6 +15,8 @@ from __future__ import annotations
 from collections import Counter
 from typing import Any, Mapping
 
+from embeddings.toe_shape import canonical_toe_shape
+
 VIEWS = ("main", "pers", "side")
 EMBEDDING_MODEL = "google/siglip-base-patch16-224"
 DEFAULT_HOLDOUT_FRACTION = 0.10
@@ -190,7 +192,11 @@ def build_manifest(
                 "model": row["model"],
                 "sub_category": row["sub_category"],
                 "category": category,
-                "toe_shape": row["toe_shape"] if toe_shape_status == "present" else None,
+                "toe_shape": (
+                    canonical_toe_shape(row.get("toe_shape"))
+                    if toe_shape_status == "present"
+                    else None
+                ),
                 "toe_shape_status": toe_shape_status,
                 "split": split,
                 "views": row["views"],
