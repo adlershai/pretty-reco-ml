@@ -168,6 +168,24 @@ def client(monkeypatch: pytest.MonkeyPatch) -> Any:
         yield test_client
 
 
+def test_toe_shape_onboarding_uses_the_backfill(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    def fake(codes: list[str]) -> dict[str, Any]:
+        assert codes == ["49558_B"]
+        return {"models": 1, "counts": {"skip_unchanged": 1}, "failures": []}
+
+    monkeypatch.setattr("data.backfill_toe_shape.classify_onboarded", fake)
+    denied = client.post("/catalog/toe-shape", json={"models": ["49558_B"]})
+    assert denied.status_code == 401
+    response = client.post(
+        "/catalog/toe-shape",
+        headers={"X-API-Key": "test-key"},
+        json={"models": ["49558_B"]},
+    )
+    assert response.status_code == 200
+    assert response.json()["ok"] is True
+    assert response.json()["counts"]["skip_unchanged"] == 1
+
+
 def test_catalog_refresh_endpoint_requires_key(client: TestClient) -> None:
     response = client.post("/catalog/refresh")
     assert response.status_code == 401

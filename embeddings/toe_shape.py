@@ -117,6 +117,97 @@ def image_fingerprint(view_hashes: list[tuple[str, str]]) -> str:
     return hashlib.sha256("\n".join(lines).encode("utf-8")).hexdigest()
 
 
+def fetch_view_hashes(
+    urls: dict[str, str],
+    fetch: Callable[[str], bytes] | None = None,
+) -> dict[str, str]:
+    """SHA-256 of the catalog bytes that can be sent. Missing files are omitted."""
+    getter = fetch or _download_bytes
+    kept: dict[str, str] = {}
+    for view in ("main", "pers", "side"):
+        url = urls.get(view)
+        if not url:
+            continue
+        try:
+            data = getter(url)
+        except Exception:
+            continue
+        if not isinstance(data, (bytes, bytearray)) or not data:
+            continue
+        kept[view] = hashlib.sha256(bytes(data)).hexdigest()
+    return kept
+
+
+def _download_bytes(url: str) -> bytes:
+    import requests
+
+    response = requests.get(url, timeout=20, allow_redirects=True)
+    if getattr(response, "status_code", None) != 200 or not response.content:
+        raise FileNotFoundError(f"image unavailable: {getattr(response, 'status_code', None)}")
+    return bytes(response.content)
+
+
+def stored_label_matches_images(
+    stored_hash: Any,
+    *,
+    sent: list[tuple[str, str]],
+    embedded: list[tuple[str, str]],
+) -> bool:
+    """True when the stored label still describes the bytes we would send.
+
+    A reachable view with no embedding, or bytes that differ from the stored
+    embedding hash, does not match. An embedded view that is still unreachable
+    does not by itself force a new call. The caller should then store the
+    fingerprint of the views actually sent, so a later view is classified.
+    """
+    sent_pairs = [(view, digest) for view, digest in sent if view in VIEW_SUFFIX and digest]
+    embedded_pairs = [(view, digest) for view, digest in embedded if view in VIEW_SUFFIX and digest]
+    if not sent_pairs:
+        return False
+    embedded_map = dict(embedded_pairs)
+    for view, digest in sent_pairs:
+        if embedded_map.get(view) != digest:
+            return False
+    current = str(stored_hash or "").strip()
+    if not current:
+        return False
+    if current == image_fingerprint(sent_pairs):
+        return True
+    if not embedded_pairs:
+        return False
+    return current == image_fingerprint(embedded_pairs)
+
+
+def decide_classification(
+    *,
+    stored_source: Any,
+    stored_hash: Any,
+    sent: list[tuple[str, str]],
+    embedded: list[tuple[str, str]],
+    reclassify: bool = False,
+    override_manual: bool = False,
+) -> tuple[str, str]:
+    """Return skip_manual, skip_unchanged, missing_images, or classify, plus the content fingerprint."""
+    sent_pairs = [(view, digest) for view, digest in sent if view in VIEW_SUFFIX and digest]
+    if not sent_pairs:
+        return "missing_images", ""
+    content = image_fingerprint(sent_pairs)
+    action = classification_action(
+        stored_source=stored_source,
+        stored_hash=stored_hash,
+        fingerprint=content,
+        reclassify=reclassify,
+        override_manual=override_manual,
+    )
+    if action != "classify":
+        return action, content
+    if str(stored_source or "").strip().lower() == "manual":
+        return "classify", content
+    if not reclassify and stored_label_matches_images(stored_hash, sent=sent_pairs, embedded=embedded):
+        return "skip_unchanged", content
+    return "classify", content
+
+
 def classification_action(
     *,
     stored_source: Any,
@@ -135,18 +226,49 @@ def classification_action(
     return "classify"
 
 
+class InvalidClassification(ValueError):
+    """The classifier did not return a completed, valid label. Do not store it."""
+
+
 def parse_classification(payload: Any) -> str | None:
-    """Validated label. Uncertain, missing, or invalid answers stay NULL."""
+    """Label, or None for a valid uncertain answer. Invalid responses raise."""
     if isinstance(payload, str):
         try:
             payload = json.loads(payload)
-        except json.JSONDecodeError:
-            return None
+        except json.JSONDecodeError as exc:
+            raise InvalidClassification("response is not JSON") from exc
     if not isinstance(payload, dict):
+        raise InvalidClassification("response is not an object")
+    confident = payload.get("confident")
+    if not isinstance(confident, bool):
+        raise InvalidClassification("confident must be a boolean")
+    if confident is False:
         return None
-    if payload.get("confident") is False:
-        return None
-    return canonical_toe_shape(payload.get("toe_shape"))
+    label = canonical_toe_shape(payload.get("toe_shape"))
+    if label is None:
+        raise InvalidClassification("confident response has no toe shape")
+    return label
+
+
+def _require_completed_response(body: Any) -> None:
+    if not isinstance(body, dict):
+        return
+    status = body.get("status")
+    if status is not None and status != "completed":
+        raise InvalidClassification(f"response status is {status}")
+    output = body.get("output") if "output" in body else None
+    if isinstance(output, list):
+        for item in output:
+            if not isinstance(item, dict):
+                continue
+            if item.get("type") == "refusal":
+                raise InvalidClassification("response refused")
+            content = item.get("content")
+            if not isinstance(content, list):
+                continue
+            for piece in content:
+                if isinstance(piece, dict) and piece.get("type") == "refusal":
+                    raise InvalidClassification("response refused")
 
 
 def build_vision_request(
@@ -256,8 +378,10 @@ def usage_from_response(body: Any, *, requested_model: str) -> ToeShapeCall:
     model = str((body or {}).get("model") or requested_model) if isinstance(body, dict) else requested_model
     input_tokens = int(usage.get("input_tokens") or 0)
     output_tokens = int(usage.get("output_tokens") or 0)
+    _require_completed_response(body)
     output = body.get("output") if isinstance(body, dict) and "output" in body else body
-    label = parse_classification(extract_response_text(output) or output)
+    text = extract_response_text(output)
+    label = parse_classification(text or output)
     return ToeShapeCall(
         label=label,
         model=model,

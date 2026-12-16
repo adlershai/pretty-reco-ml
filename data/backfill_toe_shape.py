@@ -25,11 +25,11 @@ from data.config import LOCAL_ROOT, load_dotenv
 from data.db_client import DbApiClient, DbApiError
 from embeddings.metric_catalog import map_training_category
 from embeddings.toe_shape import (
-    classification_action,
+    VIEW_SUFFIX,
     classify_views,
-    image_fingerprint,
+    decide_classification,
+    fetch_view_hashes,
     packshot_urls,
-    reachable_urls,
     representative_models,
     toe_shape_settings,
 )
@@ -43,6 +43,7 @@ MODEL_FIELDS = [
     "toe_shape",
     "toe_shape_source",
     "toe_shape_image_hash",
+    "toe_shape_model",
 ]
 
 
@@ -73,7 +74,8 @@ def load_models(client: DbApiClient) -> list[dict[str, Any]]:
         message = str(exc).lower()
         if "toe_shape" in message or "unknown column" in message:
             raise SystemExit(
-                "models.toe_shape is missing. Apply pretty-crm-api/ops/sql/models-toe-shape.sql on payments first."
+                "models toe-shape columns are missing. Apply pretty-crm-api/ops/sql/models-toe-shape.sql "
+                "and models-toe-shape-model.sql on payments first."
             ) from exc
         raise
 
@@ -111,16 +113,19 @@ def openai_complete(request: dict[str, Any]) -> Any:
     return response.json()
 
 
-def run(argv: list[str] | None = None) -> dict[str, Any]:
+def run(argv: list[str] | None = None, *, only_codes: list[str] | None = None) -> dict[str, Any]:
     args = parse_args(argv)
     load_dotenv()
     client = DbApiClient()
     models = load_models(client)
-    if args.model:
+    if only_codes is not None:
+        wanted = {str(code).strip() for code in only_codes if str(code).strip()}
+        models = [row for row in models if str(row.get("model") or "") in wanted]
+    elif args.model:
         code = args.model.strip()
         models = [row for row in models if str(row.get("model") or "") == code]
     hashes = load_view_hashes(client, [int(row["id"]) for row in models]) if models else {}
-    if args.representative:
+    if only_codes is None and args.representative:
         candidates = []
         for row in models:
             model_id = int(row["id"])
@@ -134,7 +139,7 @@ def run(argv: list[str] | None = None) -> dict[str, Any]:
                 }
             )
         models = representative_models(candidates, limit=args.limit or 100)
-    elif args.limit and args.limit > 0:
+    elif only_codes is None and args.limit and args.limit > 0:
         models = models[: args.limit]
     settings = toe_shape_settings()
     counts: Counter[str] = Counter()
@@ -151,21 +156,30 @@ def run(argv: list[str] | None = None) -> dict[str, Any]:
         model_id = int(row["id"])
         code = str(row.get("model") or "")
         view_hashes = hashes.get(model_id) or []
-        views = [view for view, _digest in view_hashes]
-        urls = reachable_urls(packshot_urls(code, views))
-        views = [view for view in views if view in urls]
-        if not views:
-            counts["missing_images"] += 1
-            continue
-        fingerprint = image_fingerprint(view_hashes)
-        action = classification_action(
+        catalog_urls = packshot_urls(code, list(VIEW_SUFFIX))
+        sent = fetch_view_hashes(catalog_urls)
+        action, fingerprint = decide_classification(
             stored_source=row.get("toe_shape_source"),
             stored_hash=row.get("toe_shape_image_hash"),
-            fingerprint=fingerprint,
+            sent=list(sent.items()),
+            embedded=view_hashes,
             reclassify=bool(args.reclassify),
             override_manual=bool(args.override_manual),
         )
+        if action == "missing_images":
+            counts["missing_images"] += 1
+            continue
         if action != "classify":
+            stored_hash = str(row.get("toe_shape_image_hash") or "")
+            source = str(row.get("toe_shape_source") or "").strip().lower()
+            if (
+                action == "skip_unchanged"
+                and not args.dry_run
+                and fingerprint
+                and stored_hash != fingerprint
+                and source != "manual"
+            ):
+                client.update("models", model_id, ["toe_shape_image_hash"], [fingerprint])
             counts[action] += 1
             continue
         if args.dry_run:
@@ -175,7 +189,7 @@ def run(argv: list[str] | None = None) -> dict[str, Any]:
         try:
             result = classify_views(
                 code,
-                urls,
+                {view: catalog_urls[view] for view in sent},
                 openai_complete,
                 settings=settings,
             )
@@ -183,8 +197,8 @@ def run(argv: list[str] | None = None) -> dict[str, Any]:
             client.update(
                 "models",
                 model_id,
-                ["toe_shape", "toe_shape_source", "toe_shape_image_hash"],
-                [label, "auto", fingerprint],
+                ["toe_shape", "toe_shape_source", "toe_shape_image_hash", "toe_shape_model"],
+                [label, "auto", fingerprint, result.model],
             )
         except Exception as exc:  # noqa: BLE001 - one model must not stop the backfill
             counts["failed"] += 1
@@ -228,6 +242,14 @@ def run(argv: list[str] | None = None) -> dict[str, Any]:
         encoding="utf-8",
     )
     return report
+
+
+def classify_onboarded(model_codes: list[str]) -> dict[str, Any]:
+    """Classify models whose catalog images were just stored. Same skip rules as the backfill."""
+    codes = [str(code).strip() for code in model_codes if str(code).strip()]
+    if not codes:
+        raise ValueError("at least one model code is required")
+    return run(only_codes=codes)
 
 
 def main(argv: list[str] | None = None) -> int:

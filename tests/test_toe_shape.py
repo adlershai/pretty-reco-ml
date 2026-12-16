@@ -3,13 +3,22 @@
 from __future__ import annotations
 
 from embeddings.metric_catalog import build_manifest
+import hashlib
+
+import pytest
+
+from data.db_client import DbApiResponseError
+from data.prepare_metric_catalog import load_catalog_models
 from embeddings.toe_shape import (
+    InvalidClassification,
     ToeShapeSettings,
     build_vision_request,
     canonical_toe_shape,
     classification_action,
     classify_views,
+    decide_classification,
     estimate_cost_usd,
+    fetch_view_hashes,
     image_fingerprint,
     packshot_urls,
     parse_classification,
@@ -31,9 +40,22 @@ def test_only_three_labels_are_accepted() -> None:
 
 def test_uncertain_answer_stays_null() -> None:
     assert parse_classification({"toe_shape": "round", "confident": False}) is None
-    assert parse_classification({"toe_shape": None, "confident": True}) is None
+    assert parse_classification({"toe_shape": None, "confident": False}) is None
     assert parse_classification({"toe_shape": "square", "confident": True}) == "square"
-    assert parse_classification("not-json") is None
+
+
+def test_invalid_response_is_not_a_stored_null() -> None:
+    with pytest.raises(InvalidClassification):
+        parse_classification("not-json")
+    with pytest.raises(InvalidClassification):
+        parse_classification({"toe_shape": "round"})
+    with pytest.raises(InvalidClassification):
+        parse_classification({"toe_shape": None, "confident": True})
+    with pytest.raises(InvalidClassification):
+        usage_from_response(
+            {"status": "incomplete", "output": [{"type": "refusal"}]},
+            requested_model="gpt-6.1-terra",
+        )
 
 
 def test_manual_and_unchanged_labels_are_skipped() -> None:
@@ -66,6 +88,71 @@ def test_manual_and_unchanged_labels_are_skipped() -> None:
         stored_hash="old",
         fingerprint=fingerprint,
     ) == "classify"
+
+
+def test_legacy_fingerprint_keeps_the_label_until_a_new_view_is_reachable() -> None:
+    embedded = [("main", "a" * 64), ("pers", "b" * 64), ("side", "c" * 64)]
+    sent = [("main", "a" * 64), ("side", "c" * 64)]
+    legacy = image_fingerprint(embedded)
+    action, content = decide_classification(
+        stored_source="auto",
+        stored_hash=legacy,
+        sent=sent,
+        embedded=embedded,
+    )
+    assert action == "skip_unchanged"
+    assert content == image_fingerprint(sent)
+    assert content != legacy
+    arrived, _fingerprint = decide_classification(
+        stored_source="auto",
+        stored_hash=content,
+        sent=embedded,
+        embedded=embedded,
+    )
+    assert arrived == "classify"
+
+
+def test_changed_catalog_bytes_are_classified_again() -> None:
+    embedded = [("main", "a" * 64)]
+    action, _fingerprint = decide_classification(
+        stored_source="auto",
+        stored_hash=image_fingerprint(embedded),
+        sent=[("main", "d" * 64)],
+        embedded=embedded,
+    )
+    assert action == "classify"
+
+
+def test_fingerprint_uses_downloaded_views_only() -> None:
+    def fetch(url: str) -> bytes:
+        if url.endswith("_pers.jpg"):
+            raise FileNotFoundError("IMAGE_NOT_FOUND")
+        if url.endswith("_side.jpg"):
+            return b"side"
+        return b"main"
+
+    hashes = fetch_view_hashes(packshot_urls("49558_B", ["main", "pers", "side"]), fetch)
+    assert set(hashes) == {"main", "side"}
+    assert hashes["main"] == hashlib.sha256(b"main").hexdigest()
+
+
+def test_missing_column_error_envelope_falls_back() -> None:
+    class Client:
+        def select(self, table: str, fields: list[str], order_by: str) -> list[dict[str, object]]:
+            if "toe_shape" in fields:
+                raise DbApiResponseError("Unknown column 'toe_shape' in 'field list'")
+            return [{"id": 1, "model": "A", "sub_category": "Ballerinas"}]
+
+    rows, status = load_catalog_models(Client())  # type: ignore[arg-type]
+    assert status == "column_absent"
+    assert rows[0]["model"] == "A"
+
+    class Other:
+        def select(self, table: str, fields: list[str], order_by: str) -> list[dict[str, object]]:
+            raise DbApiResponseError("connection reset")
+
+    with pytest.raises(DbApiResponseError, match="connection reset"):
+        load_catalog_models(Other())  # type: ignore[arg-type]
 
 
 def test_missing_packshot_url_is_not_sent() -> None:

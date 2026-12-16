@@ -15,7 +15,7 @@ import json
 from pathlib import Path
 
 from data.config import LOCAL_ROOT, load_dotenv
-from data.db_client import DbApiClient, DbApiHttpError
+from data.db_client import DbApiClient, DbApiHttpError, DbApiResponseError
 from embeddings.metric_catalog import (
     DEFAULT_HOLDOUT_FRACTION,
     EMBEDDING_MODEL,
@@ -66,7 +66,7 @@ def load_catalog_models(client: DbApiClient) -> tuple[list[dict], str]:
             order_by="id ASC",
         )
         return rows, "present"
-    except DbApiHttpError as exc:
+    except (DbApiHttpError, DbApiResponseError) as exc:
         if "toe_shape" not in str(exc).lower():
             raise
         rows = client.select(
