@@ -25,12 +25,11 @@ from data.config import LOCAL_ROOT, load_dotenv
 from data.db_client import DbApiClient, DbApiError
 from embeddings.metric_catalog import map_training_category
 from embeddings.toe_shape import (
-    VIEW_SUFFIX,
+    INCOMPLETE_OUTCOMES,
     classify_views,
     decide_classification,
-    fetch_view_hashes,
-    packshot_urls,
     representative_models,
+    resolve_catalog_views,
     toe_shape_settings,
 )
 from embeddings.vision_encoder import SIGLIP_MODEL_ID
@@ -145,6 +144,7 @@ def run(argv: list[str] | None = None, *, only_codes: list[str] | None = None) -
     counts: Counter[str] = Counter()
     labels: Counter[str] = Counter()
     failures: list[dict[str, Any]] = []
+    outcomes: list[dict[str, Any]] = []
     input_tokens = 0
     output_tokens = 0
     reasoning_tokens = 0
@@ -156,18 +156,22 @@ def run(argv: list[str] | None = None, *, only_codes: list[str] | None = None) -
         model_id = int(row["id"])
         code = str(row.get("model") or "")
         view_hashes = hashes.get(model_id) or []
-        catalog_urls = packshot_urls(code, list(VIEW_SUFFIX))
-        sent = fetch_view_hashes(catalog_urls)
+        resolved = resolve_catalog_views(code)
         action, fingerprint = decide_classification(
             stored_source=row.get("toe_shape_source"),
             stored_hash=row.get("toe_shape_image_hash"),
-            sent=list(sent.items()),
+            sent=list(resolved.hashes.items()),
             embedded=view_hashes,
             reclassify=bool(args.reclassify),
             override_manual=bool(args.override_manual),
+            transient=bool(resolved.transient),
         )
-        if action == "missing_images":
-            counts["missing_images"] += 1
+        if action in {"missing_images", "retry"}:
+            counts[action] += 1
+            outcome = {"model_id": model_id, "model": code, "outcome": action}
+            if action == "retry" and resolved.transient:
+                outcome["error"] = resolved.transient[0][1]
+            outcomes.append(outcome)
             continue
         if action != "classify":
             stored_hash = str(row.get("toe_shape_image_hash") or "")
@@ -181,15 +185,17 @@ def run(argv: list[str] | None = None, *, only_codes: list[str] | None = None) -
             ):
                 client.update("models", model_id, ["toe_shape_image_hash"], [fingerprint])
             counts[action] += 1
+            outcomes.append({"model_id": model_id, "model": code, "outcome": action})
             continue
         if args.dry_run:
             counts["dry_run"] += 1
+            outcomes.append({"model_id": model_id, "model": code, "outcome": "dry_run"})
             continue
         print(f"classify {code}", file=sys.stderr, flush=True)
         try:
             result = classify_views(
                 code,
-                {view: catalog_urls[view] for view in sent},
+                resolved.urls,
                 openai_complete,
                 settings=settings,
             )
@@ -203,6 +209,7 @@ def run(argv: list[str] | None = None, *, only_codes: list[str] | None = None) -
         except Exception as exc:  # noqa: BLE001 - one model must not stop the backfill
             counts["failed"] += 1
             failures.append({"model_id": model_id, "model": code, "error": str(exc)})
+            outcomes.append({"model_id": model_id, "model": code, "outcome": "failed", "error": str(exc)})
             print(f"fail {code}: {exc}", file=sys.stderr, flush=True)
             continue
         input_tokens += result.input_tokens
@@ -214,8 +221,18 @@ def run(argv: list[str] | None = None, *, only_codes: list[str] | None = None) -
         if result.estimated_cost_usd is not None:
             estimated_cost_usd += result.estimated_cost_usd
         models_used.add(result.model)
-        counts["classified" if label else "uncertain"] += 1
+        outcome_name = "classified" if label else "uncertain"
+        counts[outcome_name] += 1
         labels[label or "null"] += 1
+        outcomes.append({"model_id": model_id, "model": code, "outcome": outcome_name})
+    if only_codes is not None:
+        seen = {str(item.get("model") or "") for item in outcomes}
+        for code in only_codes:
+            text = str(code).strip()
+            if text and text not in seen:
+                counts["not_found"] += 1
+                outcomes.append({"model_id": None, "model": text, "outcome": "not_found"})
+                seen.add(text)
     report = {
         "embedding_model": SIGLIP_MODEL_ID,
         "classifier": settings.model,
@@ -233,6 +250,8 @@ def run(argv: list[str] | None = None, *, only_codes: list[str] | None = None) -
             "estimated_cost_usd": round(estimated_cost_usd, 6),
         },
         "failures": failures,
+        "outcomes": outcomes,
+        "ok": not any(item.get("outcome") in INCOMPLETE_OUTCOMES for item in outcomes),
         "dry_run": bool(args.dry_run),
         "images": "Catalog URLs are sent unchanged. Stored app packshots measure 1000x1024.",
     }

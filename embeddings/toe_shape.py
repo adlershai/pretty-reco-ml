@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from typing import Any, Callable
 
 TOE_SHAPES = frozenset({"round", "square", "pointed"})
+INCOMPLETE_OUTCOMES = frozenset({"not_found", "missing_images", "retry", "failed"})
 DEFAULT_TOE_SHAPE_MODEL = "gpt-6.1-terra"
 DEFAULT_REASONING_EFFORT = "none"
 DEFAULT_IMAGE_DETAIL = "high"
@@ -117,11 +118,42 @@ def image_fingerprint(view_hashes: list[tuple[str, str]]) -> str:
     return hashlib.sha256("\n".join(lines).encode("utf-8")).hexdigest()
 
 
+class ImageUnavailable(FileNotFoundError):
+    """The catalog file is confirmed missing (HTTP 404 or 410)."""
+
+
+class ImageFetchError(Exception):
+    """The download failed for a reason that should be retried."""
+
+
+@dataclass(frozen=True)
+class CatalogViews:
+    urls: dict[str, str]
+    hashes: dict[str, str]
+    missing: tuple[str, ...]
+    transient: tuple[tuple[str, str], ...]
+
+
+def candidate_urls(model: str, view: str) -> list[str]:
+    """Stored model-code URL first, then the underscore form used for dotted codes."""
+    code = str(model or "").strip()
+    suffix = VIEW_SUFFIX.get(view)
+    if not code or not suffix:
+        return []
+    primary = f"{IMAGE_BASE}/{code}{suffix}"
+    urls = [primary]
+    if "." in code:
+        alternate = f"{IMAGE_BASE}/{code.replace('.', '_')}{suffix}"
+        if alternate not in urls:
+            urls.append(alternate)
+    return urls
+
+
 def fetch_view_hashes(
     urls: dict[str, str],
     fetch: Callable[[str], bytes] | None = None,
 ) -> dict[str, str]:
-    """SHA-256 of the catalog bytes that can be sent. Missing files are omitted."""
+    """SHA-256 of the given URLs. Confirmed misses are omitted. Other errors propagate."""
     getter = fetch or _download_bytes
     kept: dict[str, str] = {}
     for view in ("main", "pers", "side"):
@@ -130,20 +162,65 @@ def fetch_view_hashes(
             continue
         try:
             data = getter(url)
-        except Exception:
+        except FileNotFoundError:
             continue
         if not isinstance(data, (bytes, bytearray)) or not data:
-            continue
+            raise ImageFetchError(f"{view}: empty image")
         kept[view] = hashlib.sha256(bytes(data)).hexdigest()
     return kept
+
+
+def resolve_catalog_views(
+    model: str,
+    fetch: Callable[[str], bytes] | None = None,
+) -> CatalogViews:
+    """Bytes for each view, trying the stored code before the underscore alias."""
+    getter = fetch or _download_bytes
+    urls: dict[str, str] = {}
+    hashes: dict[str, str] = {}
+    missing: list[str] = []
+    transient: list[tuple[str, str]] = []
+    for view in ("main", "pers", "side"):
+        found = False
+        saw_missing = False
+        saw_transient = ""
+        for url in candidate_urls(model, view):
+            try:
+                data = getter(url)
+            except FileNotFoundError:
+                saw_missing = True
+                continue
+            except Exception as exc:
+                saw_transient = str(exc)
+                continue
+            if not isinstance(data, (bytes, bytearray)) or not data:
+                saw_transient = "empty image"
+                continue
+            urls[view] = url
+            hashes[view] = hashlib.sha256(bytes(data)).hexdigest()
+            found = True
+            break
+        if found:
+            continue
+        if saw_transient:
+            transient.append((view, saw_transient))
+        elif saw_missing:
+            missing.append(view)
+    return CatalogViews(urls, hashes, tuple(missing), tuple(transient))
 
 
 def _download_bytes(url: str) -> bytes:
     import requests
 
-    response = requests.get(url, timeout=20, allow_redirects=True)
-    if getattr(response, "status_code", None) != 200 or not response.content:
-        raise FileNotFoundError(f"image unavailable: {getattr(response, 'status_code', None)}")
+    try:
+        response = requests.get(url, timeout=20, allow_redirects=True)
+    except requests.RequestException as exc:
+        raise ImageFetchError(str(exc)) from exc
+    status = getattr(response, "status_code", None)
+    if status in {404, 410}:
+        raise ImageUnavailable(str(status))
+    if status != 200 or not response.content:
+        raise ImageFetchError(f"HTTP {status}")
     return bytes(response.content)
 
 
@@ -186,8 +263,11 @@ def decide_classification(
     embedded: list[tuple[str, str]],
     reclassify: bool = False,
     override_manual: bool = False,
+    transient: bool = False,
 ) -> tuple[str, str]:
-    """Return skip_manual, skip_unchanged, missing_images, or classify, plus the content fingerprint."""
+    """Return skip_manual, skip_unchanged, missing_images, retry, or classify, plus the content fingerprint."""
+    if transient:
+        return "retry", ""
     sent_pairs = [(view, digest) for view, digest in sent if view in VIEW_SUFFIX and digest]
     if not sent_pairs:
         return "missing_images", ""

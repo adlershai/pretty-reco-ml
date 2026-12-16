@@ -245,11 +245,21 @@ class ToeShapeFailure(BaseModel):
     error: str = ""
 
 
+class ToeShapeOutcome(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    model: str = ""
+    model_id: int | None = None
+    outcome: str = ""
+    error: str = ""
+
+
 class ToeShapeOnboardResponse(BaseModel):
     ok: bool = True
     models: int = 0
     counts: dict[str, int] = Field(default_factory=dict)
     failures: list[ToeShapeFailure] = Field(default_factory=list)
+    outcomes: list[ToeShapeOutcome] = Field(default_factory=list)
 
 
 class AnalystMemoryItem(BaseModel):

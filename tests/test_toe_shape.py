@@ -10,6 +10,8 @@ import pytest
 from data.db_client import DbApiResponseError
 from data.prepare_metric_catalog import load_catalog_models
 from embeddings.toe_shape import (
+    ImageFetchError,
+    ImageUnavailable,
     InvalidClassification,
     ToeShapeSettings,
     build_vision_request,
@@ -24,6 +26,7 @@ from embeddings.toe_shape import (
     parse_classification,
     reachable_urls,
     representative_models,
+    resolve_catalog_views,
     usage_from_response,
 )
 
@@ -121,6 +124,80 @@ def test_changed_catalog_bytes_are_classified_again() -> None:
         embedded=embedded,
     )
     assert action == "classify"
+
+
+def test_transient_download_does_not_change_a_stored_label() -> None:
+    stored = image_fingerprint([("main", "a" * 64), ("side", "c" * 64)])
+    action, fingerprint = decide_classification(
+        stored_source="auto",
+        stored_hash=stored,
+        sent=[("main", "a" * 64)],
+        embedded=[("main", "a" * 64), ("side", "c" * 64)],
+        transient=True,
+    )
+    assert action == "retry"
+    assert fingerprint == ""
+
+
+def test_dotted_catalog_file_is_used_before_the_underscore_alias() -> None:
+    def fetch(url: str) -> bytes:
+        name = url.rsplit("/", 1)[-1]
+        if name.startswith("35663."):
+            if name.endswith("_side.jpg"):
+                return b"side"
+            if name.endswith(".jpg"):
+                return b"main"
+        raise ImageUnavailable("404")
+
+    resolved = resolve_catalog_views("35663.AJU", fetch)
+    assert resolved.urls["main"].endswith("/35663.AJU.jpg")
+    assert resolved.urls["side"].endswith("/35663.AJU_side.jpg")
+    assert resolved.transient == ()
+    assert "35663_AJU.jpg" not in " ".join(resolved.urls.values())
+
+
+def test_one_model_can_mix_dotted_and_underscore_views() -> None:
+    def fetch(url: str) -> bytes:
+        name = url.rsplit("/", 1)[-1]
+        if name == "35663.AJU.jpg":
+            return b"main"
+        if name == "35663_AJU_side.jpg":
+            return b"side"
+        raise ImageUnavailable("404")
+
+    resolved = resolve_catalog_views("35663.AJU", fetch)
+    assert resolved.urls["main"].endswith("/35663.AJU.jpg")
+    assert resolved.urls["side"].endswith("/35663_AJU_side.jpg")
+    assert resolved.missing == ("pers",)
+    assert resolved.transient == ()
+
+
+def test_underscore_alias_is_used_when_the_dotted_file_is_missing() -> None:
+    def fetch(url: str) -> bytes:
+        name = url.rsplit("/", 1)[-1]
+        if name.startswith("35663."):
+            raise ImageUnavailable("404")
+        if name == "35663_AJU.jpg":
+            return b"main"
+        if name == "35663_AJU_side.jpg":
+            return b"side"
+        raise ImageUnavailable("404")
+
+    resolved = resolve_catalog_views("35663.AJU", fetch)
+    assert resolved.urls["main"].endswith("/35663_AJU.jpg")
+    assert resolved.missing == ("pers",)
+
+
+def test_transient_download_is_not_a_missing_image() -> None:
+    def fetch(url: str) -> bytes:
+        raise ImageFetchError("timed out")
+
+    resolved = resolve_catalog_views("49558_B", fetch)
+    assert resolved.hashes == {}
+    assert resolved.missing == ()
+    assert len(resolved.transient) == 3
+    with pytest.raises(ImageFetchError):
+        fetch_view_hashes({"main": "https://example/main.jpg"}, fetch)
 
 
 def test_fingerprint_uses_downloaded_views_only() -> None:
