@@ -25,6 +25,8 @@ from data.prepare_metric_catalog import (
     load_held_out_ids,
     write_outputs,
 )
+
+VALIDATION_PATH = HOLDOUT_PATH.with_name("metric_validation_ids.json")
 from embeddings.catalog_index import CACHE_DIR, CACHE_META
 from embeddings.metric_catalog import EMBEDDING_MODEL, build_manifest, summarize
 from evaluation.manifest_refresh import (
@@ -42,6 +44,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Refresh and reconcile the recognition training manifest")
     parser.add_argument("--previous", type=Path, default=PREVIOUS_DIR / "manifest.jsonl")
     parser.add_argument("--holdout-file", type=Path, default=HOLDOUT_PATH)
+    parser.add_argument("--validation-file", type=Path, default=VALIDATION_PATH)
     parser.add_argument("--out", type=Path, default=OUT_ROOT)
     parser.add_argument("--index-meta", type=Path, default=CACHE_DIR / CACHE_META)
     return parser.parse_args(argv)
@@ -83,6 +86,7 @@ def build_report(
     embedding_keys: list[tuple[int, str]],
     index_payload: dict[str, Any] | None,
     pinned: set[int],
+    validation_ids: set[int],
     holdout_file: Path,
     generated_at: str,
 ) -> dict[str, Any]:
@@ -96,6 +100,7 @@ def build_report(
         embedding_keys=embedding_keys,
         index_payload=index_payload,
         pinned_holdout=pinned,
+        pinned_validation=validation_ids,
     )
     return {
         "generated_at": generated_at,
@@ -113,6 +118,7 @@ def run(argv: list[str] | None = None) -> dict[str, Any]:
     load_dotenv()
     previous = load_jsonl(args.previous)
     pinned = load_held_out_ids(args.holdout_file) if args.holdout_file.is_file() else set()
+    validation_ids = load_held_out_ids(args.validation_file) if args.validation_file.is_file() else set()
     client = DbApiClient()
     models, toe_shape_status = load_catalog_models(client)
     model_ids = [int(row["id"]) for row in models]
@@ -131,6 +137,7 @@ def run(argv: list[str] | None = None) -> dict[str, Any]:
         embedding_keys=embedding_keys,
         index_payload=load_index_payload(args.index_meta),
         pinned=pinned,
+        validation_ids=validation_ids,
         holdout_file=args.holdout_file,
         generated_at=generated_at,
     )
@@ -167,6 +174,8 @@ def main(argv: list[str] | None = None) -> int:
                 "index_state": reconciliation["index_state"],
                 "holdout_preserved": holdout["preserved"],
                 "holdout_pinned": holdout["pinned"],
+                "validation_preserved": reconciliation["validation"]["preserved"],
+                "validation_pinned": reconciliation["validation"]["pinned"],
                 "actions": reconciliation["actions"],
             },
             indent=2,

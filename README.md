@@ -186,6 +186,8 @@ Detail is optional. A missing `_det.jpg` is `IMAGE_NOT_FOUND` for that view and 
 python -m embeddings.backfill_detail
 ```
 
+If the catalog reload fails after the rows are stored, the command exits non-zero. Retry only the reload with `python -m embeddings.backfill_detail --refresh-only`.
+
 | Field | Value |
 | --- | --- |
 | Model name | `google/siglip-base-patch16-224` (SigLIP) |

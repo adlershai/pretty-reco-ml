@@ -1,0 +1,296 @@
+{
+  "paired_query_ids": 956,
+  "missing_from_four_view": [],
+  "identity": {
+    "three_view": {
+      "queries": 322,
+      "scored": 322,
+      "out_of_catalog": 0,
+      "not_run": 0,
+      "coverage": 1.0,
+      "primary_metric": "recall@10",
+      "recall@1": 0.13975155279503104,
+      "recall@5": 0.27639751552795033,
+      "recall@10": 0.37577639751552794,
+      "mrr": 0.20470275066548366,
+      "category_mismatch_rate": 0.18702290076335878,
+      "toe_shape_mismatch_rate": 0.2748091603053435,
+      "verifier": {
+        "ran": 0,
+        "accuracy": null,
+        "abstention": null,
+        "false_acceptance": null
+      }
+    },
+    "four_view": {
+      "queries": 322,
+      "scored": 322,
+      "out_of_catalog": 0,
+      "not_run": 0,
+      "coverage": 1.0,
+      "primary_metric": "recall@10",
+      "recall@1": 0.18633540372670807,
+      "recall@5": 0.34782608695652173,
+      "recall@10": 0.4409937888198758,
+      "mrr": 0.25498250024647556,
+      "category_mismatch_rate": 0.16370106761565836,
+      "toe_shape_mismatch_rate": 0.27402135231316727,
+      "verifier": {
+        "ran": 0,
+        "accuracy": null,
+        "abstention": null,
+        "false_acceptance": null
+      }
+    },
+    "delta": {
+      "recall@1": 0.04658385093167702,
+      "recall@5": 0.0714285714285714,
+      "recall@10": 0.06521739130434784,
+      "mrr": 0.050279749580991906
+    }
+  },
+  "by_source": {
+    "historical": {
+      "three_view": {
+        "queries": 19,
+        "scored": 19,
+        "out_of_catalog": 0,
+        "not_run": 0,
+        "coverage": 1.0,
+        "primary_metric": "recall@10",
+        "recall@1": 0.5263157894736842,
+        "recall@5": 0.8421052631578947,
+        "recall@10": 0.8947368421052632,
+        "mrr": 0.6610275689223057,
+        "category_mismatch_rate": 0.0,
+        "toe_shape_mismatch_rate": 0.3684210526315789,
+        "verifier": {
+          "ran": 0,
+          "accuracy": null,
+          "abstention": null,
+          "false_acceptance": null
+        }
+      },
+      "four_view": {
+        "queries": 19,
+        "scored": 19,
+        "out_of_catalog": 0,
+        "not_run": 0,
+        "coverage": 1.0,
+        "primary_metric": "recall@10",
+        "recall@1": 0.5263157894736842,
+        "recall@5": 0.7368421052631579,
+        "recall@10": 0.8947368421052632,
+        "mrr": 0.6359649122807017,
+        "category_mismatch_rate": 0.0,
+        "toe_shape_mismatch_rate": 0.15789473684210525,
+        "verifier": {
+          "ran": 0,
+          "accuracy": null,
+          "abstention": null,
+          "false_acceptance": null
+        }
+      },
+      "delta": {
+        "recall@1": 0.0,
+        "recall@5": -0.10526315789473684,
+        "recall@10": 0.0,
+        "mrr": -0.02506265664160401
+      }
+    },
+    "screenshot": {
+      "three_view": {
+        "queries": 303,
+        "scored": 303,
+        "out_of_catalog": 0,
+        "not_run": 0,
+        "coverage": 1.0,
+        "primary_metric": "recall@10",
+        "recall@1": 0.11551155115511551,
+        "recall@5": 0.24092409240924093,
+        "recall@10": 0.3432343234323432,
+        "mrr": 0.17608832311802616,
+        "category_mismatch_rate": 0.20164609053497942,
+        "toe_shape_mismatch_rate": 0.2674897119341564,
+        "verifier": {
+          "ran": 0,
+          "accuracy": null,
+          "abstention": null,
+          "false_acceptance": null
+        }
+      },
+      "four_view": {
+        "queries": 303,
+        "scored": 303,
+        "out_of_catalog": 0,
+        "not_run": 0,
+        "coverage": 1.0,
+        "primary_metric": "recall@10",
+        "recall@1": 0.16501650165016502,
+        "recall@5": 0.3234323432343234,
+        "recall@10": 0.41254125412541254,
+        "mrr": 0.23109251401330624,
+        "category_mismatch_rate": 0.17557251908396945,
+        "toe_shape_mismatch_rate": 0.2824427480916031,
+        "verifier": {
+          "ran": 0,
+          "accuracy": null,
+          "abstention": null,
+          "false_acceptance": null
+        }
+      },
+      "delta": {
+        "recall@1": 0.04950495049504951,
+        "recall@5": 0.08250825082508248,
+        "recall@10": 0.06930693069306931,
+        "mrr": 0.05500419089528008
+      }
+    }
+  },
+  "by_split": {
+    "held_out": {
+      "three_view": {
+        "queries": 80,
+        "scored": 80,
+        "out_of_catalog": 0,
+        "not_run": 0,
+        "coverage": 1.0,
+        "primary_metric": "recall@10",
+        "recall@1": 0.1125,
+        "recall@5": 0.2125,
+        "recall@10": 0.3125,
+        "mrr": 0.16432043650793648,
+        "category_mismatch_rate": 0.2878787878787879,
+        "toe_shape_mismatch_rate": 0.25757575757575757,
+        "verifier": {
+          "ran": 0,
+          "accuracy": null,
+          "abstention": null,
+          "false_acceptance": null
+        }
+      },
+      "four_view": {
+        "queries": 80,
+        "scored": 80,
+        "out_of_catalog": 0,
+        "not_run": 0,
+        "coverage": 1.0,
+        "primary_metric": "recall@10",
+        "recall@1": 0.125,
+        "recall@5": 0.2625,
+        "recall@10": 0.3375,
+        "mrr": 0.18095238095238095,
+        "category_mismatch_rate": 0.2222222222222222,
+        "toe_shape_mismatch_rate": 0.2916666666666667,
+        "verifier": {
+          "ran": 0,
+          "accuracy": null,
+          "abstention": null,
+          "false_acceptance": null
+        }
+      },
+      "delta": {
+        "recall@1": 0.012499999999999997,
+        "recall@5": 0.05000000000000002,
+        "recall@10": 0.025000000000000022,
+        "mrr": 0.016631944444444463
+      }
+    },
+    "train": {
+      "three_view": {
+        "queries": 242,
+        "scored": 242,
+        "out_of_catalog": 0,
+        "not_run": 0,
+        "coverage": 1.0,
+        "primary_metric": "recall@10",
+        "recall@1": 0.1487603305785124,
+        "recall@5": 0.2975206611570248,
+        "recall@10": 0.39669421487603307,
+        "mrr": 0.21805227600682156,
+        "category_mismatch_rate": 0.15306122448979592,
+        "toe_shape_mismatch_rate": 0.28061224489795916,
+        "verifier": {
+          "ran": 0,
+          "accuracy": null,
+          "abstention": null,
+          "false_acceptance": null
+        }
+      },
+      "four_view": {
+        "queries": 242,
+        "scored": 242,
+        "out_of_catalog": 0,
+        "not_run": 0,
+        "coverage": 1.0,
+        "primary_metric": "recall@10",
+        "recall@1": 0.2066115702479339,
+        "recall@5": 0.3760330578512397,
+        "recall@10": 0.47520661157024796,
+        "mrr": 0.2794552669552672,
+        "category_mismatch_rate": 0.14354066985645933,
+        "toe_shape_mismatch_rate": 0.2679425837320574,
+        "verifier": {
+          "ran": 0,
+          "accuracy": null,
+          "abstention": null,
+          "false_acceptance": null
+        }
+      },
+      "delta": {
+        "recall@1": 0.05785123966942149,
+        "recall@5": 0.07851239669421489,
+        "recall@10": 0.07851239669421489,
+        "mrr": 0.06140299094844562
+      }
+    }
+  },
+  "structural": {
+    "three_view": {
+      "queries": 634,
+      "scored": 634,
+      "out_of_catalog": 0,
+      "not_run": 0,
+      "coverage": 1.0,
+      "primary_metric": "recall@10",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "category_mismatch_rate": 0.0,
+      "toe_shape_mismatch_rate": 0.0,
+      "verifier": {
+        "ran": 0,
+        "accuracy": null,
+        "abstention": null,
+        "false_acceptance": null
+      }
+    },
+    "four_view": {
+      "queries": 634,
+      "scored": 634,
+      "out_of_catalog": 0,
+      "not_run": 0,
+      "coverage": 1.0,
+      "primary_metric": "recall@10",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "category_mismatch_rate": 0.0,
+      "toe_shape_mismatch_rate": 0.0,
+      "verifier": {
+        "ran": 0,
+        "accuracy": null,
+        "abstention": null,
+        "false_acceptance": null
+      }
+    },
+    "delta": {
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0
+    }
+  }
+}

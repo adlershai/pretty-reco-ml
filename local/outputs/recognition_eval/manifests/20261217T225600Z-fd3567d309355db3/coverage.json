@@ -1,0 +1,6882 @@
+{
+  "generated_at": "2026-12-17T22:56:00Z",
+  "manifest_version": "fd3567d309355db3",
+  "previous_manifest_rows": 2728,
+  "coverage": {
+    "models": 2728,
+    "splits": {
+      "train": 2381,
+      "excluded": 83,
+      "held_out": 264
+    },
+    "views_embedded": {
+      "main": 2725,
+      "pers": 1718,
+      "side": 2727,
+      "det": 729
+    },
+    "trainable_models": 2645,
+    "toe_shape_labeled": 2645,
+    "trainable_missing_main": [
+      2178
+    ],
+    "trainable_missing_side": [
+      2378
+    ]
+  },
+  "changes": {
+    "new_models": [],
+    "removed_models": [],
+    "view_changes": [
+      {
+        "model_id": 5,
+        "model": "40569_AN",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 20,
+        "model": "35663.PO",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 21,
+        "model": "35663.OU",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 22,
+        "model": "35663.OT",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 23,
+        "model": "35663.OV",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 24,
+        "model": "37725.C",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 27,
+        "model": "40724.R",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 108,
+        "model": "35663.I",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 121,
+        "model": "50114_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 122,
+        "model": "50114_F",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 280,
+        "model": "50327_F",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 519,
+        "model": "48627_I",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 605,
+        "model": "44843_X",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 617,
+        "model": "44097_AC",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 618,
+        "model": "50744_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 620,
+        "model": "37725_CX",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 622,
+        "model": "40724_AV",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 623,
+        "model": "40724_BY",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 624,
+        "model": "40724_BZ",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 625,
+        "model": "40724_CA",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 626,
+        "model": "40724_CB",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 628,
+        "model": "49873_P",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 629,
+        "model": "50709_H",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 630,
+        "model": "51555_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 631,
+        "model": "51578_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 632,
+        "model": "51578_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 633,
+        "model": "51586_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 634,
+        "model": "51586_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 635,
+        "model": "51586_C",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 636,
+        "model": "51626_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 637,
+        "model": "51626_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 638,
+        "model": "51626_C",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 639,
+        "model": "51701_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 640,
+        "model": "51701_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 641,
+        "model": "46998_AT",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 642,
+        "model": "46998_AU",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 643,
+        "model": "47911_D",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 644,
+        "model": "48780_DG",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 646,
+        "model": "49166_AX",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 647,
+        "model": "49166_AY",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 648,
+        "model": "50320_F",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 650,
+        "model": "50320_K",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 651,
+        "model": "50674_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 652,
+        "model": "50674_D",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 653,
+        "model": "51074_G",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 655,
+        "model": "51571_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 656,
+        "model": "51587_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 657,
+        "model": "51628_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 658,
+        "model": "51628_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 659,
+        "model": "51629_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 660,
+        "model": "51629_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 661,
+        "model": "51630_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 662,
+        "model": "51679_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 663,
+        "model": "51683_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 664,
+        "model": "51684_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 665,
+        "model": "52013_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 666,
+        "model": "52015_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 667,
+        "model": "35663_CAO",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 671,
+        "model": "43357_BQ",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 672,
+        "model": "43357_BU",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 675,
+        "model": "47911_C",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 677,
+        "model": "49166_AZ",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 678,
+        "model": "51555_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 679,
+        "model": "51689_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 680,
+        "model": "52007_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 681,
+        "model": "52011_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 685,
+        "model": "48793_AV",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 686,
+        "model": "48793_AW",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 687,
+        "model": "48793_BA",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 688,
+        "model": "48807_U",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 689,
+        "model": "48807_W",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 690,
+        "model": "49068_E",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 691,
+        "model": "49873_N",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 692,
+        "model": "50327_Q",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 693,
+        "model": "51141_C",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 694,
+        "model": "51579_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 695,
+        "model": "52005_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 703,
+        "model": "51826_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 704,
+        "model": "51826_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 711,
+        "model": "48917_BE",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 712,
+        "model": "48917_BF",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 713,
+        "model": "48917_BG",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 714,
+        "model": "48917_M",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 717,
+        "model": "50625_C",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 719,
+        "model": "51074_F",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 721,
+        "model": "51520_I",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 722,
+        "model": "51604_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 723,
+        "model": "51604_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 725,
+        "model": "51615_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 726,
+        "model": "51620_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 727,
+        "model": "51621_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 733,
+        "model": "50585_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 739,
+        "model": "52002_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 740,
+        "model": "52003_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 741,
+        "model": "52008_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 742,
+        "model": "52008_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 743,
+        "model": "52008_C",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 749,
+        "model": "44833.E",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 752,
+        "model": "49729_L",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 758,
+        "model": "50918_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 766,
+        "model": "50272_C",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 767,
+        "model": "50272_D",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 769,
+        "model": "50638_C",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 770,
+        "model": "50709_C",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 771,
+        "model": "52014_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 772,
+        "model": "50876_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 773,
+        "model": "50876_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 783,
+        "model": "51597_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 784,
+        "model": "51597_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 785,
+        "model": "51597_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 787,
+        "model": "51662_C",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 788,
+        "model": "51701_H",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 789,
+        "model": "52086_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 790,
+        "model": "52086_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 791,
+        "model": "52127_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 792,
+        "model": "52127_C",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 793,
+        "model": "52210_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 794,
+        "model": "52210_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 795,
+        "model": "52238_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 796,
+        "model": "52344_C",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 797,
+        "model": "52344_D",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 798,
+        "model": "40724_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 799,
+        "model": "40724_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 800,
+        "model": "40724_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 801,
+        "model": "40724_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 802,
+        "model": "40724_005",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 803,
+        "model": "40724_006",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 804,
+        "model": "40724_007",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 805,
+        "model": "40724.S",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 806,
+        "model": "44833_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 807,
+        "model": "44833_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 809,
+        "model": "49438_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 810,
+        "model": "49873_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 811,
+        "model": "49873_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 812,
+        "model": "51208_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 813,
+        "model": "51578_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 814,
+        "model": "51578_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 815,
+        "model": "51630_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 816,
+        "model": "51701_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 817,
+        "model": "51701_C",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 818,
+        "model": "52048_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 819,
+        "model": "52048_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 820,
+        "model": "52048_C",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 821,
+        "model": "52240_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 822,
+        "model": "52348_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 823,
+        "model": "52348_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 824,
+        "model": "52505_C",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 825,
+        "model": "52506_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 826,
+        "model": "51064_D",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 827,
+        "model": "51162_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 828,
+        "model": "51162_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 829,
+        "model": "51162_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 831,
+        "model": "51586_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 832,
+        "model": "52054_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 833,
+        "model": "52054_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 834,
+        "model": "52059_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 836,
+        "model": "52130_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 837,
+        "model": "52130_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 838,
+        "model": "52198_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 839,
+        "model": "52202_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 840,
+        "model": "52343_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 841,
+        "model": "52343_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 842,
+        "model": "52346_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 843,
+        "model": "52346_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 844,
+        "model": "52350_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 845,
+        "model": "52350_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 846,
+        "model": "52351_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 848,
+        "model": "52102_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 849,
+        "model": "52198_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 850,
+        "model": "52339_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 851,
+        "model": "40724_008",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 852,
+        "model": "44843_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 853,
+        "model": "48627_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 854,
+        "model": "48629_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 855,
+        "model": "48629_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 856,
+        "model": "48629_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 857,
+        "model": "48629_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 858,
+        "model": "49512_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 859,
+        "model": "49512_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 860,
+        "model": "50313_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 861,
+        "model": "50313_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 862,
+        "model": "50327_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 863,
+        "model": "50327_005",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 864,
+        "model": "52088_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 865,
+        "model": "52088_C",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 866,
+        "model": "52102_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 867,
+        "model": "52105_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 868,
+        "model": "52127_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 869,
+        "model": "52196_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 870,
+        "model": "52344_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 871,
+        "model": "52344_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 872,
+        "model": "52504_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 873,
+        "model": "52509_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 874,
+        "model": "52509_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 875,
+        "model": "52157_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 876,
+        "model": "40569_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 877,
+        "model": "40569_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 878,
+        "model": "40569_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 879,
+        "model": "40569_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 880,
+        "model": "44097_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 881,
+        "model": "48627_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 882,
+        "model": "49490_I",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 883,
+        "model": "49490_J",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 884,
+        "model": "49896_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 885,
+        "model": "49896_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 886,
+        "model": "50330_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 887,
+        "model": "50330_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 888,
+        "model": "51064_G",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 889,
+        "model": "52013_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 890,
+        "model": "52056_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 891,
+        "model": "52087_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 892,
+        "model": "52087_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 893,
+        "model": "52140_D",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 894,
+        "model": "52142_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 895,
+        "model": "52142_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 896,
+        "model": "52347_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 897,
+        "model": "52352_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 898,
+        "model": "48964_P",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 899,
+        "model": "48964_Q",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 900,
+        "model": "52027_C",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 901,
+        "model": "52092_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 902,
+        "model": "52095_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 903,
+        "model": "52145_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 904,
+        "model": "52145_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 905,
+        "model": "52146_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 906,
+        "model": "38165_010",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 907,
+        "model": "47010_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 908,
+        "model": "49490_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 909,
+        "model": "51026_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 910,
+        "model": "51026_C",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 911,
+        "model": "52028_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 912,
+        "model": "52028_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 913,
+        "model": "52046_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 914,
+        "model": "52046_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 915,
+        "model": "52085_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 916,
+        "model": "52094_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 917,
+        "model": "52109_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 918,
+        "model": "52111_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 919,
+        "model": "52111_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 920,
+        "model": "52146_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 921,
+        "model": "52253_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 922,
+        "model": "52253_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 923,
+        "model": "52255_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 924,
+        "model": "52255_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 925,
+        "model": "52264_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 929,
+        "model": "52250_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 930,
+        "model": "52250_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 931,
+        "model": "52257_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 932,
+        "model": "52257_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 933,
+        "model": "52257_D",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 934,
+        "model": "52258_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 935,
+        "model": "52258_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 936,
+        "model": "52259_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 937,
+        "model": "52259_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 938,
+        "model": "52304_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 939,
+        "model": "52304_C",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 940,
+        "model": "52353_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 941,
+        "model": "52353_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 942,
+        "model": "52353_C",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 943,
+        "model": "44940_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 944,
+        "model": "51161_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 945,
+        "model": "51161_E",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 946,
+        "model": "52114_C",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 949,
+        "model": "40724_009",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 950,
+        "model": "40724_010",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 951,
+        "model": "40724_011",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 952,
+        "model": "40724_012",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 953,
+        "model": "44843_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 954,
+        "model": "49166_005",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 955,
+        "model": "51642_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 956,
+        "model": "51642_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 957,
+        "model": "51662_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 958,
+        "model": "51662_D",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 959,
+        "model": "52026_005",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 960,
+        "model": "52026_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 961,
+        "model": "52563_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 962,
+        "model": "52563_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 963,
+        "model": "52568_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 964,
+        "model": "52590_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 965,
+        "model": "52590_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 966,
+        "model": "52599_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 967,
+        "model": "52622_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 968,
+        "model": "52648_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 969,
+        "model": "52648_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 970,
+        "model": "52649_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 971,
+        "model": "52649_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 972,
+        "model": "52651_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 973,
+        "model": "52651_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 974,
+        "model": "52688_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 975,
+        "model": "52688_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 976,
+        "model": "43283_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 977,
+        "model": "44262_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 978,
+        "model": "49068_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 979,
+        "model": "51074_007",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 980,
+        "model": "51074_008",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 981,
+        "model": "51074_009",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 982,
+        "model": "51586_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 983,
+        "model": "51591_007",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 984,
+        "model": "52134_005",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 985,
+        "model": "52570_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 986,
+        "model": "52600_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 987,
+        "model": "52600_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 988,
+        "model": "52605_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 989,
+        "model": "52630_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 990,
+        "model": "52648_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 991,
+        "model": "52669_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 992,
+        "model": "52669_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 993,
+        "model": "52768_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 994,
+        "model": "52800_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 995,
+        "model": "52800_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 996,
+        "model": "52800_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 997,
+        "model": "43283_007",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 998,
+        "model": "43283_008",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 999,
+        "model": "44097_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1000,
+        "model": "44262_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1001,
+        "model": "44262_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1002,
+        "model": "44940_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1003,
+        "model": "44940_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1004,
+        "model": "50584_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1005,
+        "model": "50584_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1006,
+        "model": "50628_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1007,
+        "model": "50628_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1008,
+        "model": "51604_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1009,
+        "model": "51604_019",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1010,
+        "model": "51604_021",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1011,
+        "model": "51604_F",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1012,
+        "model": "52008_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1015,
+        "model": "52008_005",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1016,
+        "model": "52207_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1017,
+        "model": "52207_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1018,
+        "model": "52207_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1019,
+        "model": "52537_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1020,
+        "model": "52537_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1021,
+        "model": "52602_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1022,
+        "model": "52602_005",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1023,
+        "model": "52622_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1024,
+        "model": "52624_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1025,
+        "model": "52667_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1026,
+        "model": "52769_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1027,
+        "model": "52769_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1028,
+        "model": "52797_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1029,
+        "model": "52797_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1034,
+        "model": "52352_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1035,
+        "model": "52352_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1036,
+        "model": "44875_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1037,
+        "model": "44875_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1038,
+        "model": "48917_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1039,
+        "model": "48917_007",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1040,
+        "model": "48917_008",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1041,
+        "model": "49659_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1042,
+        "model": "49659_D",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1043,
+        "model": "49871_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1044,
+        "model": "49871_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1045,
+        "model": "52160_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1046,
+        "model": "52160_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1047,
+        "model": "52550_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1048,
+        "model": "52550_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1049,
+        "model": "40724_013",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1050,
+        "model": "46454_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1051,
+        "model": "47911_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1052,
+        "model": "51604_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1053,
+        "model": "51604_020",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1054,
+        "model": "51677_C",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1055,
+        "model": "52008_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1057,
+        "model": "52597_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1058,
+        "model": "52597_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1059,
+        "model": "52604_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1060,
+        "model": "52622_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1061,
+        "model": "52792_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1062,
+        "model": "52792_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1063,
+        "model": "52792_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1064,
+        "model": "52562_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1065,
+        "model": "52645_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1066,
+        "model": "49964_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1067,
+        "model": "49964_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1068,
+        "model": "51604_I",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1069,
+        "model": "51604_J",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1070,
+        "model": "51761_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1071,
+        "model": "52312_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1072,
+        "model": "52312_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1073,
+        "model": "52548_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1074,
+        "model": "52548_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1075,
+        "model": "52582_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1076,
+        "model": "52582_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1077,
+        "model": "52787_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1078,
+        "model": "52787_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1079,
+        "model": "51074_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1080,
+        "model": "51074_010",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1081,
+        "model": "51665_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1082,
+        "model": "51665_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1083,
+        "model": "51926_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1084,
+        "model": "51926_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1085,
+        "model": "52537_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1086,
+        "model": "52587_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1087,
+        "model": "52587_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1088,
+        "model": "52611_008",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1089,
+        "model": "52611_009",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1090,
+        "model": "52656_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1091,
+        "model": "52656_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1092,
+        "model": "52692_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1093,
+        "model": "52692_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1094,
+        "model": "53236_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1095,
+        "model": "50744_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1097,
+        "model": "51541_B",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1098,
+        "model": "51737_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1099,
+        "model": "51737_G",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1100,
+        "model": "51864_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1101,
+        "model": "51864_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1102,
+        "model": "51925_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1103,
+        "model": "51925_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1104,
+        "model": "52012_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1105,
+        "model": "52012_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1106,
+        "model": "52770_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1107,
+        "model": "52770_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1108,
+        "model": "52807_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1109,
+        "model": "52227_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1110,
+        "model": "52599_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1111,
+        "model": "40724_017",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1112,
+        "model": "40724_020",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1113,
+        "model": "43283_011",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1114,
+        "model": "43283_012",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1115,
+        "model": "48629_005",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1116,
+        "model": "48629_006",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1117,
+        "model": "50321_006",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1118,
+        "model": "51079_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1119,
+        "model": "51079_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1120,
+        "model": "52199_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1121,
+        "model": "52199_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1122,
+        "model": "52214_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1123,
+        "model": "52214_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1124,
+        "model": "52508_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1125,
+        "model": "52508_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1127,
+        "model": "53235_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1128,
+        "model": "53235_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1129,
+        "model": "53235_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1130,
+        "model": "53235_005",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1131,
+        "model": "53243_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1132,
+        "model": "53243_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1133,
+        "model": "53258_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1134,
+        "model": "53259_006",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1135,
+        "model": "53259_007",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1136,
+        "model": "53272_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1137,
+        "model": "53272_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1138,
+        "model": "53571_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1139,
+        "model": "53571_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1140,
+        "model": "40724_019",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1141,
+        "model": "44843_005",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1142,
+        "model": "44843_006",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1144,
+        "model": "48456_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1145,
+        "model": "49438_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1146,
+        "model": "50465_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1147,
+        "model": "50465_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1148,
+        "model": "51539_005",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1149,
+        "model": "51539_007",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1150,
+        "model": "51591_017",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1151,
+        "model": "51591_018",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1152,
+        "model": "51591_019",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1153,
+        "model": "52134_007",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1154,
+        "model": "52450_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1155,
+        "model": "52599_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1156,
+        "model": "53048_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1157,
+        "model": "53048_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1158,
+        "model": "53229_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1159,
+        "model": "53229_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1160,
+        "model": "53254_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1161,
+        "model": "53254_012",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1162,
+        "model": "53564_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1163,
+        "model": "53564_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1164,
+        "model": "53564_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1165,
+        "model": "53565_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1166,
+        "model": "53565_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1167,
+        "model": "53571_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1168,
+        "model": "53572_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1169,
+        "model": "53804_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1170,
+        "model": "49849_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1171,
+        "model": "49849_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1172,
+        "model": "49873_017",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1173,
+        "model": "50321_019",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1174,
+        "model": "51823_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1175,
+        "model": "51823_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1176,
+        "model": "52056_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1177,
+        "model": "52508_006",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1178,
+        "model": "52655_006",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1179,
+        "model": "52655_012",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1180,
+        "model": "53049_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1181,
+        "model": "53542_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1182,
+        "model": "53567_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1183,
+        "model": "53567_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1184,
+        "model": "53569_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1185,
+        "model": "53569_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1186,
+        "model": "53572_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1187,
+        "model": "53573_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1188,
+        "model": "53576_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1189,
+        "model": "53576_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1190,
+        "model": "53662_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1191,
+        "model": "53662_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1192,
+        "model": "53664_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1193,
+        "model": "53664_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1194,
+        "model": "44843_011",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1195,
+        "model": "52134_006",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1196,
+        "model": "52134_013",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1197,
+        "model": "52508_007",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1198,
+        "model": "53140_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1199,
+        "model": "53562_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1200,
+        "model": "53562_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1201,
+        "model": "53563_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1202,
+        "model": "53563_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1203,
+        "model": "53568_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1204,
+        "model": "44843_009",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1205,
+        "model": "44843_010",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1206,
+        "model": "50549_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1207,
+        "model": "50549_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1208,
+        "model": "51370_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1209,
+        "model": "52134_012",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1210,
+        "model": "52577_010",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1211,
+        "model": "52989_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1212,
+        "model": "52994_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1213,
+        "model": "52994_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1214,
+        "model": "52994_005",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1215,
+        "model": "52999_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1216,
+        "model": "53212_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1217,
+        "model": "53212_005",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1218,
+        "model": "53541_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1219,
+        "model": "53541_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1220,
+        "model": "53570_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1221,
+        "model": "53570_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1222,
+        "model": "40569_010",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1223,
+        "model": "52731_009",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1224,
+        "model": "52731_010",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1225,
+        "model": "40724_014",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1226,
+        "model": "40724_015",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1227,
+        "model": "40724_021",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1228,
+        "model": "44843_008",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1229,
+        "model": "49919_007",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1231,
+        "model": "51074_014",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1232,
+        "model": "51074_015",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1233,
+        "model": "52054_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1234,
+        "model": "52134_011",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1235,
+        "model": "53031_005",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1236,
+        "model": "53037_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1237,
+        "model": "53067_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1238,
+        "model": "53139_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1239,
+        "model": "53245_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1240,
+        "model": "53566_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1241,
+        "model": "53572_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1242,
+        "model": "50724_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1243,
+        "model": "50724_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1244,
+        "model": "53079_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1245,
+        "model": "53079_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1246,
+        "model": "53079_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1247,
+        "model": "53198_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1248,
+        "model": "53198_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1249,
+        "model": "53198_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1250,
+        "model": "53204_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1251,
+        "model": "53204_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1252,
+        "model": "53376_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1253,
+        "model": "53425_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1254,
+        "model": "53467_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1255,
+        "model": "53467_007",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1256,
+        "model": "44097_006",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1258,
+        "model": "53475_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1259,
+        "model": "53660_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1260,
+        "model": "53661_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1261,
+        "model": "52347_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1262,
+        "model": "52347_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1263,
+        "model": "44940_006",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1264,
+        "model": "44940_007",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1265,
+        "model": "47009_006",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1266,
+        "model": "49166_006",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1267,
+        "model": "51539_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1268,
+        "model": "52577_008",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1269,
+        "model": "52577_009",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1270,
+        "model": "52989_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1271,
+        "model": "53566_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1272,
+        "model": "53566_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1309,
+        "model": "46278_007",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1310,
+        "model": "46278_008",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1311,
+        "model": "48404_BV",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1313,
+        "model": "49166_009",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1314,
+        "model": "49166_010",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1315,
+        "model": "49438_005",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1316,
+        "model": "49452_F",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1317,
+        "model": "49512_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1318,
+        "model": "51517_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1319,
+        "model": "51517_005",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1320,
+        "model": "52797_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1321,
+        "model": "52800_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1322,
+        "model": "52800_006",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1323,
+        "model": "52800_007",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1324,
+        "model": "53158_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1325,
+        "model": "53158_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1326,
+        "model": "53158_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1327,
+        "model": "53160_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1328,
+        "model": "53160_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1329,
+        "model": "53649_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1330,
+        "model": "53649_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1331,
+        "model": "53649_006",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1332,
+        "model": "53681_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1333,
+        "model": "53681_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1334,
+        "model": "53698_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1335,
+        "model": "53698_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1336,
+        "model": "53700_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1337,
+        "model": "53771_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1338,
+        "model": "53993_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1339,
+        "model": "53993_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1340,
+        "model": "53994_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1341,
+        "model": "53994_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1342,
+        "model": "54101_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1343,
+        "model": "40569_013",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1344,
+        "model": "40569_020",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1345,
+        "model": "40569_021",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1346,
+        "model": "44097_012",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1347,
+        "model": "40724_023",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1348,
+        "model": "40724_024",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1349,
+        "model": "40724_025",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1350,
+        "model": "40724_028",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1351,
+        "model": "49166_011",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1352,
+        "model": "49166_012",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1353,
+        "model": "51873_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1354,
+        "model": "51873_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1355,
+        "model": "52800_008",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1356,
+        "model": "52800_009",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1357,
+        "model": "53073_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1358,
+        "model": "53073_005",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1359,
+        "model": "53152_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1360,
+        "model": "53152_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1361,
+        "model": "53480_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1362,
+        "model": "53480_005",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1363,
+        "model": "53481_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1364,
+        "model": "53481_005",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1365,
+        "model": "53602_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1366,
+        "model": "54114_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1367,
+        "model": "54114_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1368,
+        "model": "54114_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1369,
+        "model": "54115_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1370,
+        "model": "54115_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1371,
+        "model": "49068_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1372,
+        "model": "50321_025",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1373,
+        "model": "51824_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1374,
+        "model": "51824_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1375,
+        "model": "52010_005",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1376,
+        "model": "53480_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1377,
+        "model": "53602_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1378,
+        "model": "53603_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1379,
+        "model": "53603_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1380,
+        "model": "53603_007",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1381,
+        "model": "53749_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1382,
+        "model": "53771_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1402,
+        "model": "35663_OT",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1403,
+        "model": "35663_PO",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1414,
+        "model": "37725_C",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 1451,
+        "model": "40724_R",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2197,
+        "model": "40724_S",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2425,
+        "model": "35663.MH",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2878,
+        "model": "49166_008",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2879,
+        "model": "49166_013",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2880,
+        "model": "49512_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2881,
+        "model": "51586_010",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2882,
+        "model": "51586_011",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2883,
+        "model": "51839_007",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2884,
+        "model": "51839_010",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2885,
+        "model": "52010_006",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2886,
+        "model": "52207_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2887,
+        "model": "52207_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2888,
+        "model": "52207_005",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2889,
+        "model": "53073_006",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2890,
+        "model": "53160_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2891,
+        "model": "53165_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2892,
+        "model": "53165_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2893,
+        "model": "53235_007",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2894,
+        "model": "53235_009",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2895,
+        "model": "53235_010",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2896,
+        "model": "53235_011",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2897,
+        "model": "54101_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2898,
+        "model": "54101_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2899,
+        "model": "54158_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2900,
+        "model": "54158_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2901,
+        "model": "54158_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2935,
+        "model": "51604_012",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2936,
+        "model": "51604_035",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2937,
+        "model": "52792_006",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2938,
+        "model": "53153_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2939,
+        "model": "53483_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2940,
+        "model": "53483_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2941,
+        "model": "53603_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2942,
+        "model": "50322_084",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2943,
+        "model": "53429_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2944,
+        "model": "53687_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2945,
+        "model": "53687_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2946,
+        "model": "53803_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2947,
+        "model": "53803_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2948,
+        "model": "53886_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2949,
+        "model": "53886_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2951,
+        "model": "37667_018",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2952,
+        "model": "37667_020",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2953,
+        "model": "49872_009",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2954,
+        "model": "49872_011",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2955,
+        "model": "53153_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2956,
+        "model": "53165_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2957,
+        "model": "53682_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2958,
+        "model": "53682_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2959,
+        "model": "53889_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2960,
+        "model": "53926_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2961,
+        "model": "53926_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2962,
+        "model": "53955_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2963,
+        "model": "53955_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2964,
+        "model": "53955_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2965,
+        "model": "49610_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2966,
+        "model": "49610_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2967,
+        "model": "49610_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2968,
+        "model": "49612_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2969,
+        "model": "49612_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2970,
+        "model": "50676_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2971,
+        "model": "50676_A",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2972,
+        "model": "54042_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2973,
+        "model": "53738_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2974,
+        "model": "53738_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2975,
+        "model": "53740_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2976,
+        "model": "53740_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2977,
+        "model": "53820_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2978,
+        "model": "53820_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2979,
+        "model": "45554_006",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2980,
+        "model": "45554_007",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2981,
+        "model": "52566_009",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2982,
+        "model": "52791_004",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2983,
+        "model": "53162_001",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2984,
+        "model": "53162_002",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2985,
+        "model": "53483_003",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      },
+      {
+        "model_id": 2986,
+        "model": "53483_005",
+        "added": [
+          "det"
+        ],
+        "removed": []
+      }
+    ],
+    "category_changes": [],
+    "split_changes": [],
+    "toe_shape": {
+      "previous_status": "present",
+      "filled": 0,
+      "still_null": 0,
+      "changed": []
+    }
+  },
+  "reconciliation": {
+    "embedding_model": "google/siglip-base-patch16-224",
+    "stored_views": 7899,
+    "manifest_views": 7899,
+    "manifest_matches_stored_embeddings": true,
+    "index_state": "aligned",
+    "index_embedding_model": "google/siglip-base-patch16-224",
+    "index_views": 7899,
+    "stored_views_missing_from_index": [],
+    "index_views_missing_from_storage": [],
+    "manifest_views_missing_from_storage": [],
+    "stored_views_missing_from_manifest": [],
+    "missing_labels": [],
+    "missing_toe_shape": [],
+    "exclusions": [
+      {
+        "model_id": 9,
+        "model": "44097_T",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 10,
+        "model": "44097_U",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 11,
+        "model": "44097_V",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 12,
+        "model": "44097_I",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 13,
+        "model": "44097_S",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 14,
+        "model": "44097_G",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 15,
+        "model": "44097_N",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 16,
+        "model": "44097_R",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 17,
+        "model": "48807_G",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 18,
+        "model": "44097_J",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 315,
+        "model": "44097_X",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 316,
+        "model": "44097_Y",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 317,
+        "model": "44097_Z",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 353,
+        "model": "202375852",
+        "split": "excluded",
+        "category": "Accessories",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 354,
+        "model": "202375851",
+        "split": "excluded",
+        "category": "Accessories",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 355,
+        "model": "202375850",
+        "split": "excluded",
+        "category": "Accessories",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 462,
+        "model": "44097_AB",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 463,
+        "model": "44097_AA",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 617,
+        "model": "44097_AC",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 688,
+        "model": "48807_U",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 689,
+        "model": "48807_W",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 880,
+        "model": "44097_001",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 926,
+        "model": "69111_B",
+        "split": "excluded",
+        "category": "Accessories",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 927,
+        "model": "69111_C",
+        "split": "excluded",
+        "category": "Accessories",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 928,
+        "model": "69111_D",
+        "split": "excluded",
+        "category": "Accessories",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 999,
+        "model": "44097_003",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 1030,
+        "model": "69111_A",
+        "split": "excluded",
+        "category": "Accessories",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1031,
+        "model": "69111_F",
+        "split": "excluded",
+        "category": "Accessories",
+        "views": [
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1032,
+        "model": "69152_A",
+        "split": "excluded",
+        "category": "Accessories",
+        "views": [
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1256,
+        "model": "44097_006",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 1257,
+        "model": "44097_M",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1346,
+        "model": "44097_012",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 1475,
+        "model": "44097_K",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1476,
+        "model": "44097_L",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1478,
+        "model": "44097_O",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1811,
+        "model": "39976.BC",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1812,
+        "model": "39976.Q",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1819,
+        "model": "40569_Y",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1820,
+        "model": "40569_Z",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1847,
+        "model": "43666.A",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1970,
+        "model": "48807_A",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1971,
+        "model": "48807_B",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2462,
+        "model": "38170.GB",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2463,
+        "model": "38172.CS",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2464,
+        "model": "38172.CT",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2465,
+        "model": "38172.CX",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2466,
+        "model": "38172.CY",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2467,
+        "model": "38172.DA",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2468,
+        "model": "38172.DB",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2472,
+        "model": "39270.FQ",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2473,
+        "model": "39272.FG",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2474,
+        "model": "39272.FI",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2475,
+        "model": "39272.FJ",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2476,
+        "model": "39272.FV",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2477,
+        "model": "39272.FY",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2478,
+        "model": "39289.DJ",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2479,
+        "model": "39289.DN",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2480,
+        "model": "39289.DQ",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2483,
+        "model": "39976.AE",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2484,
+        "model": "39976.AJ",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2485,
+        "model": "39976.AW",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2486,
+        "model": "39976.AX",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2487,
+        "model": "39976.AY",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2489,
+        "model": "40569.W",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2490,
+        "model": "40569.X",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2582,
+        "model": "45360.E",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2630,
+        "model": "46947.B",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2631,
+        "model": "46947.C",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2632,
+        "model": "46947.D",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2677,
+        "model": "47400.A",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2678,
+        "model": "47400.B",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2679,
+        "model": "47422.B",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2680,
+        "model": "47422.C",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2747,
+        "model": "47927.B",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2790,
+        "model": "48119.A",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2791,
+        "model": "48120.A",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2792,
+        "model": "48121.A",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2793,
+        "model": "48121.B",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2794,
+        "model": "48121.C",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2816,
+        "model": "48405.A",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2817,
+        "model": "48405.B",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2818,
+        "model": "48405.C",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2926,
+        "model": "44097_W",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      }
+    ],
+    "unembedded": [],
+    "holdout": {
+      "pinned": 264,
+      "held_out": 264,
+      "preserved": true,
+      "missing_from_holdout": [],
+      "unexpected_holdout": []
+    },
+    "validation": {
+      "pinned": 238,
+      "still_train": 238,
+      "preserved": true,
+      "overlap_holdout": [],
+      "missing_from_catalog": [],
+      "moved_off_train": []
+    },
+    "actions": {
+      "embeddings": "unchanged",
+      "index": "unchanged",
+      "reason": "stored embeddings match the active index"
+    }
+  },
+  "catalog_summary": {
+    "models": 2728,
+    "embedding_model": "google/siglip-base-patch16-224",
+    "holdout_fraction": 0.1,
+    "holdout_rule": "Persisted model ids stay held out across catalog updates. A new split is chosen only when requested: newest footwear model ids that already have a SigLIP view, leaving at least two training models in each category. All views of a model stay in one split. Girls, Accessories, unmapped labels, and models with no embeddings are not used to train or to hold out. Existing embedding rows are not rewritten.",
+    "minimum_train_models": 2,
+    "categories_under_two_training_models": {},
+    "by_raw_sub_category": {
+      "Ballerinas": 1469,
+      "Loafers": 298,
+      "Heels": 288,
+      "Shoes": 224,
+      "Sandals": 139,
+      "Boots": 118,
+      "Mules": 87,
+      "Girls": 74,
+      "Classics": 17,
+      "Accessories": 9,
+      "New Arrivals": 2,
+      "heels": 1,
+      "loafers": 1,
+      "New Collection": 1
+    },
+    "by_mapped_category": {
+      "Ballerinas": 1489,
+      "Loafers": 386,
+      "Heels": 289,
+      "Shoes": 224,
+      "Sandals": 139,
+      "Boots": 118,
+      "Girls": 74,
+      "Accessories": 9
+    },
+    "unmapped": {},
+    "splits": {
+      "train": 2381,
+      "excluded": 83,
+      "held_out": 264
+    },
+    "views_embedded": {
+      "main": 2725,
+      "pers": 1718,
+      "side": 2727,
+      "det": 729
+    },
+    "missing_views_by_category": {
+      "main": {
+        "Accessories": 2,
+        "Ballerinas": 1
+      },
+      "pers": {
+        "Ballerinas": 496,
+        "Loafers": 201,
+        "Shoes": 93,
+        "Heels": 84,
+        "Boots": 50,
+        "Girls": 49,
+        "Sandals": 37
+      },
+      "side": {
+        "Boots": 1
+      },
+      "det": {
+        "Ballerinas": 1040,
+        "Loafers": 319,
+        "Heels": 208,
+        "Shoes": 173,
+        "Sandals": 95,
+        "Boots": 88,
+        "Girls": 67,
+        "Accessories": 9
+      }
+    },
+    "models_missing_main": [
+      {
+        "model_id": 1031,
+        "model": "69111_F",
+        "sub_category": "Accessories"
+      },
+      {
+        "model_id": 1032,
+        "model": "69152_A",
+        "sub_category": "Accessories"
+      },
+      {
+        "model_id": 2178,
+        "model": "38165_JV",
+        "sub_category": "Ballerinas"
+      }
+    ],
+    "models_missing_side": [
+      {
+        "model_id": 2378,
+        "model": "49173_B",
+        "sub_category": "Boots"
+      }
+    ],
+    "toe_shape": "present",
+    "siglip": "frozen",
+    "holdout_source": "metric_holdout_ids.json"
+  },
+  "manifest_path": "C:\\Users\\LENOVO\\node-projects\\pretty-ballerinas\\pretty-reco-ml\\local\\outputs\\recognition_eval\\manifests\\20261217T225600Z-fd3567d309355db3\\manifest.jsonl"
+}

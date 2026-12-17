@@ -72,6 +72,34 @@ def manifest_view_keys(rows: Iterable[dict[str, Any]]) -> set[tuple[int, str]]:
     return keys
 
 
+def validation_status(pinned: set[int], manifest: list[dict[str, Any]]) -> dict[str, Any]:
+    """Pinned validation ids stay in train and stay out of the holdout."""
+    by_id = {int(row["model_id"]): row for row in manifest}
+    pinned_ids = {int(model_id) for model_id in pinned}
+    holdout = {int(row["model_id"]) for row in manifest if row.get("split") == "held_out"}
+    overlap = sorted(pinned_ids & holdout)
+    missing = sorted(model_id for model_id in pinned_ids if model_id not in by_id)
+    moved = []
+    for model_id in sorted(pinned_ids - holdout - set(missing)):
+        row = by_id[model_id]
+        if row.get("split") != "train":
+            moved.append(
+                {
+                    "model_id": model_id,
+                    "model": row.get("model") or "",
+                    "split": row.get("split"),
+                }
+            )
+    return {
+        "pinned": len(pinned_ids),
+        "still_train": len(pinned_ids) - len(overlap) - len(missing) - len(moved),
+        "preserved": not overlap and not missing and not moved,
+        "overlap_holdout": overlap,
+        "missing_from_catalog": missing,
+        "moved_off_train": moved,
+    }
+
+
 def holdout_status(pinned: set[int], manifest: list[dict[str, Any]]) -> dict[str, Any]:
     """Pinned ids stay held out. Newly eligible models must not join that set."""
     current = {int(row["model_id"]) for row in manifest if row.get("split") == "held_out"}
@@ -187,6 +215,7 @@ def reconcile_sources(
     embedding_keys: Iterable[tuple[Any, Any]],
     index_payload: dict[str, Any] | None,
     pinned_holdout: set[int],
+    pinned_validation: set[int] | None = None,
 ) -> dict[str, Any]:
     """Compare catalog manifest, stored SigLIP keys, and the active index.
 
@@ -257,6 +286,7 @@ def reconcile_sources(
         "exclusions": exclusions,
         "unembedded": unembedded,
         "holdout": holdout_status(pinned_holdout, manifest),
+        "validation": validation_status(pinned_validation or set(), manifest),
         "actions": {
             "embeddings": "unchanged",
             "index": "unchanged",

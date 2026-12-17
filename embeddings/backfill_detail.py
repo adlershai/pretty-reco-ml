@@ -41,13 +41,92 @@ def detail_urls(model: str) -> list[str]:
     return urls
 
 
+REFRESH_RETRY = "python -m embeddings.backfill_detail --refresh-only"
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Backfill detail-view catalog embeddings")
     parser.add_argument("--dry-run", action="store_true", help="Download and classify, do not encode or write")
     parser.add_argument("--limit", type=int, default=0, help="Max models to consider after the already-stored skip")
     parser.add_argument("--models", default="", help="Comma-separated model codes")
     parser.add_argument("--no-refresh", action="store_true", help="Do not ask the live catalog to reload")
+    parser.add_argument("--refresh-only", action="store_true", help="Reload the live catalog and do not encode")
     return parser.parse_args(argv)
+
+
+def failure_row(model_id: int, code: str, item: dict[str, Any], stage: str, exc: BaseException) -> dict[str, Any]:
+    return {
+        "model_id": model_id,
+        "model": code,
+        "url": item.get("url"),
+        "stage": stage,
+        "error": str(exc),
+    }
+
+
+def persist_detail_batch(
+    batch: list[tuple[int, str, dict[str, Any]]],
+    *,
+    encoder: Any,
+    write: Any,
+    decode: Any = decode_image,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Encode and write one batch. A bad image is recorded; the rest are kept."""
+    written: list[dict[str, Any]] = []
+    failed: list[dict[str, Any]] = []
+    images = []
+    ready: list[tuple[int, str, dict[str, Any]]] = []
+    for model_id, code, item in batch:
+        try:
+            images.append(decode(item["bytes"]))
+            ready.append((model_id, code, item))
+        except Exception as exc:
+            failed.append(failure_row(model_id, code, item, "decode", exc))
+    if not ready:
+        return written, failed
+    try:
+        vectors = list(encoder.encode_batch(images))
+        if len(vectors) != len(ready):
+            raise RuntimeError(f"encoder returned {len(vectors)} vectors for {len(ready)} images")
+        encoded = list(zip(ready, vectors, strict=True))
+    except Exception:
+        encoded = []
+        for image, (model_id, code, item) in zip(images, ready, strict=True):
+            try:
+                encoded.append(((model_id, code, item), encoder.encode(image)))
+            except Exception as exc:
+                failed.append(failure_row(model_id, code, item, "encode", exc))
+    for (model_id, code, item), vector in encoded:
+        try:
+            write(model_id, code, item, vector)
+        except Exception as exc:
+            failed.append(failure_row(model_id, code, item, "write", exc))
+            continue
+        written.append(
+            {
+                "model_id": model_id,
+                "model": code,
+                "url": item["url"],
+                "alias": item["alias"],
+                "sha256": item["sha256"],
+            }
+        )
+    return written, failed
+
+
+def refresh_failed(refresh: dict[str, Any]) -> bool:
+    """True when a requested catalog reload did not succeed."""
+    if refresh.get("skipped"):
+        return str(refresh.get("reason") or "") == "RECO_API_KEY is unset"
+    if refresh.get("error"):
+        return True
+    status = refresh.get("status_code")
+    if not isinstance(status, int) or status >= 400:
+        return True
+    body = refresh.get("body")
+    if isinstance(body, dict) and (body.get("ok") is False or body.get("error")):
+        return True
+    return False
 
 
 def fetch_detail(model: str, session: requests.Session) -> dict[str, Any]:
@@ -101,6 +180,8 @@ def run(argv: list[str] | None = None) -> dict[str, Any]:
     args = parse_args(argv)
     configure_logging()
     load_dotenv()
+    if args.refresh_only:
+        return _finish(args, _refresh_report(args))
     client = DbApiClient()
     models_by_id = load_models_by_id(client)
     wanted = {item.strip() for item in str(args.models or "").split(",") if item.strip()}
@@ -142,9 +223,10 @@ def run(argv: list[str] | None = None) -> dict[str, Any]:
             return
         if encoder is None:
             encoder = VisionEncoder()
-        images = [decode_image(item["bytes"]) for _model_id, _code, item in found_batch]
-        vectors = encoder.encode_batch(images)
-        for (model_id, code, item), vector in zip(found_batch, vectors, strict=True):
+        pending = list(found_batch)
+        found_batch.clear()
+
+        def write(model_id: int, code: str, item: dict[str, Any], vector: Any) -> None:
             row = CatalogImage(
                 model=code,
                 image_type="det",
@@ -156,16 +238,15 @@ def run(argv: list[str] | None = None) -> dict[str, Any]:
                 source_url=item["url"],
             )
             write_embedding(client, row, vector, item["sha256"])
-            written.append(
-                {
-                    "model_id": model_id,
-                    "model": code,
-                    "url": item["url"],
-                    "alias": item["alias"],
-                    "sha256": item["sha256"],
-                }
-            )
-        found_batch.clear()
+
+        try:
+            wrote, problems = persist_detail_batch(pending, encoder=encoder, write=write)
+        except Exception as exc:
+            for model_id, code, item in pending:
+                failed.append(failure_row(model_id, code, item, "batch", exc))
+            return
+        written.extend(wrote)
+        failed.extend(problems)
 
     for index, (model_id, code) in enumerate(pending, start=1):
         item = fetch_detail(code, session)
@@ -188,10 +269,7 @@ def run(argv: list[str] | None = None) -> dict[str, Any]:
 
     refresh = {"skipped": True, "reason": "no writes"}
     if written and not args.dry_run and not args.no_refresh:
-        try:
-            refresh = refresh_live_catalog()
-        except Exception as exc:
-            refresh = {"skipped": False, "error": str(exc)}
+        refresh = _request_refresh()
 
     report = {
         "models": len(pairs),
@@ -206,17 +284,53 @@ def run(argv: list[str] | None = None) -> dict[str, Any]:
         "main_pers_side_rewritten": False,
         "refresh": refresh,
         "failed_rows": failed,
+        "missing_rows": missing,
+        "written_rows": written,
     }
+    return _finish(args, report)
+
+
+def _request_refresh() -> dict[str, Any]:
+    try:
+        refresh = refresh_live_catalog()
+    except Exception as exc:
+        refresh = {"skipped": False, "error": str(exc)}
+    if refresh_failed(refresh):
+        refresh = {**refresh, "retry": REFRESH_RETRY}
+    return refresh
+
+
+def _refresh_report(args: argparse.Namespace) -> dict[str, Any]:
+    return {
+        "models": 0,
+        "already_stored": 0,
+        "considered": 0,
+        "written": 0,
+        "missing": 0,
+        "failed": 0,
+        "alias_used": 0,
+        "dry_run": False,
+        "production_views_rewritten": [],
+        "main_pers_side_rewritten": False,
+        "refresh": _request_refresh(),
+        "failed_rows": [],
+    }
+
+
+def _finish(args: argparse.Namespace, report: dict[str, Any]) -> dict[str, Any]:
+    missing_rows = report.pop("missing_rows", None)
+    written_rows = report.pop("written_rows", None)
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     (REPORT_DIR / "report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    (REPORT_DIR / "missing.jsonl").write_text(
-        "".join(json.dumps(row) + "\n" for row in missing),
-        encoding="utf-8",
-    )
-    (REPORT_DIR / "written.jsonl").write_text(
-        "".join(json.dumps(row) + "\n" for row in written),
-        encoding="utf-8",
-    )
+    if not args.refresh_only:
+        (REPORT_DIR / "missing.jsonl").write_text(
+            "".join(json.dumps(row) + "\n" for row in (missing_rows or [])),
+            encoding="utf-8",
+        )
+        (REPORT_DIR / "written.jsonl").write_text(
+            "".join(json.dumps(row) + "\n" for row in (written_rows or [])),
+            encoding="utf-8",
+        )
     report["out"] = str(REPORT_DIR)
     return report
 
@@ -239,6 +353,10 @@ def main(argv: list[str] | None = None) -> int:
             indent=2,
         )
     )
+    if refresh_failed(report["refresh"]):
+        print("Catalog refresh did not succeed. Stored detail rows are kept.")
+        print(f"Retry the reload with: {REFRESH_RETRY}")
+        return 1
     return 1 if report["failed"] else 0
 
 

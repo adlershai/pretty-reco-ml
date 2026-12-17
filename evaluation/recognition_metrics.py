@@ -138,6 +138,57 @@ def summarize_queries(rows: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def paired_baseline(previous: list[dict[str, Any]], current: list[dict[str, Any]]) -> dict[str, Any]:
+    """Compare two runs on the query ids scored in both. The earlier run is the three-view baseline."""
+    previous_by = {str(row.get("query_id")): row for row in previous if row.get("query_id")}
+    current_by = {str(row.get("query_id")): row for row in current if row.get("query_id")}
+    shared = sorted(set(previous_by) & set(current_by))
+
+    def scored(row: dict[str, Any]) -> bool:
+        return row.get("outcome") in {"hit", "miss"}
+
+    paired_ids = [query_id for query_id in shared if scored(previous_by[query_id]) and scored(current_by[query_id])]
+
+    def subset(field: str | None, value: str | None, identity: bool) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+        before = []
+        after = []
+        for query_id in paired_ids:
+            left = previous_by[query_id]
+            right = current_by[query_id]
+            if identity and not left.get("counts_as_identity"):
+                continue
+            if not identity and left.get("source") != "catalog":
+                continue
+            if field is not None and str(left.get(field) or "") != value:
+                continue
+            before.append(left)
+            after.append(right)
+        return before, after
+
+    def block(before: list[dict[str, Any]], after: list[dict[str, Any]]) -> dict[str, Any]:
+        three = summarize_queries(before)
+        four = summarize_queries(after)
+        delta = {}
+        for key in ("recall@1", "recall@5", "recall@10", "mrr"):
+            left = three.get(key)
+            right = four.get(key)
+            delta[key] = None if left is None or right is None else right - left
+        return {"three_view": three, "four_view": four, "delta": delta}
+
+    identity_before, identity_after = subset(None, None, True)
+    sources = sorted({str(row.get("source") or "") for row in identity_before})
+    splits = sorted({str(row.get("split") or "") for row in identity_before})
+    structural_before, structural_after = subset(None, None, False)
+    return {
+        "paired_query_ids": len(paired_ids),
+        "missing_from_four_view": sorted(set(previous_by) - set(current_by)),
+        "identity": block(identity_before, identity_after),
+        "by_source": {name: block(*subset("source", name, True)) for name in sources},
+        "by_split": {name: block(*subset("split", name, True)) for name in splits},
+        "structural": block(structural_before, structural_after),
+    }
+
+
 def summarize_baseline(rows: list[dict[str, Any]]) -> dict[str, Any]:
     identity = [row for row in rows if row.get("counts_as_identity")]
     structural = [row for row in rows if row.get("source") == "catalog"]

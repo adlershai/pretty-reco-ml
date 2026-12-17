@@ -17,7 +17,7 @@ from evaluation.recognition_dataset import (
     leakage_errors,
     screenshot_queries,
 )
-from evaluation.recognition_metrics import score_retrieval, score_verifier, summarize_baseline
+from evaluation.recognition_metrics import paired_baseline, score_retrieval, score_verifier, summarize_baseline
 
 HOLDOUT_PATH = Path(__file__).resolve().parent.parent / "data" / "metric_holdout_ids.json"
 
@@ -220,6 +220,31 @@ def test_metrics_separate_misses_catalog_gaps_and_verifier() -> None:
     assert summary["structural"]["recall@1"] == 0
     assert summary["structural"]["queries"] == 1
     assert score_verifier("A", None) == "not_run"
+
+
+def test_paired_baseline_uses_the_same_scored_queries() -> None:
+    def row(query_id: str, rank: int | None) -> dict:
+        return {
+            "query_id": query_id,
+            "source": "historical",
+            "split": "train",
+            "counts_as_identity": True,
+            "outcome": "hit" if rank else "miss",
+            "rank": rank,
+            "recall@1": bool(rank and rank <= 1),
+            "recall@5": bool(rank and rank <= 5),
+            "recall@10": bool(rank and rank <= 10),
+        }
+
+    compared = paired_baseline(
+        [row("q1", None), row("q2", 1)],
+        [row("q1", 1), row("q2", 1), {"query_id": "extra", "counts_as_identity": True, "outcome": "hit", "rank": 1}],
+    )
+    assert compared["paired_query_ids"] == 2
+    assert compared["identity"]["three_view"]["recall@1"] == 0.5
+    assert compared["identity"]["four_view"]["recall@1"] == 1
+    assert compared["identity"]["delta"]["recall@1"] == 0.5
+    assert compared["by_source"]["historical"]["four_view"]["scored"] == 2
 
 
 def test_screenshot_failure_does_not_invent_an_image(tmp_path: Path) -> None:

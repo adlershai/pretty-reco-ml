@@ -24,7 +24,7 @@ from embeddings.catalog_index import load_catalog_index
 from embeddings.match_image import match_image
 from embeddings.vision_encoder import VisionEncoder
 from embeddings.worker import configure_logging, decode_image, download_image_bytes
-from evaluation.recognition_metrics import score_retrieval, summarize_baseline
+from evaluation.recognition_metrics import paired_baseline, score_retrieval, summarize_baseline
 
 DEFAULT_QUERIES = LOCAL_ROOT / "outputs" / "recognition_eval" / "dataset" / "queries.jsonl"
 DEFAULT_MANIFEST = LOCAL_ROOT / "outputs" / "recognition_eval" / "dataset" / "manifest.jsonl"
@@ -39,6 +39,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     parser.add_argument("--sources", default="historical,screenshot,catalog")
     parser.add_argument("--verifier", type=Path, default=None, help="Optional JSONL of verifier decisions")
+    parser.add_argument("--refresh-catalog", action="store_true", help="Reload the catalog index from stored rows")
+    parser.add_argument("--compare", type=Path, default=None, help="Earlier results.jsonl for a paired comparison")
     return parser.parse_args(argv)
 
 
@@ -178,7 +180,7 @@ def run(argv: list[str] | None = None) -> dict[str, Any]:
     queries = [row for row in load_jsonl(args.queries) if row.get("source") in sources]
     labels = labels_by_model(load_jsonl(args.manifest))
     decisions = load_verifier(args.verifier)
-    catalog = load_catalog_index()
+    catalog = load_catalog_index(refresh=bool(args.refresh_catalog))
     indexed = {str(row.model).strip() for row in catalog.rows if str(row.model).strip()}
     encoder = VisionEncoder()
     session = requests.Session()
@@ -222,9 +224,13 @@ def run(argv: list[str] | None = None) -> dict[str, Any]:
         },
         "metrics": summary,
     }
+    if args.compare is not None:
+        report["paired"] = paired_baseline(load_jsonl(args.compare), results)
     args.out.mkdir(parents=True, exist_ok=True)
     write_jsonl(args.out / "results.jsonl", results)
     write_json(args.out / "report.json", report)
+    if "paired" in report:
+        write_json(args.out / "comparison.json", report["paired"])
     report["out"] = str(args.out)
     return report
 

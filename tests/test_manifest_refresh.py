@@ -14,6 +14,7 @@ from evaluation.manifest_refresh import (
     holdout_status,
     manifest_fingerprint,
     reconcile_sources,
+    validation_status,
 )
 
 HOLDOUT_PATH = Path(__file__).resolve().parent.parent / "data" / "metric_holdout_ids.json"
@@ -150,6 +151,30 @@ def test_views_of_one_model_stay_on_one_split() -> None:
     stats = coverage(manifest)
     assert stats["splits"]["held_out"] == 1
     assert stats["trainable_missing_side"] == [1, 3, 6]
+
+
+def test_detail_view_is_recorded_without_moving_the_holdout() -> None:
+    current = _manifest(extra_keys=[(4, "det"), (6, "det")])
+    previous = _manifest()
+    changes = diff_manifests(previous, current)
+    added = {row["model"]: row["added"] for row in changes["view_changes"]}
+    assert added == {"D": ["det"], "NEW": ["det"]}
+    assert changes["split_changes"] == []
+    assert holdout_status({4}, current)["preserved"] is True
+    detail = next(row for row in current if row["model"] == "D")
+    assert detail["views"] == ["main", "det"]
+    assert "det" not in next(row["views"] for row in current if row["model"] == "A")
+    assert coverage(current)["views_embedded"]["det"] == 2
+
+
+def test_pinned_validation_stays_in_train_and_out_of_holdout() -> None:
+    manifest = _manifest()
+    clean = validation_status({1}, manifest)
+    assert clean["preserved"] is True
+    assert clean["still_train"] == 1
+    leaked = validation_status({4}, manifest)
+    assert leaked["preserved"] is False
+    assert leaked["overlap_holdout"] == [4]
 
 
 def test_fingerprint_ignores_row_order() -> None:
