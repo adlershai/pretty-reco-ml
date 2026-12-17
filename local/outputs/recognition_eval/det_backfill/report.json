@@ -1,0 +1,29 @@
+{
+  "models": 2728,
+  "already_stored": 0,
+  "considered": 2728,
+  "written": 729,
+  "missing": 1999,
+  "failed": 0,
+  "alias_used": 10,
+  "dry_run": false,
+  "production_views_rewritten": [
+    "det"
+  ],
+  "main_pers_side_rewritten": false,
+  "refresh": {
+    "status_code": 200,
+    "body": {
+      "ok": true,
+      "job_id": "e2afd344-fe28-4252-85b1-016e4ca09bec",
+      "status": "ready",
+      "coalesced": false,
+      "kept_previous": false,
+      "built_at": "2026-12-17T22:15:57Z",
+      "image_count": 7899,
+      "model_count": 2728,
+      "error": null
+    }
+  },
+  "failed_rows": []
+}

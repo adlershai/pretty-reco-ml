@@ -1,0 +1,1259 @@
+{
+  "images": "C:\\Users\\LENOVO\\node-projects\\pretty-ballerinas\\pretty-reco-ml\\local\\outputs\\w26_packshots\\cdn",
+  "files": 450,
+  "distinct_models": 88,
+  "views": {
+    "main": 88,
+    "pers": 88,
+    "side": 88,
+    "det": 88,
+    "onfeet": 88,
+    "inspiration": 10
+  },
+  "match_status": {
+    "exact": 450
+  },
+  "frozen_model_ids": [
+    27,
+    722,
+    1052,
+    1150,
+    1169,
+    1182,
+    1183,
+    1263,
+    1264,
+    1266,
+    1267,
+    1268,
+    1269,
+    1271,
+    1272,
+    1313,
+    1314,
+    1315,
+    1316,
+    1318,
+    1319,
+    1320,
+    1324,
+    1325,
+    1326,
+    1332,
+    1333,
+    1334,
+    1335,
+    1336,
+    1337,
+    1338,
+    1339,
+    1342,
+    1347,
+    1348,
+    1349,
+    1350,
+    1351,
+    1352,
+    1357,
+    1358,
+    1359,
+    1360,
+    1361,
+    1362,
+    1363,
+    1364,
+    1369,
+    1370,
+    1372,
+    1373,
+    1374,
+    1375,
+    1376,
+    1378,
+    1379,
+    1380,
+    1381,
+    1382,
+    2878,
+    2879,
+    2881,
+    2882,
+    2885,
+    2889,
+    2897,
+    2898,
+    2899,
+    2900,
+    2901,
+    2935,
+    2936,
+    2937,
+    2939,
+    2940,
+    2941,
+    2942,
+    2951,
+    2952,
+    2953,
+    2954,
+    2959,
+    2979,
+    2980,
+    2981,
+    2985,
+    2986
+  ],
+  "reference_rows": 352,
+  "det_rows_in_reference": [
+    {
+      "model_id": 2951,
+      "model": "37667_018",
+      "view": "det",
+      "image_hash": "aef6d6ebf5f06cd6346c3c600714823ecfad37ed01ae5be1c3770e29af581e21",
+      "row_id": null
+    },
+    {
+      "model_id": 2952,
+      "model": "37667_020",
+      "view": "det",
+      "image_hash": "70ab250984f525f41bf53a24607c09957907d93d956c4af0c9152e28aaf515c3",
+      "row_id": null
+    },
+    {
+      "model_id": 27,
+      "model": "40724.R",
+      "view": "det",
+      "image_hash": "34bdb522804de5c174c9453610239378b98001afae27e336edfcf6d41534d85e",
+      "row_id": null
+    },
+    {
+      "model_id": 1347,
+      "model": "40724_023",
+      "view": "det",
+      "image_hash": "b27b3e9a7899eb97f7fea57e42c815c04a2db3ecc52286034453d9560a62adb6",
+      "row_id": null
+    },
+    {
+      "model_id": 1348,
+      "model": "40724_024",
+      "view": "det",
+      "image_hash": "f7cf25a3b0132bb016300e200428cdeb2dae3233ff7b264e0f98a59b9ef1e8ec",
+      "row_id": null
+    },
+    {
+      "model_id": 1349,
+      "model": "40724_025",
+      "view": "det",
+      "image_hash": "e9cb85b0a5f91033f7b0630b71eb387a87fadecc4916acb809777af0ca81f98d",
+      "row_id": null
+    },
+    {
+      "model_id": 1350,
+      "model": "40724_028",
+      "view": "det",
+      "image_hash": "e2882aa909b8fa982bca226063057f3cf13a4226f0a119d12a0bb173176e6b75",
+      "row_id": null
+    },
+    {
+      "model_id": 1263,
+      "model": "44940_006",
+      "view": "det",
+      "image_hash": "97d225c6dff048d8121efdb7d594972f38352d99239e481b296419520025f6ba",
+      "row_id": null
+    },
+    {
+      "model_id": 1264,
+      "model": "44940_007",
+      "view": "det",
+      "image_hash": "09c69a98f76c84201d6ce8c454629d5b1b6f307dd44927fefc44b445ed6c000e",
+      "row_id": null
+    },
+    {
+      "model_id": 2979,
+      "model": "45554_006",
+      "view": "det",
+      "image_hash": "186e3620450d0b5c4b31dbcb197759b73e7a54fd364480ae4b07cfafd7ae1ffe",
+      "row_id": null
+    },
+    {
+      "model_id": 2980,
+      "model": "45554_007",
+      "view": "det",
+      "image_hash": "810da58aabd6a88caae3eaa055dafe6bde27b382673a2de97c6e59ef3ea69fee",
+      "row_id": null
+    },
+    {
+      "model_id": 1266,
+      "model": "49166_006",
+      "view": "det",
+      "image_hash": "d36bee17ec69583e02c0671150ec41ab27b3a0e3d9b899d963dbe47a66425cef",
+      "row_id": null
+    },
+    {
+      "model_id": 2878,
+      "model": "49166_008",
+      "view": "det",
+      "image_hash": "5a46f77d06353d9aca3c6ed8db34688b18d5c2d42d9d356a12a1dd2a72fc5c28",
+      "row_id": null
+    },
+    {
+      "model_id": 1313,
+      "model": "49166_009",
+      "view": "det",
+      "image_hash": "20d4b53ca474df66bd510a7d30c0f6cda36773050f4d1273d6c088e91248375a",
+      "row_id": null
+    },
+    {
+      "model_id": 1314,
+      "model": "49166_010",
+      "view": "det",
+      "image_hash": "9d932ca06464eb44102cd742236f56b6d3e5d6b0f76a8955a4b49300f7ecaa09",
+      "row_id": null
+    },
+    {
+      "model_id": 1351,
+      "model": "49166_011",
+      "view": "det",
+      "image_hash": "4de8b331684e97c1b02f33d76f6dcd8c14af0bffbc04d4b00c44db95d12100ea",
+      "row_id": null
+    },
+    {
+      "model_id": 1352,
+      "model": "49166_012",
+      "view": "det",
+      "image_hash": "2e3397d52dc83ab323baf36c8fb6d47348b7990c940ba35fff81f53b5e29264b",
+      "row_id": null
+    },
+    {
+      "model_id": 2879,
+      "model": "49166_013",
+      "view": "det",
+      "image_hash": "29ae5a580641233304e35ae4e590e7011a61aa2bd1e083becd2b43c65e3fc85b",
+      "row_id": null
+    },
+    {
+      "model_id": 1315,
+      "model": "49438_005",
+      "view": "det",
+      "image_hash": "1fe8502891a8787eff53a143746771f023f0be480642e59e91f4f0a9aae447a1",
+      "row_id": null
+    },
+    {
+      "model_id": 1316,
+      "model": "49452_F",
+      "view": "det",
+      "image_hash": "6cf3d5309d8f40050191f3118e3eca6137981b3653509cea40f17d16acd9cb76",
+      "row_id": null
+    },
+    {
+      "model_id": 2953,
+      "model": "49872_009",
+      "view": "det",
+      "image_hash": "4bb016155a412253cc87e467c67d5f7ddd937ffd2ab55e32dc2ef0db0c884960",
+      "row_id": null
+    },
+    {
+      "model_id": 2954,
+      "model": "49872_011",
+      "view": "det",
+      "image_hash": "1df6cf4d8b2bdf2dfa65a5105d10f7435fb329674eabcae5a4b2252e52ff5ef8",
+      "row_id": null
+    },
+    {
+      "model_id": 1372,
+      "model": "50321_025",
+      "view": "det",
+      "image_hash": "6dbb0f469cd26dcfcfa34f803a0b221c43c24bdbcde9a56c05a714d155fc0f45",
+      "row_id": null
+    },
+    {
+      "model_id": 2942,
+      "model": "50322_084",
+      "view": "det",
+      "image_hash": "71e406da3612151fbd2ee3897b8f937fc96a71248158ae9c6a55494163f76937",
+      "row_id": null
+    },
+    {
+      "model_id": 1318,
+      "model": "51517_004",
+      "view": "det",
+      "image_hash": "0ba143620ee0b9b5c1ca86e822511bd60e8ae96c770653051588c481daf0ff5d",
+      "row_id": null
+    },
+    {
+      "model_id": 1319,
+      "model": "51517_005",
+      "view": "det",
+      "image_hash": "0973588691020b692a7a837679e7e24a8fa02901edf8020656246b86e99231e1",
+      "row_id": null
+    },
+    {
+      "model_id": 1267,
+      "model": "51539_004",
+      "view": "det",
+      "image_hash": "5b82710beef4f4c64d1d7c94d4a30079eab391abacffc7f1b69c04e5a6c2caed",
+      "row_id": null
+    },
+    {
+      "model_id": 2881,
+      "model": "51586_010",
+      "view": "det",
+      "image_hash": "77dfd3852db8164ca7eeaa1935598757355ad676f6f867517420f07979d08d45",
+      "row_id": null
+    },
+    {
+      "model_id": 2882,
+      "model": "51586_011",
+      "view": "det",
+      "image_hash": "6dd5d4f58d78ea07213ba1752d157f2bba7e6ffbfba85fbd4e23b21999938063",
+      "row_id": null
+    },
+    {
+      "model_id": 1150,
+      "model": "51591_017",
+      "view": "det",
+      "image_hash": "1ebe3d6965a3a16ed0047b47b58c5b3ba3dc9451e367cdce2ef7f8bfbf0290d0",
+      "row_id": null
+    },
+    {
+      "model_id": 1052,
+      "model": "51604_002",
+      "view": "det",
+      "image_hash": "b4477d2cb40a1b5367cef59288e0d7fc699aa23adbcc500d01c0e6575361ef36",
+      "row_id": null
+    },
+    {
+      "model_id": 2935,
+      "model": "51604_012",
+      "view": "det",
+      "image_hash": "dfb738ca06657be9a72a3a9bfb3e5145161293339e82780306548abc7c57cb6f",
+      "row_id": null
+    },
+    {
+      "model_id": 2936,
+      "model": "51604_035",
+      "view": "det",
+      "image_hash": "2342dfafff73b90185747a4bb6bcd490a9d44fe400dc26a90168282702e3c51c",
+      "row_id": null
+    },
+    {
+      "model_id": 722,
+      "model": "51604_A",
+      "view": "det",
+      "image_hash": "7cbc69d48efbfb8f517acd534f2082654858d51dc0d0a5bb5e8819f0ce07db46",
+      "row_id": null
+    },
+    {
+      "model_id": 1373,
+      "model": "51824_001",
+      "view": "det",
+      "image_hash": "893a49ef0c62a6e42d65d9ab8b75bdb9997d374b6ba5ccb4862a905e720f1e01",
+      "row_id": null
+    },
+    {
+      "model_id": 1374,
+      "model": "51824_002",
+      "view": "det",
+      "image_hash": "33490532b924e882e0c3e19debe43e610c2a5f74841e34d256d887f8272da106",
+      "row_id": null
+    },
+    {
+      "model_id": 1375,
+      "model": "52010_005",
+      "view": "det",
+      "image_hash": "bd8014cc24dadba64f345a1324bde100a11041930d3dbc15cc85c8f51f4077c8",
+      "row_id": null
+    },
+    {
+      "model_id": 2885,
+      "model": "52010_006",
+      "view": "det",
+      "image_hash": "88423363484f89a95f5a6b1d635d30683192dc24619ba33283b540a52e222333",
+      "row_id": null
+    },
+    {
+      "model_id": 2981,
+      "model": "52566_009",
+      "view": "det",
+      "image_hash": "e346509a3874dee4b9762e9c97f7a638e309e09105248321e8d70096fc7a0472",
+      "row_id": null
+    },
+    {
+      "model_id": 1268,
+      "model": "52577_008",
+      "view": "det",
+      "image_hash": "b5ac092d942f0031f68b5c94bc474bc8398041991de1a69a9ade76a01fa9de16",
+      "row_id": null
+    },
+    {
+      "model_id": 1269,
+      "model": "52577_009",
+      "view": "det",
+      "image_hash": "c62514e71edaf57cb3edb3a2c5d5ea6beebd7d58ad1c92de4ceafe913e225113",
+      "row_id": null
+    },
+    {
+      "model_id": 2937,
+      "model": "52792_006",
+      "view": "det",
+      "image_hash": "1bc9e750a89b1693aed7d4b28b32f4b541243c41f74f574874d9922f19f60d1e",
+      "row_id": null
+    },
+    {
+      "model_id": 1320,
+      "model": "52797_004",
+      "view": "det",
+      "image_hash": "a73da76ab3a283c00733061b4049dbf07febd070a945945ceeb445bba6677a91",
+      "row_id": null
+    },
+    {
+      "model_id": 1357,
+      "model": "53073_004",
+      "view": "det",
+      "image_hash": "2f415009074c97b64df817a19d007a0d8d1966e2672a72df6c0376192cefbc0d",
+      "row_id": null
+    },
+    {
+      "model_id": 1358,
+      "model": "53073_005",
+      "view": "det",
+      "image_hash": "8334e8da5771f7ac8a3b05f3b81b874ce6e6900d2f24ef0348d7063bd40e642e",
+      "row_id": null
+    },
+    {
+      "model_id": 2889,
+      "model": "53073_006",
+      "view": "det",
+      "image_hash": "a2537ac16fe649e3dc4272e822df7032269d52d40852e0d77f0352879474e24c",
+      "row_id": null
+    },
+    {
+      "model_id": 1359,
+      "model": "53152_002",
+      "view": "det",
+      "image_hash": "f958e5010b5a83e226417eb48b8115c1edaeefb89a0c19c1ca1bcd64be701dec",
+      "row_id": null
+    },
+    {
+      "model_id": 1360,
+      "model": "53152_003",
+      "view": "det",
+      "image_hash": "2558bf4410bf46463751617f930784c6892a1b5c5b6b3f2ad8ceff433eb22e71",
+      "row_id": null
+    },
+    {
+      "model_id": 1324,
+      "model": "53158_001",
+      "view": "det",
+      "image_hash": "c52416188a1bba9632b9489bbca19df21754cd17682bfb9738c0f47cf638c590",
+      "row_id": null
+    },
+    {
+      "model_id": 1325,
+      "model": "53158_002",
+      "view": "det",
+      "image_hash": "714696c54713679c39acbc14274e905afbcc4eae84f8840ed2c2b09d9133a9ab",
+      "row_id": null
+    },
+    {
+      "model_id": 1326,
+      "model": "53158_003",
+      "view": "det",
+      "image_hash": "8db9c7ea2383e5585ee682eb5fcd2013feac12d6c64b1e93930d61f58c71fd1b",
+      "row_id": null
+    },
+    {
+      "model_id": 1376,
+      "model": "53480_003",
+      "view": "det",
+      "image_hash": "acc029e532b1d0d82347deb274a24288e624e0c5de5142cd86eeb608e11c7263",
+      "row_id": null
+    },
+    {
+      "model_id": 1361,
+      "model": "53480_004",
+      "view": "det",
+      "image_hash": "32ee9a6a0ab75999ebd4baa2b6077aaa155a0d1a9eace53c1a88b8f1fe4855cf",
+      "row_id": null
+    },
+    {
+      "model_id": 1362,
+      "model": "53480_005",
+      "view": "det",
+      "image_hash": "10e444096489b0fae2a125643225d21cc924507c09674113422570a6927c8b87",
+      "row_id": null
+    },
+    {
+      "model_id": 1363,
+      "model": "53481_002",
+      "view": "det",
+      "image_hash": "9ba27150e2b0b44b11b6d9c812c3f06dd62c5f5b4865b8ea66995da04d5a0850",
+      "row_id": null
+    },
+    {
+      "model_id": 1364,
+      "model": "53481_005",
+      "view": "det",
+      "image_hash": "8f0eec99edca55c7bb5f959e8d279b7e532fb5e7b78613e6b1f396463fa7d58d",
+      "row_id": null
+    },
+    {
+      "model_id": 2939,
+      "model": "53483_001",
+      "view": "det",
+      "image_hash": "1c82e61c4503b8443b6cf329f52509e093fda269fbfcff23b19c1e2821486c54",
+      "row_id": null
+    },
+    {
+      "model_id": 2985,
+      "model": "53483_003",
+      "view": "det",
+      "image_hash": "68b8c71622550d2117741f169ed6567cd316ef4f8b19d46f2607413b587eb470",
+      "row_id": null
+    },
+    {
+      "model_id": 2940,
+      "model": "53483_004",
+      "view": "det",
+      "image_hash": "a40c83723fbb66964ac0baf0ab705b74c1b25589d69d83a0b9b1060354db5ce7",
+      "row_id": null
+    },
+    {
+      "model_id": 2986,
+      "model": "53483_005",
+      "view": "det",
+      "image_hash": "0eaa76b2c04a4dd0473f7af3ca656fe69b481eef298613e33fe60fdafa943c5b",
+      "row_id": null
+    },
+    {
+      "model_id": 1271,
+      "model": "53566_002",
+      "view": "det",
+      "image_hash": "fdfa7aeb134f3f826c568b73f1b145db13d972822a995e5f70d5c66dbae6f87f",
+      "row_id": null
+    },
+    {
+      "model_id": 1272,
+      "model": "53566_003",
+      "view": "det",
+      "image_hash": "78a2e0b0cf5294d000f8e1fc3d64ea3e6114be8de6a86d70eacca82bbb527ae4",
+      "row_id": null
+    },
+    {
+      "model_id": 1182,
+      "model": "53567_001",
+      "view": "det",
+      "image_hash": "b439b90b224f73382dcb32b84f080f2d19167fe14540d7a2bee43fe379d280c6",
+      "row_id": null
+    },
+    {
+      "model_id": 1183,
+      "model": "53567_002",
+      "view": "det",
+      "image_hash": "58d3e203912b43fd7caae3cc48d81bba5256683e5af75b1625083ee2755ccf93",
+      "row_id": null
+    },
+    {
+      "model_id": 2941,
+      "model": "53603_001",
+      "view": "det",
+      "image_hash": "377d8b34de4bad86dddd8c09a553b886ea3b571a0af6b0da2cb8c30a0e95d739",
+      "row_id": null
+    },
+    {
+      "model_id": 1378,
+      "model": "53603_002",
+      "view": "det",
+      "image_hash": "50d3847602b7f4d1038e4fb25a9de44639d26aa5d9b4f8b5fced3557f3a96205",
+      "row_id": null
+    },
+    {
+      "model_id": 1379,
+      "model": "53603_004",
+      "view": "det",
+      "image_hash": "bcfe5f97ca3f78d3062c41aa4f9ca12dea60f545c0d6f07efa87733fd0c4c2a8",
+      "row_id": null
+    },
+    {
+      "model_id": 1380,
+      "model": "53603_007",
+      "view": "det",
+      "image_hash": "d3015054f2643848868abe01d4ad267dd5b40a51abf9e9a661e7d1356414e91e",
+      "row_id": null
+    },
+    {
+      "model_id": 1332,
+      "model": "53681_002",
+      "view": "det",
+      "image_hash": "ac7879123ffe93436cefc35b9a4efb104dfc130ae9cf2bf743338c769b8b7169",
+      "row_id": null
+    },
+    {
+      "model_id": 1333,
+      "model": "53681_004",
+      "view": "det",
+      "image_hash": "3bd372ba016fa9e723741e495be0658f94a53af0eaedbbe0eaaddbdf580c1f14",
+      "row_id": null
+    },
+    {
+      "model_id": 1334,
+      "model": "53698_001",
+      "view": "det",
+      "image_hash": "4a444e62085f1dbbed37ad1dc15d270053acd1cf4f57420e0ce566bde47ab8d3",
+      "row_id": null
+    },
+    {
+      "model_id": 1335,
+      "model": "53698_003",
+      "view": "det",
+      "image_hash": "213ba27be0e19d6a752478d18cb36ba5adb183ba74297e16d4d52efcbcc1d51f",
+      "row_id": null
+    },
+    {
+      "model_id": 1336,
+      "model": "53700_001",
+      "view": "det",
+      "image_hash": "7e27f95ee51e0badce877008ab054efc6284e53b453328cf14a9cc878582c17e",
+      "row_id": null
+    },
+    {
+      "model_id": 1381,
+      "model": "53749_001",
+      "view": "det",
+      "image_hash": "ddfe5b454986d0bfcfc923bd62a82ddb2b6fc0f25223f763e0540103f9091458",
+      "row_id": null
+    },
+    {
+      "model_id": 1382,
+      "model": "53771_001",
+      "view": "det",
+      "image_hash": "85c55142f6e4002df7f1acbbbb3c71d4f6e86d3c40f0c43e0318eb3b9992d1ba",
+      "row_id": null
+    },
+    {
+      "model_id": 1337,
+      "model": "53771_003",
+      "view": "det",
+      "image_hash": "92ee31f1cb8185b70a94ba863d3afaa1198a0fb582ac0c315ef18cfcd977976a",
+      "row_id": null
+    },
+    {
+      "model_id": 1169,
+      "model": "53804_001",
+      "view": "det",
+      "image_hash": "3f1b346731e4f3bff497c5228e8e515f2d30ccdcaaa3641e36dcbac761364c99",
+      "row_id": null
+    },
+    {
+      "model_id": 2959,
+      "model": "53889_003",
+      "view": "det",
+      "image_hash": "01dcbc577580ba26506fe5512ae82740f1dde26aefd6d4e6a9f8ad1a075fcb51",
+      "row_id": null
+    },
+    {
+      "model_id": 1338,
+      "model": "53993_001",
+      "view": "det",
+      "image_hash": "aa5841f875eb5218013da01db9d7d90a261279b1181cddc0f830706df91ef3d4",
+      "row_id": null
+    },
+    {
+      "model_id": 1339,
+      "model": "53993_003",
+      "view": "det",
+      "image_hash": "0abba6e53fb1ecf25c697c4a3de79cf07bad0f9a3592bd16eb03943602aaa71b",
+      "row_id": null
+    },
+    {
+      "model_id": 1342,
+      "model": "54101_001",
+      "view": "det",
+      "image_hash": "3fd3d39e1f6938e1f51458dfa7af29bfb0a2a57b912d620111350185aee8da2d",
+      "row_id": null
+    },
+    {
+      "model_id": 2897,
+      "model": "54101_002",
+      "view": "det",
+      "image_hash": "4049d5bfdfaf222fc94f58007cf20cc76484f63a657ec8225a21fdfe71eaec1c",
+      "row_id": null
+    },
+    {
+      "model_id": 2898,
+      "model": "54101_003",
+      "view": "det",
+      "image_hash": "73a5a9073c45018376e6da2a165f9e2a08c4f0ecca719e1d1527df85d4595af3",
+      "row_id": null
+    },
+    {
+      "model_id": 1369,
+      "model": "54115_001",
+      "view": "det",
+      "image_hash": "d1422d76327fa5d214188ccc625fe13b975901593ae957e43e85da91c449540c",
+      "row_id": null
+    },
+    {
+      "model_id": 1370,
+      "model": "54115_002",
+      "view": "det",
+      "image_hash": "1ceaa9e6485512ce72ea2d0bff3d17f6a259486803babd45dfd25555c4b1830d",
+      "row_id": null
+    },
+    {
+      "model_id": 2899,
+      "model": "54158_001",
+      "view": "det",
+      "image_hash": "86276e66ad19e3d4e6f97824678bee5e5b14edfe99db6e2149893c46708cefdc",
+      "row_id": null
+    },
+    {
+      "model_id": 2900,
+      "model": "54158_002",
+      "view": "det",
+      "image_hash": "c525924aa36442da9686af6740b1e8e390a2221d43b78518154843f01dc4b46e",
+      "row_id": null
+    },
+    {
+      "model_id": 2901,
+      "model": "54158_003",
+      "view": "det",
+      "image_hash": "8f91c62e8a16c689bfa63589cc7054ae7738a2d47e748675cfedd5ac38d7eb7c",
+      "row_id": null
+    }
+  ],
+  "duplicate_files": [],
+  "duplicate_stored_hashes": [
+    [
+      "40724.R:main",
+      "40724.R:pers"
+    ],
+    [
+      "51591_017:main",
+      "51591_017:pers"
+    ],
+    [
+      "53566_002:main",
+      "53566_002:pers"
+    ],
+    [
+      "53566_003:main",
+      "53566_003:pers"
+    ],
+    [
+      "49452_F:main",
+      "49452_F:pers"
+    ],
+    [
+      "51517_004:main",
+      "51517_004:pers"
+    ],
+    [
+      "51517_005:main",
+      "51517_005:pers"
+    ],
+    [
+      "52797_004:main",
+      "52797_004:pers"
+    ],
+    [
+      "53698_001:main",
+      "53698_001:pers"
+    ],
+    [
+      "53698_003:main",
+      "53698_003:pers"
+    ],
+    [
+      "53771_003:main",
+      "53771_003:pers"
+    ],
+    [
+      "54101_001:main",
+      "54101_001:pers"
+    ],
+    [
+      "40724_023:main",
+      "40724_023:pers"
+    ],
+    [
+      "40724_024:main",
+      "40724_024:pers"
+    ],
+    [
+      "40724_025:main",
+      "40724_025:pers"
+    ],
+    [
+      "40724_028:main",
+      "40724_028:pers"
+    ],
+    [
+      "53480_004:main",
+      "53480_004:pers"
+    ],
+    [
+      "53480_005:main",
+      "53480_005:pers"
+    ],
+    [
+      "53771_001:main",
+      "53771_001:pers"
+    ]
+  ],
+  "missing_stored_views": [],
+  "hash_differences": [
+    {
+      "file": "40724.R_pers.jpg",
+      "model": "40724.R",
+      "model_id": 27,
+      "view": "pers",
+      "file_sha256": "501425e08882fb12787188c45f2cca0fd14d9827df92517f6c0e63ced9dc3389",
+      "stored_image_hash": "99258b8ec4a105f68baa93f6e140ff7928fa6d335502d310f921e2548810bd55"
+    },
+    {
+      "file": "40724_023_pers.jpg",
+      "model": "40724_023",
+      "model_id": 1347,
+      "view": "pers",
+      "file_sha256": "c1f8230eea31fb64471ffd0f4d3090cbf510e70029e5c6170d3362c819a7f1b5",
+      "stored_image_hash": "31619c217a4ddaf797f5125913ea79cafbdd47cb70e45bb5ddd64f97b126d84c"
+    },
+    {
+      "file": "40724_024_pers.jpg",
+      "model": "40724_024",
+      "model_id": 1348,
+      "view": "pers",
+      "file_sha256": "7e99a5426c38a95b1db9f151809e381e1a2f212744d450e06c126292a53bc975",
+      "stored_image_hash": "bc9e37fbeef88ba11850b77b7b9595a36bde234e5481af548423c09b3cfcfdb5"
+    },
+    {
+      "file": "40724_025_pers.jpg",
+      "model": "40724_025",
+      "model_id": 1349,
+      "view": "pers",
+      "file_sha256": "72b619953a66c3db6bfba275a662e0e80e186621fff2828b9b25063cd7a7e3d0",
+      "stored_image_hash": "c13918d9a17a3fc37e8796e824895100b546e56aaedabda8156f6dea878cc353"
+    },
+    {
+      "file": "40724_028_pers.jpg",
+      "model": "40724_028",
+      "model_id": 1350,
+      "view": "pers",
+      "file_sha256": "37c97a89d29fb89abda603b1902bfd63e10a31cf8573d70cbc21c0fdaa668e82",
+      "stored_image_hash": "527498f75f57729ca58c64fba685941c6099afe692db08217b8fc301b3329da0"
+    },
+    {
+      "file": "49452_F_pers.jpg",
+      "model": "49452_F",
+      "model_id": 1316,
+      "view": "pers",
+      "file_sha256": "2e7111166189bccb5d0b87e19dc67f4cfc27cd72d400ab4a1ee3d974a3cafba1",
+      "stored_image_hash": "b69d5e105cdf2baeedaedc315e7ccfd0915ce779385d2756a7ce069be257d1e4"
+    },
+    {
+      "file": "51517_004_pers.jpg",
+      "model": "51517_004",
+      "model_id": 1318,
+      "view": "pers",
+      "file_sha256": "383e111614b3162bbe02ab60158d5a6dde021506e01b54071f8a034fb1455bb6",
+      "stored_image_hash": "670473e972c0e7a428a192ddf6d0468b1f6a0965787f4100d2b188b7f974863c"
+    },
+    {
+      "file": "51517_005_pers.jpg",
+      "model": "51517_005",
+      "model_id": 1319,
+      "view": "pers",
+      "file_sha256": "94a73e7f48e0afb0c82496e236b43f3c4f12ec56d41f50f5c908f942577c495e",
+      "stored_image_hash": "e59e48fe6bdb8ab4c3a9b362cf28f4bf7126534e7ab1b03400b1bf9e4c0c33b0"
+    },
+    {
+      "file": "51591_017_pers.jpg",
+      "model": "51591_017",
+      "model_id": 1150,
+      "view": "pers",
+      "file_sha256": "43f6a7d4238515e025f25f3891ba86b3e3b6af985867d693cd9c0d492da877df",
+      "stored_image_hash": "fbef58905ce4ff6de705b41cbb73a32928eba53b634b34b56ece73670166075c"
+    },
+    {
+      "file": "52797_004_pers.jpg",
+      "model": "52797_004",
+      "model_id": 1320,
+      "view": "pers",
+      "file_sha256": "516d9c41c61e135702795e1261e160c94e2a9b105773daf8463983b8900436c3",
+      "stored_image_hash": "81a181bd7ac3eda33d5d7a5e88eda072c415429831b973d356f13b704708af0b"
+    },
+    {
+      "file": "53073_005_pers.jpg",
+      "model": "53073_005",
+      "model_id": 1358,
+      "view": "pers",
+      "file_sha256": "820c17d88cd02b9373b84f849359ea952736e07af376d4adbbab0cc2b8769b1c",
+      "stored_image_hash": "95dd3c628e68f93225c2e08224ff7d4b78c63ad077f0a236b252f86c30aaef02"
+    },
+    {
+      "file": "53480_003_pers.jpg",
+      "model": "53480_003",
+      "model_id": 1376,
+      "view": "pers",
+      "file_sha256": "c7a54f9ad6d1f16495f2aaa64215c8531b94517647d8e2a744e94fd130de54ae",
+      "stored_image_hash": "436cb178795ad65c1dea5bca5d039edb0a49bfa6be915df1cf7be8ecf60631b8"
+    },
+    {
+      "file": "53480_004_pers.jpg",
+      "model": "53480_004",
+      "model_id": 1361,
+      "view": "pers",
+      "file_sha256": "9193a65b5c389952fcef1d06d65915b66be4e94251f60b05159bbb04740e4f71",
+      "stored_image_hash": "6f739d38bcb376722ec9d2473763392a1adcc8ee882f061248a074aecde2b835"
+    },
+    {
+      "file": "53480_005_pers.jpg",
+      "model": "53480_005",
+      "model_id": 1362,
+      "view": "pers",
+      "file_sha256": "91185225feed0b06527ee6624fa9ebfcfe7554bccf3876dbd350076be8b09761",
+      "stored_image_hash": "1563d933ce24cc82b69d3b649ddb7d8a0a47713e1aca0c6b7d6c302011cb3740"
+    },
+    {
+      "file": "53566_002_pers.jpg",
+      "model": "53566_002",
+      "model_id": 1271,
+      "view": "pers",
+      "file_sha256": "b60aed2527191d1c0401565aec9068d096b036b27155b6dd043a16fb32447949",
+      "stored_image_hash": "3ae77e0b6ebc49fa82021c1a218d5af22eca70ff459bdb45f01447506fc4494a"
+    },
+    {
+      "file": "53566_003_pers.jpg",
+      "model": "53566_003",
+      "model_id": 1272,
+      "view": "pers",
+      "file_sha256": "2ebde2ed948b42cc456e1f023e06fee6827e5021f4cf0e96e0dbd6eca6945434",
+      "stored_image_hash": "340a0af5c0056dd293843fccaea7a39adb4eaeac77531dd91c51005d27ef3355"
+    },
+    {
+      "file": "53698_001_pers.jpg",
+      "model": "53698_001",
+      "model_id": 1334,
+      "view": "pers",
+      "file_sha256": "de713ed2008aa7e684fd6f2a5681452e60660bdcfc373c216c882a02e9605595",
+      "stored_image_hash": "172c0f1a04bd03e0dde1bb15900f68916cea0c1070562d1989be18774ae18df4"
+    },
+    {
+      "file": "53698_003_pers.jpg",
+      "model": "53698_003",
+      "model_id": 1335,
+      "view": "pers",
+      "file_sha256": "6f9de2184e08a4f89a148bea09c7d51f1c51557a65f1adf4aa934ee668375d21",
+      "stored_image_hash": "12278fd9ca5d468515ee9211b4742c6b81019d744b28786b1f8ef288a5f22079"
+    },
+    {
+      "file": "53749_001_pers.jpg",
+      "model": "53749_001",
+      "model_id": 1381,
+      "view": "pers",
+      "file_sha256": "c84219fd97d04da98ef82968e6827aa9832e78ff0c4212728eca25812a5b849f",
+      "stored_image_hash": "246c3ebe016ce0ce5acec3b1e4f6b549a93cacf14fdbef9856e63e66adfa9558"
+    },
+    {
+      "file": "53771_001_pers.jpg",
+      "model": "53771_001",
+      "model_id": 1382,
+      "view": "pers",
+      "file_sha256": "d5522037b9dbd0a3f7b48e149c8e572b00d8d695030b5bc851be36a57f9b828f",
+      "stored_image_hash": "c323f5ec05e7d76d5fd483dc4a30642f86559e1f7fb78c1c1a5f5422f32bbb8d"
+    },
+    {
+      "file": "53771_003_pers.jpg",
+      "model": "53771_003",
+      "model_id": 1337,
+      "view": "pers",
+      "file_sha256": "196c6129f90c8d97dffebb192c33444f70cc7baf6853f467eda19a2dffcb22ac",
+      "stored_image_hash": "d37c68eb0096bb21555193c703cf31dada5f14ec8751364f792269c59330cb17"
+    },
+    {
+      "file": "54101_001_pers.jpg",
+      "model": "54101_001",
+      "model_id": 1342,
+      "view": "pers",
+      "file_sha256": "d2d22e4c2457a64203c0767550b01477e5e9bc6a9f3f6f402a7a34dac6b3a69e",
+      "stored_image_hash": "5cb003f873b17bff045f3e61aff051897f67f818ff247caf73b5dde6b738190d"
+    }
+  ],
+  "crop_selection": "Customer-image crop selection searched only the restricted reference rows. Run B removed the query view and identical stored hashes before crop selection.",
+  "production_index_modified": false,
+  "det_embeddings_added": 88,
+  "det_embeddings_persisted": false,
+  "cdn_fetch": {
+    "models": 88,
+    "saved": 450,
+    "hash_match": 242,
+    "saved_hash_differs": 208,
+    "missing": 78,
+    "unknown_model": 0,
+    "underscore_filename": 2
+  },
+  "metrics": {
+    "A-direct:det": {
+      "run": "A-direct",
+      "view": "det",
+      "queries": 88,
+      "eligible": 88,
+      "ineligible": 0,
+      "failures": 0,
+      "ties": 0,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    "A-direct:main": {
+      "run": "A-direct",
+      "view": "main",
+      "queries": 88,
+      "eligible": 88,
+      "ineligible": 0,
+      "failures": 0,
+      "ties": 0,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    "A-direct:pers": {
+      "run": "A-direct",
+      "view": "pers",
+      "queries": 88,
+      "eligible": 88,
+      "ineligible": 0,
+      "failures": 8,
+      "ties": 0,
+      "recall@1": 0.9090909090909091,
+      "recall@5": 0.9772727272727273,
+      "recall@10": 0.9886363636363636,
+      "mrr": 0.9384469696969696
+    },
+    "A-direct:side": {
+      "run": "A-direct",
+      "view": "side",
+      "queries": 88,
+      "eligible": 88,
+      "ineligible": 0,
+      "failures": 0,
+      "ties": 0,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    "A-preprocess:det": {
+      "run": "A-preprocess",
+      "view": "det",
+      "queries": 88,
+      "eligible": 88,
+      "ineligible": 0,
+      "failures": 0,
+      "ties": 0,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    "A-preprocess:main": {
+      "run": "A-preprocess",
+      "view": "main",
+      "queries": 88,
+      "eligible": 88,
+      "ineligible": 0,
+      "failures": 0,
+      "ties": 0,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    "A-preprocess:pers": {
+      "run": "A-preprocess",
+      "view": "pers",
+      "queries": 88,
+      "eligible": 88,
+      "ineligible": 0,
+      "failures": 8,
+      "ties": 0,
+      "recall@1": 0.9090909090909091,
+      "recall@5": 0.9772727272727273,
+      "recall@10": 0.9886363636363636,
+      "mrr": 0.9384469696969696
+    },
+    "A-preprocess:side": {
+      "run": "A-preprocess",
+      "view": "side",
+      "queries": 88,
+      "eligible": 88,
+      "ineligible": 0,
+      "failures": 0,
+      "ties": 0,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    "B-direct:det": {
+      "run": "B-direct",
+      "view": "det",
+      "queries": 88,
+      "eligible": 88,
+      "ineligible": 0,
+      "failures": 52,
+      "ties": 0,
+      "recall@1": 0.4090909090909091,
+      "recall@5": 0.7840909090909091,
+      "recall@10": 0.8636363636363636,
+      "mrr": 0.5681457431457434
+    },
+    "B-direct:main": {
+      "run": "B-direct",
+      "view": "main",
+      "queries": 88,
+      "eligible": 88,
+      "ineligible": 0,
+      "failures": 57,
+      "ties": 0,
+      "recall@1": 0.3522727272727273,
+      "recall@5": 0.8068181818181818,
+      "recall@10": 0.9204545454545454,
+      "mrr": 0.540016233766234
+    },
+    "B-direct:pers": {
+      "run": "B-direct",
+      "view": "pers",
+      "queries": 88,
+      "eligible": 88,
+      "ineligible": 0,
+      "failures": 53,
+      "ties": 0,
+      "recall@1": 0.3977272727272727,
+      "recall@5": 0.8522727272727273,
+      "recall@10": 0.9431818181818182,
+      "mrr": 0.5924558080808081
+    },
+    "B-direct:side": {
+      "run": "B-direct",
+      "view": "side",
+      "queries": 88,
+      "eligible": 88,
+      "ineligible": 0,
+      "failures": 56,
+      "ties": 0,
+      "recall@1": 0.36363636363636365,
+      "recall@5": 0.7272727272727273,
+      "recall@10": 0.8522727272727273,
+      "mrr": 0.5326343795093798
+    },
+    "B-preprocess:det": {
+      "run": "B-preprocess",
+      "view": "det",
+      "queries": 88,
+      "eligible": 88,
+      "ineligible": 0,
+      "failures": 52,
+      "ties": 0,
+      "recall@1": 0.4090909090909091,
+      "recall@5": 0.7840909090909091,
+      "recall@10": 0.8636363636363636,
+      "mrr": 0.5681457431457434
+    },
+    "B-preprocess:main": {
+      "run": "B-preprocess",
+      "view": "main",
+      "queries": 88,
+      "eligible": 88,
+      "ineligible": 0,
+      "failures": 57,
+      "ties": 0,
+      "recall@1": 0.3522727272727273,
+      "recall@5": 0.8068181818181818,
+      "recall@10": 0.9204545454545454,
+      "mrr": 0.540016233766234
+    },
+    "B-preprocess:pers": {
+      "run": "B-preprocess",
+      "view": "pers",
+      "queries": 88,
+      "eligible": 88,
+      "ineligible": 0,
+      "failures": 53,
+      "ties": 0,
+      "recall@1": 0.3977272727272727,
+      "recall@5": 0.8522727272727273,
+      "recall@10": 0.9431818181818182,
+      "mrr": 0.5924558080808081
+    },
+    "B-preprocess:side": {
+      "run": "B-preprocess",
+      "view": "side",
+      "queries": 88,
+      "eligible": 88,
+      "ineligible": 0,
+      "failures": 56,
+      "ties": 0,
+      "recall@1": 0.36363636363636365,
+      "recall@5": 0.7272727272727273,
+      "recall@10": 0.8522727272727273,
+      "mrr": 0.5326343795093798
+    },
+    "inspiration-direct:inspiration": {
+      "run": "inspiration-direct",
+      "view": "inspiration",
+      "queries": 10,
+      "eligible": 10,
+      "ineligible": 0,
+      "failures": 5,
+      "ties": 0,
+      "recall@1": 0.5,
+      "recall@5": 0.7,
+      "recall@10": 0.8,
+      "mrr": 0.611111111111111
+    },
+    "inspiration-preprocess:inspiration": {
+      "run": "inspiration-preprocess",
+      "view": "inspiration",
+      "queries": 10,
+      "eligible": 10,
+      "ineligible": 0,
+      "failures": 5,
+      "ties": 0,
+      "recall@1": 0.5,
+      "recall@5": 0.7,
+      "recall@10": 0.8,
+      "mrr": 0.611111111111111
+    },
+    "onfeet-direct:onfeet": {
+      "run": "onfeet-direct",
+      "view": "onfeet",
+      "queries": 88,
+      "eligible": 88,
+      "ineligible": 0,
+      "failures": 30,
+      "ties": 0,
+      "recall@1": 0.6590909090909091,
+      "recall@5": 0.9090909090909091,
+      "recall@10": 1.0,
+      "mrr": 0.7748241341991342
+    },
+    "onfeet-preprocess:onfeet": {
+      "run": "onfeet-preprocess",
+      "view": "onfeet",
+      "queries": 88,
+      "eligible": 88,
+      "ineligible": 0,
+      "failures": 30,
+      "ties": 0,
+      "recall@1": 0.6590909090909091,
+      "recall@5": 0.9090909090909091,
+      "recall@10": 1.0,
+      "mrr": 0.7748241341991342
+    }
+  },
+  "failure_count": 522
+}

@@ -130,14 +130,33 @@ python -m evaluation.pretty_memory_eval
 
 It reports `hit@1`, `hit@3`, `recall@5`, and queries per mode (`recognition` vs `case`) from `evaluation/pretty_memory_fixture.json`. First run downloads the embedding weights. The result is a baseline of real retrieval, not a guaranteed-pass test.
 
-Catalog visual matching uses per-view 768-d SigLIP vectors (`main` / `pers` / `side` stay separate; model score is the best view). Tall screenshots are cropped to pale product panels before encoding. Audit/refresh stale CDN hashes:
+Catalog visual matching uses per-view 768-d SigLIP vectors (`main` / `pers` / `side` / `det` stay separate; model score is the best view). A model without a detail photo is valid. On-feet and inspiration photos stay out of the index. The verifier still compares main, perspective, and side only. Tall screenshots are cropped to pale product panels before encoding. Audit/refresh stale CDN hashes:
 
 ```bash
 python -m embeddings.catalog_integrity --audit --models 52160_001,52792_006
 python -m embeddings.catalog_integrity --refresh-stale --models 52160_001
+python -m evaluation.refresh_training_manifest
 python -m evaluation.match_benchmark
 python -m evaluation.verifier_eval
 python -m evaluation.pretty_memory_eval
+```
+
+`python -m evaluation.refresh_training_manifest` is the first step of a recognition training cycle. It rebuilds the model-level manifest from the current catalog, existing SigLIP rows, and the pinned 264 holdout ids. New eligible models join the training pool. The command writes a versioned manifest and a coverage report under `local/outputs/recognition_eval/manifests/`, and it does not encode images or rebuild the recognition index.
+
+The evaluation dataset and frozen SigLIP baseline use that manifest. Validation ids are persisted in `data/metric_validation_ids.json` and are taken only from the training pool. Shop screenshots are exact SKU matches on prettyballerinas.co.il. Held-out packshots are structural diagnostics and are not counted as identity hits.
+
+```bash
+python -m evaluation.build_recognition_dataset
+python -m evaluation.product_screenshots
+python -m evaluation.siglip_baseline
+```
+
+`product_screenshots` needs Playwright and Chromium in the evaluation environment (`pip install playwright` and `playwright install chromium`). That package is not part of the production service install.
+
+The Winter 2026 packshot diagnostic searches only the stored embeddings of the models in that folder. It does not change the production index:
+
+```bash
+python -m evaluation.w26_packshot_diagnostic --images local/outputs/w26_packshots/files
 ```
 
 ```bash
@@ -152,12 +171,19 @@ Nginx/DNS/SSL for `ai.adler-backend.com` is a separate ops step.
 
 ## Image embeddings
 
-Packshot URLs in the JSON payload are encoded independently per view (`main`, `pers`, `side`). Views are not averaged. The worker does not invent URLs; callers pass explicit addresses. App product images use:
+Packshot URLs in the JSON payload are encoded independently per view (`main`, `pers`, `side`, `det`). Views are not averaged. The worker does not invent URLs; callers pass explicit addresses. App product images use:
 
 ```text
 https://media.adler.co.il/app/products/{model}.jpg
 https://media.adler.co.il/app/products/{model}_pers.jpg
 https://media.adler.co.il/app/products/{model}_side.jpg
+https://media.adler.co.il/app/products/{model}_det.jpg
+```
+
+Detail is optional. A missing `_det.jpg` is `IMAGE_NOT_FOUND` for that view and the other views still succeed. Backfill only the missing detail rows with:
+
+```bash
+python -m embeddings.backfill_detail
 ```
 
 | Field | Value |

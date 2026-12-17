@@ -131,6 +131,7 @@ def test_build_verifier_request_uses_verify_top() -> None:
     rows = [
         type("Row", (), {"model": "51604_A", "image_type": "main"})(),
         type("Row", (), {"model": "51604_A", "image_type": "side"})(),
+        type("Row", (), {"model": "51604_A", "image_type": "det"})(),
         type("Row", (), {"model": "50583_C", "image_type": "pers"})(),
     ]
     payload = build_verifier_request(
@@ -144,5 +145,6 @@ def test_build_verifier_request_uses_verify_top() -> None:
     assert slots[0] == "customer"
     assert "51604_A_main" in slots
     assert "51604_A_side" in slots
+    assert "51604_A_det" not in slots
     assert "50583_C_pers" in slots
     assert "OTHER_main" not in slots

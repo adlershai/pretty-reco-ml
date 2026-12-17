@@ -22,6 +22,17 @@ huggingface/
 # All generated local data: snapshots, ranking dumps, extra artifacts
 local/*
 !local/.gitkeep
+# Recognition evaluation reports. Screenshots and embedding dumps stay local.
+!local/outputs/
+local/outputs/*
+!local/outputs/recognition_eval/
+local/outputs/recognition_eval/**/screenshots/
+local/outputs/recognition_eval/**/*.jpg
+local/outputs/recognition_eval/**/*.jpeg
+local/outputs/recognition_eval/**/*.png
+local/outputs/recognition_eval/**/*.webp
+local/outputs/recognition_eval/**/*.npz
+local/outputs/recognition_eval/**/*vectors.jsonl
 
 # Legacy locations (ignored if an old checkout still has them)
 snapshots/*

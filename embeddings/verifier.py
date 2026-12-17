@@ -12,7 +12,7 @@ from typing import Any
 from PIL import Image
 
 from embeddings.isolate import CropBox, crop_image
-from evaluation.image_match import IMAGE_TYPES, catalog_image_url
+from evaluation.image_match import catalog_image_url
 
 DEFAULT_VERIFY_TOP = 10
 VERIFY_TOP_ENV = "MATCH_VERIFY_TOP"
@@ -130,14 +130,18 @@ def crop_jpeg_base64(image: Image.Image, box: CropBox, *, max_edge: int = CROP_M
     return base64.b64encode(buffer.getvalue()).decode("ascii")
 
 
+VERIFIER_VIEWS = ("main", "pers", "side")
+
+
 def views_for_model(catalog_rows: list[Any], model: str) -> list[str]:
+    """Packshots the verifier compares. Detail stays in the search index only."""
     found: list[str] = []
     for row in catalog_rows:
         view = str(getattr(row, "image_type", "") or "")
-        if getattr(row, "model", None) == model and view and view not in found:
+        if getattr(row, "model", None) == model and view in VERIFIER_VIEWS and view not in found:
             found.append(view)
-    order = {name: index for index, name in enumerate(IMAGE_TYPES)}
-    return sorted(found, key=lambda view: order.get(view, 99))
+    order = {name: index for index, name in enumerate(VERIFIER_VIEWS)}
+    return sorted(found, key=lambda view: order[view])
 
 
 def build_verifier_request(

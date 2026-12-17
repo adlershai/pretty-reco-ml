@@ -1,0 +1,149 @@
+{
+  "dataset_queries": "C:\\Users\\LENOVO\\node-projects\\pretty-ballerinas\\pretty-reco-ml\\local\\outputs\\recognition_eval\\dataset\\queries.jsonl",
+  "configuration": {
+    "top": 10,
+    "preprocessing": "embeddings.match_image",
+    "embedding_model": "google/siglip-base-patch16-224",
+    "siglip": "frozen",
+    "verifier": false
+  },
+  "catalog": {
+    "images": 7170,
+    "models": 2728,
+    "embedding_model": "google/siglip-base-patch16-224"
+  },
+  "sample_counts": {
+    "queries": 3298,
+    "by_source": {
+      "catalog": 634,
+      "historical": 19,
+      "screenshot": 2645
+    }
+  },
+  "metrics": {
+    "identity": {
+      "queries": 322,
+      "scored": 322,
+      "out_of_catalog": 0,
+      "not_run": 0,
+      "coverage": 1.0,
+      "primary_metric": "recall@10",
+      "recall@1": 0.13975155279503104,
+      "recall@5": 0.27639751552795033,
+      "recall@10": 0.37577639751552794,
+      "mrr": 0.20470275066548363,
+      "category_mismatch_rate": 0.18702290076335878,
+      "toe_shape_mismatch_rate": 0.2748091603053435,
+      "verifier": {
+        "ran": 0,
+        "accuracy": null,
+        "abstention": null,
+        "false_acceptance": null
+      }
+    },
+    "by_source": {
+      "historical": {
+        "queries": 19,
+        "scored": 19,
+        "out_of_catalog": 0,
+        "not_run": 0,
+        "coverage": 1.0,
+        "primary_metric": "recall@10",
+        "recall@1": 0.5263157894736842,
+        "recall@5": 0.8421052631578947,
+        "recall@10": 0.8947368421052632,
+        "mrr": 0.6610275689223057,
+        "category_mismatch_rate": 0.0,
+        "toe_shape_mismatch_rate": 0.3684210526315789,
+        "verifier": {
+          "ran": 0,
+          "accuracy": null,
+          "abstention": null,
+          "false_acceptance": null
+        }
+      },
+      "screenshot": {
+        "queries": 303,
+        "scored": 303,
+        "out_of_catalog": 0,
+        "not_run": 0,
+        "coverage": 1.0,
+        "primary_metric": "recall@10",
+        "recall@1": 0.11551155115511551,
+        "recall@5": 0.24092409240924093,
+        "recall@10": 0.3432343234323432,
+        "mrr": 0.1760883231180261,
+        "category_mismatch_rate": 0.20164609053497942,
+        "toe_shape_mismatch_rate": 0.2674897119341564,
+        "verifier": {
+          "ran": 0,
+          "accuracy": null,
+          "abstention": null,
+          "false_acceptance": null
+        }
+      }
+    },
+    "by_split": {
+      "held_out": {
+        "queries": 80,
+        "scored": 80,
+        "out_of_catalog": 0,
+        "not_run": 0,
+        "coverage": 1.0,
+        "primary_metric": "recall@10",
+        "recall@1": 0.1125,
+        "recall@5": 0.2125,
+        "recall@10": 0.3125,
+        "mrr": 0.16432043650793648,
+        "category_mismatch_rate": 0.2878787878787879,
+        "toe_shape_mismatch_rate": 0.25757575757575757,
+        "verifier": {
+          "ran": 0,
+          "accuracy": null,
+          "abstention": null,
+          "false_acceptance": null
+        }
+      },
+      "train": {
+        "queries": 242,
+        "scored": 242,
+        "out_of_catalog": 0,
+        "not_run": 0,
+        "coverage": 1.0,
+        "primary_metric": "recall@10",
+        "recall@1": 0.1487603305785124,
+        "recall@5": 0.2975206611570248,
+        "recall@10": 0.39669421487603307,
+        "mrr": 0.2180522760068215,
+        "category_mismatch_rate": 0.15306122448979592,
+        "toe_shape_mismatch_rate": 0.28061224489795916,
+        "verifier": {
+          "ran": 0,
+          "accuracy": null,
+          "abstention": null,
+          "false_acceptance": null
+        }
+      }
+    },
+    "structural": {
+      "queries": 634,
+      "scored": 634,
+      "out_of_catalog": 0,
+      "not_run": 0,
+      "coverage": 1.0,
+      "primary_metric": "recall@10",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "category_mismatch_rate": 0.0,
+      "toe_shape_mismatch_rate": 0.0,
+      "verifier": {
+        "ran": 0,
+        "accuracy": null,
+        "abstention": null,
+        "false_acceptance": null
+      }
+    }
+  }
+}
