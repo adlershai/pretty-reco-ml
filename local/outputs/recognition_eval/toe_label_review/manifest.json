@@ -1,0 +1,2206 @@
+{
+  "manifest": "local\\outputs\\recognition_eval\\manifests\\20261218T200207Z-eaccabe6e3b4cf12\\manifest.jsonl",
+  "criteria": "Round: the front edge is one continuous curve, with no corner and no flat section. Square: the front is blunt or has corners, including a soft square whose front is flat rather than curved. A soft square stays square. Do not relabel a round toe only because a similar shoe was marked square. Pointed: the toe continues to a tip or a narrow almond past the ball of the foot.",
+  "confirmed": {
+    "49201_B": "square",
+    "43283_EM": "Loafers"
+  },
+  "unchanged_pending_review": [
+    "52026_005",
+    "51517_005",
+    "52199_002",
+    "51517_004"
+  ],
+  "named": [
+    {
+      "model_id": 2024,
+      "model": "49201_A",
+      "category": "Loafers",
+      "sub_category": "Loafers",
+      "toe_shape": "square",
+      "split": "train",
+      "views": [
+        "main",
+        "side"
+      ]
+    },
+    {
+      "model_id": 2025,
+      "model": "49201_B",
+      "category": "Loafers",
+      "sub_category": "Loafers",
+      "toe_shape": "square",
+      "split": "train",
+      "views": [
+        "main",
+        "side"
+      ]
+    },
+    {
+      "model_id": 959,
+      "model": "52026_005",
+      "category": "Ballerinas",
+      "sub_category": "Ballerinas",
+      "toe_shape": "square",
+      "split": "train",
+      "views": [
+        "main",
+        "pers",
+        "side",
+        "det"
+      ]
+    },
+    {
+      "model_id": 1319,
+      "model": "51517_005",
+      "category": "Ballerinas",
+      "sub_category": "Ballerinas",
+      "toe_shape": "round",
+      "split": "train",
+      "views": [
+        "main",
+        "pers",
+        "side",
+        "det"
+      ]
+    },
+    {
+      "model_id": 1120,
+      "model": "52199_002",
+      "category": "Ballerinas",
+      "sub_category": "Ballerinas",
+      "toe_shape": "round",
+      "split": "train",
+      "views": [
+        "main",
+        "pers",
+        "side",
+        "det"
+      ]
+    },
+    {
+      "model_id": 1318,
+      "model": "51517_004",
+      "category": "Ballerinas",
+      "sub_category": "Ballerinas",
+      "toe_shape": "round",
+      "split": "train",
+      "views": [
+        "main",
+        "pers",
+        "side",
+        "det"
+      ]
+    }
+  ],
+  "style_groups": [
+    [
+      {
+        "model_id": 1801,
+        "model": "38258_AJ",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1802,
+        "model": "38258_AL",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 31,
+        "model": "38258_AM",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1423,
+        "model": "38258_AN",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1805,
+        "model": "38258_AO",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1424,
+        "model": "38258_AP",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 295,
+        "model": "38258_AW",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      }
+    ],
+    [
+      {
+        "model_id": 2662,
+        "model": "47123.B",
+        "category": "Loafers",
+        "sub_category": "Mules",
+        "toe_shape": "pointed",
+        "split": "train",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2663,
+        "model": "47123.C",
+        "category": "Loafers",
+        "sub_category": "Mules",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "side"
+        ]
+      }
+    ],
+    [
+      {
+        "model_id": 2272,
+        "model": "47758_D",
+        "category": "Heels",
+        "sub_category": "Heels",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2273,
+        "model": "47758_E",
+        "category": "Heels",
+        "sub_category": "Heels",
+        "toe_shape": "pointed",
+        "split": "train",
+        "views": [
+          "main",
+          "side"
+        ]
+      }
+    ],
+    [
+      {
+        "model_id": 2276,
+        "model": "47867_D",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1935,
+        "model": "47867_E",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1936,
+        "model": "47867_F",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "side"
+        ]
+      }
+    ],
+    [
+      {
+        "model_id": 30,
+        "model": "49277_A",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2030,
+        "model": "49277_B",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2031,
+        "model": "49277_C",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2032,
+        "model": "49277_F",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1611,
+        "model": "49277_G",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1612,
+        "model": "49277_H",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      }
+    ],
+    [
+      {
+        "model_id": 2117,
+        "model": "49655_A",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2118,
+        "model": "49655_C",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      }
+    ],
+    [
+      {
+        "model_id": 730,
+        "model": "50592_A",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "pointed",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 287,
+        "model": "50592_B",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "pointed",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 376,
+        "model": "50592_C",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 309,
+        "model": "50592_D",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      }
+    ],
+    [
+      {
+        "model_id": 457,
+        "model": "51158_A",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 458,
+        "model": "51158_B",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      }
+    ],
+    [
+      {
+        "model_id": 831,
+        "model": "51586_001",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 982,
+        "model": "51586_003",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 2881,
+        "model": "51586_010",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "held_out",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 2882,
+        "model": "51586_011",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "held_out",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 633,
+        "model": "51586_A",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 634,
+        "model": "51586_B",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 635,
+        "model": "51586_C",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      }
+    ],
+    [
+      {
+        "model_id": 783,
+        "model": "51597_001",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 784,
+        "model": "51597_002",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 785,
+        "model": "51597_A",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      }
+    ],
+    [
+      {
+        "model_id": 816,
+        "model": "51701_001",
+        "category": "Heels",
+        "sub_category": "Heels",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 639,
+        "model": "51701_A",
+        "category": "Heels",
+        "sub_category": "Heels",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 640,
+        "model": "51701_B",
+        "category": "Heels",
+        "sub_category": "Heels",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 817,
+        "model": "51701_C",
+        "category": "Heels",
+        "sub_category": "Heels",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 788,
+        "model": "51701_H",
+        "category": "Heels",
+        "sub_category": "Heels",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      }
+    ],
+    [
+      {
+        "model_id": 1104,
+        "model": "52012_002",
+        "category": "Boots",
+        "sub_category": "Boots",
+        "toe_shape": "pointed",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 1105,
+        "model": "52012_003",
+        "category": "Boots",
+        "sub_category": "Boots",
+        "toe_shape": "pointed",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 760,
+        "model": "52012_A",
+        "category": "Boots",
+        "sub_category": "Boots",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 761,
+        "model": "52012_B",
+        "category": "Boots",
+        "sub_category": "Boots",
+        "toe_shape": "pointed",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 762,
+        "model": "52012_C",
+        "category": "Boots",
+        "sub_category": "Boots",
+        "toe_shape": "pointed",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      }
+    ],
+    [
+      {
+        "model_id": 970,
+        "model": "52649_001",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 971,
+        "model": "52649_002",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      }
+    ],
+    [
+      {
+        "model_id": 972,
+        "model": "52651_001",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 973,
+        "model": "52651_003",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      }
+    ],
+    [
+      {
+        "model_id": 1028,
+        "model": "52797_001",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 1029,
+        "model": "52797_002",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 1320,
+        "model": "52797_004",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      }
+    ],
+    [
+      {
+        "model_id": 1329,
+        "model": "53649_002",
+        "category": "Loafers",
+        "sub_category": "Mules",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 1330,
+        "model": "53649_003",
+        "category": "Loafers",
+        "sub_category": "Mules",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 1331,
+        "model": "53649_006",
+        "category": "Loafers",
+        "sub_category": "Mules",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      }
+    ],
+    [
+      {
+        "model_id": 1342,
+        "model": "54101_001",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 2897,
+        "model": "54101_002",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "held_out",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 2898,
+        "model": "54101_003",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "held_out",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      }
+    ]
+  ],
+  "round_square_pairs": [
+    {
+      "score": 0.953304,
+      "round": {
+        "model_id": 185,
+        "model": "49880_O",
+        "category": "Heels",
+        "sub_category": "Heels",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "square": {
+        "model_id": 477,
+        "model": "49873_J",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.94723,
+      "round": {
+        "model_id": 639,
+        "model": "51701_A",
+        "category": "Heels",
+        "sub_category": "Heels",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "square": {
+        "model_id": 960,
+        "model": "52026_A",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.944808,
+      "round": {
+        "model_id": 94,
+        "model": "49880_C",
+        "category": "Heels",
+        "sub_category": "Heels",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "square": {
+        "model_id": 443,
+        "model": "49873_E",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.944459,
+      "round": {
+        "model_id": 1364,
+        "model": "53481_005",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "square": {
+        "model_id": 1362,
+        "model": "53480_005",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.94416,
+      "round": {
+        "model_id": 293,
+        "model": "35663_BUV",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "square": {
+        "model_id": 320,
+        "model": "50709_F",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.944074,
+      "round": {
+        "model_id": 185,
+        "model": "49880_O",
+        "category": "Heels",
+        "sub_category": "Heels",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "square": {
+        "model_id": 92,
+        "model": "49874_H",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.943544,
+      "round": {
+        "model_id": 679,
+        "model": "51689_A",
+        "category": "Heels",
+        "sub_category": "Heels",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "square": {
+        "model_id": 656,
+        "model": "51587_A",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.941956,
+      "round": {
+        "model_id": 1420,
+        "model": "38165_MG",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "square": {
+        "model_id": 55,
+        "model": "35109_BC",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.940619,
+      "round": {
+        "model_id": 86,
+        "model": "38289_BB",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "square": {
+        "model_id": 784,
+        "model": "51597_002",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.94037,
+      "round": {
+        "model_id": 318,
+        "model": "35663_CBV",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "square": {
+        "model_id": 55,
+        "model": "35109_BC",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.939569,
+      "round": {
+        "model_id": 785,
+        "model": "51597_A",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "square": {
+        "model_id": 622,
+        "model": "40724_AV",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.93915,
+      "round": {
+        "model_id": 185,
+        "model": "49880_O",
+        "category": "Heels",
+        "sub_category": "Heels",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "square": {
+        "model_id": 811,
+        "model": "49873_003",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.938259,
+      "round": {
+        "model_id": 94,
+        "model": "49880_C",
+        "category": "Heels",
+        "sub_category": "Heels",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "square": {
+        "model_id": 1710,
+        "model": "49874_A",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.936619,
+      "round": {
+        "model_id": 648,
+        "model": "50320_F",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "square": {
+        "model_id": 443,
+        "model": "49873_E",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.936296,
+      "round": {
+        "model_id": 785,
+        "model": "51597_A",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "square": {
+        "model_id": 60,
+        "model": "40724_BE",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.935688,
+      "round": {
+        "model_id": 336,
+        "model": "50552_H",
+        "category": "Loafers",
+        "sub_category": "Mules",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      "square": {
+        "model_id": 950,
+        "model": "40724_010",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.935483,
+      "round": {
+        "model_id": 944,
+        "model": "51161_A",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "square": {
+        "model_id": 622,
+        "model": "40724_AV",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.934917,
+      "round": {
+        "model_id": 1085,
+        "model": "52537_001",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "square": {
+        "model_id": 960,
+        "model": "52026_A",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.933906,
+      "round": {
+        "model_id": 667,
+        "model": "35663_CAO",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "square": {
+        "model_id": 445,
+        "model": "49873_L",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.933901,
+      "round": {
+        "model_id": 292,
+        "model": "35663.JE",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "square": {
+        "model_id": 445,
+        "model": "49873_L",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.933901,
+      "round": {
+        "model_id": 1401,
+        "model": "35663_JE",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "square": {
+        "model_id": 445,
+        "model": "49873_L",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.933762,
+      "round": {
+        "model_id": 648,
+        "model": "50320_F",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "square": {
+        "model_id": 1710,
+        "model": "49874_A",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.933481,
+      "round": {
+        "model_id": 382,
+        "model": "50667_A",
+        "category": "Heels",
+        "sub_category": "Heels",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "square": {
+        "model_id": 55,
+        "model": "35109_BC",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.932639,
+      "round": {
+        "model_id": 2624,
+        "model": "46899.B",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      "square": {
+        "model_id": 2873,
+        "model": "48606.B",
+        "category": "Heels",
+        "sub_category": "Heels",
+        "toe_shape": "square",
+        "split": "held_out",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.932372,
+      "round": {
+        "model_id": 501,
+        "model": "35663_CGK",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "square": {
+        "model_id": 55,
+        "model": "35109_BC",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.932311,
+      "round": {
+        "model_id": 1121,
+        "model": "52199_003",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "square": {
+        "model_id": 1138,
+        "model": "53571_002",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.931474,
+      "round": {
+        "model_id": 1681,
+        "model": "49788_B",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "square": {
+        "model_id": 1707,
+        "model": "49873_A",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.930948,
+      "round": {
+        "model_id": 945,
+        "model": "51161_E",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "square": {
+        "model_id": 1111,
+        "model": "40724_017",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.930777,
+      "round": {
+        "model_id": 971,
+        "model": "52649_002",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "square": {
+        "model_id": 1337,
+        "model": "53771_003",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.930551,
+      "round": {
+        "model_id": 1419,
+        "model": "38165_MF",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "square": {
+        "model_id": 55,
+        "model": "35109_BC",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.929798,
+      "round": {
+        "model_id": 185,
+        "model": "49880_O",
+        "category": "Heels",
+        "sub_category": "Heels",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "square": {
+        "model_id": 444,
+        "model": "49873_I",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.929205,
+      "round": {
+        "model_id": 318,
+        "model": "35663_CBV",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "square": {
+        "model_id": 774,
+        "model": "35109_001",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.929008,
+      "round": {
+        "model_id": 972,
+        "model": "52651_001",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "square": {
+        "model_id": 970,
+        "model": "52649_001",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.928877,
+      "round": {
+        "model_id": 2459,
+        "model": "38165.HS",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      "square": {
+        "model_id": 2450,
+        "model": "37196.K",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.928774,
+      "round": {
+        "model_id": 2456,
+        "model": "38165.EU",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      "square": {
+        "model_id": 2450,
+        "model": "37196.K",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.928713,
+      "round": {
+        "model_id": 829,
+        "model": "51162_003",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "square": {
+        "model_id": 960,
+        "model": "52026_A",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.928706,
+      "round": {
+        "model_id": 2456,
+        "model": "38165.EU",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      "square": {
+        "model_id": 2449,
+        "model": "37196.J",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.928474,
+      "round": {
+        "model_id": 972,
+        "model": "52651_001",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "square": {
+        "model_id": 1316,
+        "model": "49452_F",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.928327,
+      "round": {
+        "model_id": 1855,
+        "model": "44227_AJ",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "square": {
+        "model_id": 1782,
+        "model": "37195_A",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    },
+    {
+      "score": 0.928149,
+      "round": {
+        "model_id": 945,
+        "model": "51161_E",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "round",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "square": {
+        "model_id": 623,
+        "model": "40724_BY",
+        "category": "Ballerinas",
+        "sub_category": "Ballerinas",
+        "toe_shape": "square",
+        "split": "train",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      "round_view": "main",
+      "square_view": "main"
+    }
+  ]
+}
