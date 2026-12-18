@@ -3,9 +3,10 @@
 Usage:
     python -m evaluation.toe_label_review
 
-Groups color variants that share a style code but not a toe label, and lists
-the closest round-versus-square pairs from different styles. Named cases are
-pinned for inspection. Similarity is not treated as a correction.
+A shared numeric prefix is a review heuristic for possible color variants. It
+does not mean those shoes have the same toe. Pair scores use one view per shoe,
+main when that embedding exists, and are not a search over every pair of views.
+Named cases are pinned for inspection. Similarity is not treated as a correction.
 """
 
 from __future__ import annotations
@@ -25,7 +26,11 @@ from evaluation.negative_review import VIEW_ORDER, ViewVector, latest_manifest, 
 
 STYLE_RE = re.compile(r"^(\d+)")
 CHECK_MODELS = ("49201_A", "49201_B", "52026_005", "51517_005", "52199_002", "51517_004")
-CONFIRMED = {"49201_B": "square"}
+PENDING_MODELS = ("52026_005", "51517_005", "52199_002", "51517_004")
+APPROVED_CHECKS = (
+    {"model": "49201_B", "field": "toe_shape", "expected": "square", "source": "manual"},
+    {"model": "43283_EM", "field": "sub_category", "expected": "Loafers", "also": ("category", "Loafers")},
+)
 PAIR_LIMIT = 40
 OUT_DIR = LOCAL_ROOT / "outputs" / "recognition_eval" / "toe_label_review"
 CRITERIA = (
@@ -34,11 +39,139 @@ CRITERIA = (
     "A soft square stays square. Do not relabel a round toe only because a similar shoe was marked square. "
     "Pointed: the toe continues to a tip or a narrow almond past the ball of the foot."
 )
+STYLE_GROUP_NOTE = (
+    "A shared numeric prefix is only a review heuristic for possible color variants. "
+    "It does not mean those shoes have the same toe."
+)
+SIMILARITY_NOTE = (
+    "Each score uses one embedding per shoe: main when that view exists, otherwise pers, side, or det. "
+    "This is not a search over every pair of views."
+)
 
 
 def style_code(model: str) -> str:
     match = STYLE_RE.match(str(model or "").strip())
     return match.group(1) if match else str(model or "").strip()
+
+
+def _stored(row: dict[str, Any] | None, field: str) -> str | None:
+    if row is None:
+        return None
+    value = row.get(field)
+    if value is None:
+        return None
+    return str(value)
+
+
+def confirmation_report(models: list[dict[str, Any]], sources: dict[str, str]) -> dict[str, Any]:
+    """Compare the approved corrections with the labels in this manifest and the stored source."""
+    by_model = {str(row.get("model") or ""): row for row in models}
+    checks = []
+    for spec in APPROVED_CHECKS:
+        code = spec["model"]
+        row = by_model.get(code)
+        stored = _stored(row, spec["field"])
+        expected_source = spec.get("source")
+        stored_source = None if expected_source is None else str(sources.get(code) or "").strip().lower()
+        ok = row is not None and stored == spec["expected"]
+        if expected_source is not None:
+            ok = ok and stored_source == expected_source
+        also = spec.get("also")
+        also_stored = None
+        if also is not None:
+            also_stored = _stored(row, also[0])
+            ok = ok and also_stored == also[1]
+        check = {
+            "model": code,
+            "ok": ok,
+            "field": spec["field"],
+            "expected": spec["expected"],
+            "stored": stored,
+        }
+        if expected_source is not None:
+            check["expected_source"] = expected_source
+            check["stored_source"] = None if row is None else stored_source
+        if also is not None:
+            check["also_field"] = also[0]
+            check["also_expected"] = also[1]
+            check["also_stored"] = also_stored
+        if not ok:
+            check["discrepancy"] = _discrepancy(spec, row, stored, stored_source, also_stored)
+        checks.append(check)
+    pending = []
+    for code in PENDING_MODELS:
+        row = by_model.get(code)
+        if row is None:
+            pending.append({"model": code, "missing": True})
+            continue
+        pending.append(
+            {
+                "model": code,
+                "toe_shape": row.get("toe_shape"),
+                "sub_category": row.get("sub_category"),
+                "category": row.get("category"),
+                "split": row.get("split"),
+            }
+        )
+    return {"checks": checks, "pending": pending}
+
+
+def _discrepancy(
+    spec: dict[str, Any],
+    row: dict[str, Any] | None,
+    stored: str | None,
+    stored_source: str | None,
+    also_stored: str | None,
+) -> str:
+    code = spec["model"]
+    if row is None:
+        return f"{code} is missing from this manifest."
+    problems = []
+    if stored != spec["expected"]:
+        problems.append(f"{spec['field']} is {stored or 'blank'}, not {spec['expected']}")
+    if spec.get("source") and stored_source != spec["source"]:
+        problems.append(f"toe_shape_source is {stored_source or 'blank'}, not {spec['source']}")
+    also = spec.get("also")
+    if also is not None and also_stored != also[1]:
+        problems.append(f"{also[0]} is {also_stored or 'blank'}, not {also[1]}")
+    if not problems:
+        problems.append("does not match the approved correction")
+    return f"{code}: " + "; ".join(problems) + "."
+
+
+def confirmation_note(report: dict[str, Any]) -> str:
+    sentences = []
+    for check in report["checks"]:
+        if check["ok"]:
+            sentence = f"{check['model']} {check['field']} is {check['stored']}"
+            if check.get("expected_source"):
+                sentence += f" and toe_shape_source is {check['stored_source']}"
+            sentences.append(sentence + ".")
+            continue
+        sentences.append(f"Discrepancy: {check['discrepancy']}")
+    pending_bits = []
+    for row in report["pending"]:
+        if row.get("missing"):
+            pending_bits.append(f"{row['model']} is missing from this manifest")
+        else:
+            pending_bits.append(f"{row['model']} toe {row.get('toe_shape')}")
+    if pending_bits:
+        sentences.append("Still under review: " + ", ".join(pending_bits) + ".")
+    return " ".join(sentences)
+
+
+def verified_notes(report: dict[str, Any]) -> dict[str, str]:
+    notes = {}
+    for check in report["checks"]:
+        if not check["ok"]:
+            if check["stored"] is not None:
+                notes[check["model"]] = "label discrepancy"
+            continue
+        if check.get("stored_source"):
+            notes[check["model"]] = f"source {check['stored_source']}"
+        else:
+            notes[check["model"]] = f"stored {check['stored']}"
+    return notes
 
 
 def disagreeing_styles(models: list[dict[str, Any]]) -> list[list[dict[str, Any]]]:
@@ -139,6 +272,7 @@ def render_html(
     groups: list[list[dict[str, Any]]],
     pairs: list[dict[str, Any]],
     embeddings: dict[tuple[int, str], ViewVector],
+    verified: dict[str, str] | None = None,
 ) -> str:
     def photos(row: dict[str, Any]) -> str:
         model_id = int(row["model_id"])
@@ -156,7 +290,7 @@ def render_html(
         return "".join(tags)
 
     def card(row: dict[str, Any], extra: str = "") -> str:
-        note = "confirmed manual square" if row.get("model") in CONFIRMED else ""
+        note = (verified or {}).get(str(row.get("model") or ""), "")
         return (
             '<article class="card">'
             f"<h3>{html.escape(str(row.get('model')))}</h3>"
@@ -207,15 +341,29 @@ figure {{ margin: 0; }}
 <p>{html.escape(confirmed_note)}</p>
 </header>
 <section class="criteria"><h2>Round versus soft square</h2><p>{html.escape(CRITERIA)}</p>
-<p>Labels below are the current stored labels. A high cosine is not a correction.</p></section>
+<p>Labels below are the current stored labels. A high cosine is not a correction.</p>
+<p>{html.escape(STYLE_GROUP_NOTE)}</p>
+<p>{html.escape(SIMILARITY_NOTE)}</p></section>
 <section><h2>Named cases</h2><div class="row">{named_html}</div></section>
-<h2 style="padding-left:24px">Same style, different toe labels</h2>
+<h2 style="padding-left:24px">Same numeric prefix, different toe labels</h2>
+<p style="padding-left:24px">{html.escape(STYLE_GROUP_NOTE)}</p>
 {''.join(group_html)}
-<h2 style="padding-left:24px">Similar round and square shoes from different styles</h2>
+<h2 style="padding-left:24px">Similar round and square shoes from different prefixes</h2>
+<p style="padding-left:24px">{html.escape(SIMILARITY_NOTE)}</p>
 {''.join(pair_html)}
 </body>
 </html>
 """
+
+
+def load_toe_sources() -> dict[str, str]:
+    """Read the stored toe-shape source for every model. Unfiltered select is the allowed read."""
+    from data.config import load_dotenv
+    from data.db_client import DbApiClient
+
+    load_dotenv()
+    rows = DbApiClient().select("models", fields=["model", "toe_shape_source"], order_by="id ASC")
+    return {str(row.get("model") or ""): str(row.get("toe_shape_source") or "") for row in rows}
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -242,20 +390,30 @@ def run(argv: list[str] | None = None) -> dict[str, Any]:
     named = [by_model[code] for code in CHECK_MODELS if code in by_model]
     groups = disagreeing_styles(models)
     pairs = round_square_pairs(models, embeddings, limit=int(args.pairs))
-    note = "49201_B is stored as square with source manual. 43283_EM is stored as Loafers. The other named labels are unchanged."
+    report = confirmation_report(models, load_toe_sources())
+    note = confirmation_note(report)
     args.out.mkdir(parents=True, exist_ok=True)
     payload = {
         "manifest": str(manifest_path),
         "criteria": CRITERIA,
-        "confirmed": {"49201_B": "square", "43283_EM": "Loafers"},
-        "unchanged_pending_review": ["52026_005", "51517_005", "52199_002", "51517_004"],
+        "style_grouping": STYLE_GROUP_NOTE,
+        "similarity": SIMILARITY_NOTE,
+        "confirmations": report["checks"],
+        "pending_review": report["pending"],
         "named": [_public_model(row) for row in named],
         "style_groups": [[_public_model(row) for row in rows] for rows in groups],
         "round_square_pairs": pairs,
     }
     (args.out / "manifest.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     (args.out / "review.html").write_text(
-        render_html(confirmed_note=note, named=named, groups=groups, pairs=pairs, embeddings=embeddings),
+        render_html(
+            confirmed_note=note,
+            named=named,
+            groups=groups,
+            pairs=pairs,
+            embeddings=embeddings,
+            verified=verified_notes(report),
+        ),
         encoding="utf-8",
     )
     return {

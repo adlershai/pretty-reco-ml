@@ -1,15 +1,58 @@
 {
-  "manifest": "local\\outputs\\recognition_eval\\manifests\\20261218T200207Z-eaccabe6e3b4cf12\\manifest.jsonl",
+  "manifest": "C:\\Users\\LENOVO\\node-projects\\pretty-ballerinas\\pretty-reco-ml\\local\\outputs\\recognition_eval\\manifests\\20261218T200207Z-eaccabe6e3b4cf12\\manifest.jsonl",
   "criteria": "Round: the front edge is one continuous curve, with no corner and no flat section. Square: the front is blunt or has corners, including a soft square whose front is flat rather than curved. A soft square stays square. Do not relabel a round toe only because a similar shoe was marked square. Pointed: the toe continues to a tip or a narrow almond past the ball of the foot.",
-  "confirmed": {
-    "49201_B": "square",
-    "43283_EM": "Loafers"
-  },
-  "unchanged_pending_review": [
-    "52026_005",
-    "51517_005",
-    "52199_002",
-    "51517_004"
+  "style_grouping": "A shared numeric prefix is only a review heuristic for possible color variants. It does not mean those shoes have the same toe.",
+  "similarity": "Each score uses one embedding per shoe: main when that view exists, otherwise pers, side, or det. This is not a search over every pair of views.",
+  "confirmations": [
+    {
+      "model": "49201_B",
+      "ok": true,
+      "field": "toe_shape",
+      "expected": "square",
+      "stored": "square",
+      "expected_source": "manual",
+      "stored_source": "manual"
+    },
+    {
+      "model": "43283_EM",
+      "ok": true,
+      "field": "sub_category",
+      "expected": "Loafers",
+      "stored": "Loafers",
+      "also_field": "category",
+      "also_expected": "Loafers",
+      "also_stored": "Loafers"
+    }
+  ],
+  "pending_review": [
+    {
+      "model": "52026_005",
+      "toe_shape": "square",
+      "sub_category": "Ballerinas",
+      "category": "Ballerinas",
+      "split": "train"
+    },
+    {
+      "model": "51517_005",
+      "toe_shape": "round",
+      "sub_category": "Ballerinas",
+      "category": "Ballerinas",
+      "split": "train"
+    },
+    {
+      "model": "52199_002",
+      "toe_shape": "round",
+      "sub_category": "Ballerinas",
+      "category": "Ballerinas",
+      "split": "train"
+    },
+    {
+      "model": "51517_004",
+      "toe_shape": "round",
+      "sub_category": "Ballerinas",
+      "category": "Ballerinas",
+      "split": "train"
+    }
   ],
   "named": [
     {

@@ -4,10 +4,15 @@ from evaluation.negative_review import ViewVector
 from evaluation.toe_label_review import (
     CHECK_MODELS,
     CRITERIA,
+    SIMILARITY_NOTE,
+    STYLE_GROUP_NOTE,
+    confirmation_note,
+    confirmation_report,
     disagreeing_styles,
     render_html,
     round_square_pairs,
     style_code,
+    verified_notes,
 )
 
 
@@ -56,6 +61,45 @@ def test_round_square_pairs_skip_the_same_style_and_keep_score_order():
     assert pairs[0]["score"] > pairs[1]["score"]
 
 
+def _catalog_row(model, toe, category="Loafers"):
+    return {
+        "model": model,
+        "toe_shape": toe,
+        "sub_category": category,
+        "category": category,
+        "split": "train",
+    }
+
+
+def test_confirmations_follow_the_stored_labels_and_flag_a_mismatch():
+    models = [
+        _catalog_row("49201_B", "square"),
+        _catalog_row("43283_EM", "pointed", "Loafers"),
+        _catalog_row("52026_005", "square", "Ballerinas"),
+        _catalog_row("51517_005", "round", "Ballerinas"),
+        _catalog_row("52199_002", "round", "Ballerinas"),
+        _catalog_row("51517_004", "round", "Ballerinas"),
+    ]
+    report = confirmation_report(models, {"49201_B": "manual"})
+    assert [check["ok"] for check in report["checks"]] == [True, True]
+    assert confirmation_note(report).startswith("49201_B toe_shape is square and toe_shape_source is manual.")
+    assert "52026_005 toe square" in confirmation_note(report)
+    assert verified_notes(report)["49201_B"] == "source manual"
+
+    mismatched = confirmation_report(
+        [_catalog_row("49201_B", "round"), _catalog_row("43283_EM", "pointed", "Ballerinas")],
+        {"49201_B": "auto"},
+    )
+    assert all(check["ok"] is False for check in mismatched["checks"])
+    note = confirmation_note(mismatched)
+    assert "Discrepancy: 49201_B:" in note
+    assert "toe_shape is round, not square" in note
+    assert "toe_shape_source is auto, not manual" in note
+    assert "43283_EM:" in note
+    assert "sub_category is Ballerinas, not Loafers" in note
+    assert "source manual" not in verified_notes(mismatched).get("49201_B", "")
+
+
 def test_html_includes_the_criteria_and_named_cases():
     named = [
         {
@@ -71,6 +115,9 @@ def test_html_includes_the_criteria_and_named_cases():
     page = render_html(confirmed_note="stored corrections", named=named, groups=[], pairs=[], embeddings={})
     assert "soft square" in CRITERIA
     assert CRITERIA in page
+    assert STYLE_GROUP_NOTE in page
+    assert SIMILARITY_NOTE in page
     assert "high cosine is not a correction" in page
+    assert "source manual" not in page
     for code in CHECK_MODELS:
         assert code in page
