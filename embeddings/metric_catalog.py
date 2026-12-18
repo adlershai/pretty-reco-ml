@@ -17,7 +17,7 @@ from typing import Any, Mapping
 
 from embeddings.toe_shape import canonical_toe_shape
 
-VIEWS = ("main", "pers", "side")
+VIEWS = ("main", "pers", "side", "det")
 EMBEDDING_MODEL = "google/siglip-base-patch16-224"
 DEFAULT_HOLDOUT_FRACTION = 0.10
 MIN_TRAIN_MODELS = 2
@@ -251,7 +251,7 @@ def summarize(manifest: list[dict[str, Any]], *, holdout_fraction: float) -> dic
             view_counts[view] += 1
         for view in row["missing_views"]:
             missing_by_view[view][label] += 1
-            if view != "pers":
+            if view not in {"pers", "det"}:
                 missing_listed[view].append(
                     {
                         "model_id": row["model_id"],

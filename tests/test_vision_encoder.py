@@ -12,7 +12,6 @@ from PIL import Image
 
 from embeddings.vision_encoder import EMBEDDING_DIMENSION, SIGLIP_MODEL_ID, VisionEncoder
 from embeddings.worker import (
-    IMAGE_TYPES,
     decode_image,
     download_image_bytes,
     run,
@@ -79,7 +78,7 @@ def test_worker_encodes_available_views(encoder: VisionEncoder) -> None:
 
     assert set(output) == {"results", "errors"}
     types = {item["image_type"] for item in output["results"]}
-    assert types == set(IMAGE_TYPES)
+    assert types == {"main", "pers", "side"}
     assert output["errors"] == []
 
     for item in output["results"]:

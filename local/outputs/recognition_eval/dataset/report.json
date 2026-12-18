@@ -1,0 +1,35 @@
+{
+  "manifest_version": "bc8d412872f6fe3f",
+  "dataset_version": "bd023009ddf1a1f9",
+  "holdout": {
+    "pinned": 264,
+    "held_out": 264,
+    "preserved": true,
+    "missing_from_holdout": [],
+    "unexpected_holdout": []
+  },
+  "validation": {
+    "file": "C:\\Users\\LENOVO\\node-projects\\pretty-ballerinas\\pretty-reco-ml\\data\\metric_validation_ids.json",
+    "count": 238,
+    "fraction": 0.1
+  },
+  "leakage": [],
+  "ambiguous_models": [],
+  "queries": {
+    "historical": 19,
+    "screenshot": 2645,
+    "catalog": 634
+  },
+  "dropped_historical": [],
+  "pages": {
+    "ready": 303,
+    "unavailable": 2342,
+    "ambiguous": 0
+  },
+  "splits": {
+    "excluded": 83,
+    "held_out": 264,
+    "train": 2143,
+    "validation": 238
+  }
+}

@@ -29,7 +29,7 @@ __version__ = "0.1.0"
 
 logger = logging.getLogger("embeddings.worker")
 
-IMAGE_TYPES = ("main", "pers", "side")
+IMAGE_TYPES = ("main", "pers", "side", "det")
 DEFAULT_BATCH_SIZE = 12
 DOWNLOAD_TIMEOUT = (5, 20)
 MAX_DOWNLOAD_ATTEMPTS = 2
@@ -193,7 +193,7 @@ def collect_jobs(payload: dict[str, Any]) -> tuple[list[ImageJob], list[dict[str
             )
 
         if not any(image_type in images for image_type in IMAGE_TYPES):
-            logger.info("model %s has no main/pers/side images", model)
+            logger.info("model %s has no catalog images", model)
 
     return jobs, errors
 

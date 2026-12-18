@@ -147,7 +147,7 @@ def test_manifest_splits_and_balance_weight() -> None:
     assert by_id[5]["category"] == "Heels"
     assert by_id[5]["split"] in {"train", "held_out"}
     assert by_id[1]["views"] == ["main", "side"]
-    assert by_id[1]["missing_views"] == ["pers"]
+    assert by_id[1]["missing_views"] == ["pers", "det"]
     assert by_id[1]["toe_shape"] is None
     assert by_id[1]["toe_shape_status"] == "column_absent"
     assert by_id[2]["category"] == "Loafers"
@@ -184,5 +184,5 @@ def test_model_without_embeddings_is_not_held_out() -> None:
     manifest = build_manifest(models, keys, holdout_fraction=0.5)
     bare = next(row for row in manifest if row["model_id"] == 5)
     assert bare["split"] == "unembedded"
-    assert bare["missing_views"] == ["main", "pers", "side"]
+    assert bare["missing_views"] == ["main", "pers", "side", "det"]
     assert all(row["split"] != "held_out" or row["views"] for row in manifest)

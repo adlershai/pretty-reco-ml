@@ -42,6 +42,21 @@ def test_partial_views_are_jobs() -> None:
     assert [job.image_type for job in jobs] == ["main", "side"]
 
 
+def test_detail_view_is_a_job_when_the_url_is_present() -> None:
+    payload = {
+        "models": [
+            {
+                "model_id": 1,
+                "model": "40724_001",
+                "images": {"det": "https://example.com/40724_001_det.jpg"},
+            }
+        ]
+    }
+    jobs, errors = collect_jobs(payload)
+    assert errors == []
+    assert [job.image_type for job in jobs] == ["det"]
+
+
 def test_invalid_url_is_per_image_error() -> None:
     payload = {
         "models": [
