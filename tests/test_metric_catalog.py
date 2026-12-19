@@ -39,6 +39,9 @@ def test_map_uses_exact_stored_strings() -> None:
     assert map_training_category("202375852", "0") == "Accessories"
     assert map_training_category("202375850", "0") == "Accessories"
     assert map_training_category("69152_A", "") is None
+    assert map_training_category("40569_BE", "Ballerinas", main_category="CHILDREN") == "Girls"
+    assert map_training_category("46407.B", "New Collection", main_category="CHILDREN") == "Girls"
+    assert map_training_category("51074_004", "New Arrivals", main_category="Ballerinas") == "Ballerinas"
 
 
 def test_accessory_prefixes_stay_out() -> None:
@@ -173,6 +176,26 @@ def test_manifest_splits_and_balance_weight() -> None:
     assert report["siglip"] == "frozen"
     assert report["missing_views_by_category"]["pers"]["Ballerinas"] == 1
     assert {item["model"] for item in report["models_missing_main"]} == {"C", "D"}
+
+
+def test_catalog_girls_stay_out_even_when_sub_category_is_ballerinas() -> None:
+    models = [
+        {"id": 1, "model": "40569_BE", "main_category": "CHILDREN", "sub_category": "Ballerinas"},
+        {"id": 2, "model": "46407.B", "main_category": "CHILDREN", "sub_category": "New Collection"},
+        {"id": 3, "model": "ADULT", "main_category": "WOMEN", "sub_category": "Ballerinas"},
+        {"id": 4, "model": "ADULT2", "main_category": "WOMEN", "sub_category": "Ballerinas"},
+        {"id": 5, "model": "ADULT3", "main_category": "WOMEN", "sub_category": "Ballerinas"},
+    ]
+    keys = [(index, "main") for index in range(1, 6)]
+    pinned = {5}
+    manifest = build_manifest(models, keys, holdout_fraction=0.5, held_out_ids=pinned)
+    by_model = {row["model"]: row for row in manifest}
+    for code in ("40569_BE", "46407.B"):
+        assert by_model[code]["category"] == "Girls"
+        assert by_model[code]["sub_category"] == "Girls"
+        assert by_model[code]["split"] == "excluded"
+    assert by_model["ADULT"]["split"] == "train"
+    assert by_model["ADULT3"]["split"] == "held_out"
 
 
 def test_model_without_embeddings_is_not_held_out() -> None:
