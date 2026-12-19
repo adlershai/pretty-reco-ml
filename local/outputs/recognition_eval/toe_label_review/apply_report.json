@@ -1,0 +1,13 @@
+{
+  "decisions": 119,
+  "ready": 119,
+  "changes": 25,
+  "unchanged": 94,
+  "discrepancies": [],
+  "dry_run": false,
+  "written": 119,
+  "read_back": {
+    "matched": 119,
+    "failures": []
+  }
+}

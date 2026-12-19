@@ -62,7 +62,7 @@ def load_catalog_models(client: DbApiClient) -> tuple[list[dict], str]:
     try:
         rows = client.select(
             "models",
-            fields=["id", "model", "sub_category", "toe_shape"],
+            fields=["id", "model", "main_category", "sub_category", "toe_shape"],
             order_by="id ASC",
         )
         return rows, "present"
@@ -71,7 +71,7 @@ def load_catalog_models(client: DbApiClient) -> tuple[list[dict], str]:
             raise
         rows = client.select(
             "models",
-            fields=["id", "model", "sub_category"],
+            fields=["id", "model", "main_category", "sub_category"],
             order_by="id ASC",
         )
         return rows, "column_absent"

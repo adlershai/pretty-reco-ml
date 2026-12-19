@@ -33,6 +33,8 @@ local/outputs/recognition_eval/**/*.png
 local/outputs/recognition_eval/**/*.webp
 local/outputs/recognition_eval/**/*.npz
 local/outputs/recognition_eval/**/*vectors.jsonl
+# Frozen cycle 1 projection checkpoints.
+!local/outputs/recognition_eval/projections/cycle1/*.pt
 
 # Legacy locations (ignored if an old checkout still has them)
 snapshots/*
