@@ -1,0 +1,2976 @@
+{
+  "seed": 26,
+  "manifest": "C:\\Users\\LENOVO\\node-projects\\pretty-ballerinas\\pretty-reco-ml\\local\\outputs\\recognition_eval\\manifests\\20261218T225523Z-36e5eeea8cc1c3cd\\manifest.jsonl",
+  "manifest_version": "36e5eeea8cc1c3cd",
+  "anchor_count": 24,
+  "positive_count": 240,
+  "excluded_validation": 238,
+  "excluded_held_out": 264,
+  "training_models": 2143,
+  "missing_view_count": 0,
+  "anchor_shortages": [],
+  "positive_shortages": [],
+  "repeated_style_anchors": 14,
+  "coverage": {
+    "by_category": {
+      "Ballerinas": 1264,
+      "Boots": 82,
+      "Heels": 238,
+      "Loafers": 273,
+      "Sandals": 122,
+      "Shoes": 164
+    },
+    "by_toe_shape": {
+      "pointed": 1134,
+      "round": 716,
+      "square": 293
+    },
+    "anchor_views": {
+      "main": 9,
+      "pers": 5,
+      "side": 7,
+      "det": 3
+    },
+    "positive_views": {
+      "main": 93,
+      "pers": 51,
+      "side": 84,
+      "det": 12
+    },
+    "anchors_by_category": {
+      "Ballerinas": 2,
+      "Boots": 2,
+      "Heels": 2,
+      "Loafers": 2,
+      "Sandals": 2,
+      "Shoes": 2
+    },
+    "anchors_by_toe": {
+      "pointed": 4,
+      "round": 4,
+      "square": 4
+    }
+  },
+  "sampling": {
+    "positives": "10 random models sharing the projection label",
+    "views": "one random manifest view with a stored embedding",
+    "cosine": "frozen SigLIP score of the selected views, after selection"
+  },
+  "missing_views": [],
+  "anchors": [
+    {
+      "projection": "sub_category",
+      "model_id": 803,
+      "model": "40724_006",
+      "view": "det",
+      "category": "Ballerinas",
+      "sub_category": "Ballerinas",
+      "toe_shape": "square",
+      "image_url": "https://media.adler.co.il/app/products/40724_006_det.jpg",
+      "pool_size": 1263,
+      "shortage": 0,
+      "repeated_styles": [
+        {
+          "style": "35663",
+          "models": [
+            "35663_BFE",
+            "35663_BWP"
+          ]
+        },
+        {
+          "style": "46454",
+          "models": [
+            "46454_CO",
+            "46454_CC"
+          ]
+        }
+      ],
+      "positives": [
+        {
+          "model_id": 450,
+          "model": "50650_C",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "side",
+          "score": 0.599254,
+          "image_url": "https://media.adler.co.il/app/products/50650_C_side.jpg"
+        },
+        {
+          "model_id": 314,
+          "model": "40569_BE",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "round",
+          "view": "main",
+          "score": 0.655631,
+          "image_url": "https://media.adler.co.il/app/products/40569_BE.jpg"
+        },
+        {
+          "model_id": 528,
+          "model": "51105_B",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "side",
+          "score": 0.649157,
+          "image_url": "https://media.adler.co.il/app/products/51105_B_side.jpg"
+        },
+        {
+          "model_id": 2105,
+          "model": "49583_A",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "pers",
+          "score": 0.615619,
+          "image_url": "https://media.adler.co.il/app/products/49583_A_pers.jpg"
+        },
+        {
+          "model_id": 2130,
+          "model": "35663_BFE",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "round",
+          "view": "main",
+          "score": 0.632065,
+          "image_url": "https://media.adler.co.il/app/products/35663_BFE.jpg"
+        },
+        {
+          "model_id": 147,
+          "model": "46454_CO",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "pers",
+          "score": 0.740185,
+          "image_url": "https://media.adler.co.il/app/products/46454_CO_pers.jpg"
+        },
+        {
+          "model_id": 154,
+          "model": "48766_P",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.707489,
+          "image_url": "https://media.adler.co.il/app/products/48766_P.jpg"
+        },
+        {
+          "model_id": 1512,
+          "model": "46454_CC",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "pers",
+          "score": 0.623737,
+          "image_url": "https://media.adler.co.il/app/products/46454_CC_pers.jpg"
+        },
+        {
+          "model_id": 860,
+          "model": "50313_001",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "round",
+          "view": "det",
+          "score": 0.754445,
+          "image_url": "https://media.adler.co.il/app/products/50313_001_det.jpg"
+        },
+        {
+          "model_id": 1393,
+          "model": "35663_BWP",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.634541,
+          "image_url": "https://media.adler.co.il/app/products/35663_BWP_side.jpg"
+        }
+      ]
+    },
+    {
+      "projection": "sub_category",
+      "model_id": 810,
+      "model": "49873_002",
+      "view": "main",
+      "category": "Ballerinas",
+      "sub_category": "Ballerinas",
+      "toe_shape": "square",
+      "image_url": "https://media.adler.co.il/app/products/49873_002.jpg",
+      "pool_size": 1263,
+      "shortage": 0,
+      "repeated_styles": [
+        {
+          "style": "47987",
+          "models": [
+            "47987_AK",
+            "47987_CI"
+          ]
+        },
+        {
+          "style": "49873",
+          "models": [
+            "49873_002",
+            "49873_E"
+          ]
+        }
+      ],
+      "positives": [
+        {
+          "model_id": 314,
+          "model": "40569_BE",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.726427,
+          "image_url": "https://media.adler.co.il/app/products/40569_BE_side.jpg"
+        },
+        {
+          "model_id": 135,
+          "model": "50365_B",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "side",
+          "score": 0.715338,
+          "image_url": "https://media.adler.co.il/app/products/50365_B_side.jpg"
+        },
+        {
+          "model_id": 1338,
+          "model": "53993_001",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "det",
+          "score": 0.690433,
+          "image_url": "https://media.adler.co.il/app/products/53993_001_det.jpg"
+        },
+        {
+          "model_id": 443,
+          "model": "49873_E",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "square",
+          "view": "pers",
+          "score": 0.829317,
+          "image_url": "https://media.adler.co.il/app/products/49873_E_pers.jpg"
+        },
+        {
+          "model_id": 949,
+          "model": "40724_009",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "square",
+          "view": "det",
+          "score": 0.760866,
+          "image_url": "https://media.adler.co.il/app/products/40724_009_det.jpg"
+        },
+        {
+          "model_id": 356,
+          "model": "47987_AK",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "side",
+          "score": 0.74729,
+          "image_url": "https://media.adler.co.il/app/products/47987_AK_side.jpg"
+        },
+        {
+          "model_id": 546,
+          "model": "47987_CI",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "pers",
+          "score": 0.702191,
+          "image_url": "https://media.adler.co.il/app/products/47987_CI_pers.jpg"
+        },
+        {
+          "model_id": 1054,
+          "model": "51677_C",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.813595,
+          "image_url": "https://media.adler.co.il/app/products/51677_C.jpg"
+        },
+        {
+          "model_id": 1324,
+          "model": "53158_001",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.793506,
+          "image_url": "https://media.adler.co.il/app/products/53158_001.jpg"
+        },
+        {
+          "model_id": 2406,
+          "model": "35663.BAZ",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "round",
+          "view": "main",
+          "score": 0.730789,
+          "image_url": "https://media.adler.co.il/app/products/35663.BAZ.jpg"
+        }
+      ]
+    },
+    {
+      "projection": "sub_category",
+      "model_id": 755,
+      "model": "50174_B",
+      "view": "main",
+      "category": "Boots",
+      "sub_category": "Boots",
+      "toe_shape": "round",
+      "image_url": "https://media.adler.co.il/app/products/50174_B.jpg",
+      "pool_size": 81,
+      "shortage": 0,
+      "repeated_styles": [
+        {
+          "style": "49170",
+          "models": [
+            "49170_E",
+            "49170_C"
+          ]
+        }
+      ],
+      "positives": [
+        {
+          "model_id": 2275,
+          "model": "47819_B",
+          "category": "Boots",
+          "sub_category": "Boots",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.561098,
+          "image_url": "https://media.adler.co.il/app/products/47819_B_side.jpg"
+        },
+        {
+          "model_id": 409,
+          "model": "50731_B",
+          "category": "Boots",
+          "sub_category": "Boots",
+          "toe_shape": "round",
+          "view": "main",
+          "score": 0.649271,
+          "image_url": "https://media.adler.co.il/app/products/50731_B.jpg"
+        },
+        {
+          "model_id": 2125,
+          "model": "49674_C",
+          "category": "Boots",
+          "sub_category": "Boots",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.695341,
+          "image_url": "https://media.adler.co.il/app/products/49674_C_side.jpg"
+        },
+        {
+          "model_id": 753,
+          "model": "49766_K",
+          "category": "Boots",
+          "sub_category": "Boots",
+          "toe_shape": "round",
+          "view": "pers",
+          "score": 0.778683,
+          "image_url": "https://media.adler.co.il/app/products/49766_K_pers.jpg"
+        },
+        {
+          "model_id": 2019,
+          "model": "49170_E",
+          "category": "Boots",
+          "sub_category": "Boots",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.642932,
+          "image_url": "https://media.adler.co.il/app/products/49170_E.jpg"
+        },
+        {
+          "model_id": 416,
+          "model": "50125_C",
+          "category": "Boots",
+          "sub_category": "Boots",
+          "toe_shape": "round",
+          "view": "main",
+          "score": 0.697012,
+          "image_url": "https://media.adler.co.il/app/products/50125_C.jpg"
+        },
+        {
+          "model_id": 2302,
+          "model": "48546_D",
+          "category": "Boots",
+          "sub_category": "Boots",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.570781,
+          "image_url": "https://media.adler.co.il/app/products/48546_D_side.jpg"
+        },
+        {
+          "model_id": 767,
+          "model": "50272_D",
+          "category": "Boots",
+          "sub_category": "Boots",
+          "toe_shape": "pointed",
+          "view": "pers",
+          "score": 0.666035,
+          "image_url": "https://media.adler.co.il/app/products/50272_D_pers.jpg"
+        },
+        {
+          "model_id": 2374,
+          "model": "49170_C",
+          "category": "Boots",
+          "sub_category": "Boots",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.561079,
+          "image_url": "https://media.adler.co.il/app/products/49170_C.jpg"
+        },
+        {
+          "model_id": 412,
+          "model": "49675_A",
+          "category": "Boots",
+          "sub_category": "Boots",
+          "toe_shape": "round",
+          "view": "main",
+          "score": 0.68516,
+          "image_url": "https://media.adler.co.il/app/products/49675_A.jpg"
+        }
+      ]
+    },
+    {
+      "projection": "sub_category",
+      "model_id": 2019,
+      "model": "49170_E",
+      "view": "main",
+      "category": "Boots",
+      "sub_category": "Boots",
+      "toe_shape": "pointed",
+      "image_url": "https://media.adler.co.il/app/products/49170_E.jpg",
+      "pool_size": 81,
+      "shortage": 0,
+      "repeated_styles": [
+        {
+          "style": "47717",
+          "models": [
+            "47717_E",
+            "47717_F"
+          ]
+        },
+        {
+          "style": "49172",
+          "models": [
+            "49172_B",
+            "49172_C"
+          ]
+        }
+      ],
+      "positives": [
+        {
+          "model_id": 2376,
+          "model": "49172_B",
+          "category": "Boots",
+          "sub_category": "Boots",
+          "toe_shape": "pointed",
+          "view": "side",
+          "score": 0.762991,
+          "image_url": "https://media.adler.co.il/app/products/49172_B_side.jpg"
+        },
+        {
+          "model_id": 416,
+          "model": "50125_C",
+          "category": "Boots",
+          "sub_category": "Boots",
+          "toe_shape": "round",
+          "view": "main",
+          "score": 0.733533,
+          "image_url": "https://media.adler.co.il/app/products/50125_C.jpg"
+        },
+        {
+          "model_id": 412,
+          "model": "49675_A",
+          "category": "Boots",
+          "sub_category": "Boots",
+          "toe_shape": "round",
+          "view": "main",
+          "score": 0.690815,
+          "image_url": "https://media.adler.co.il/app/products/49675_A.jpg"
+        },
+        {
+          "model_id": 1930,
+          "model": "47572_AQ",
+          "category": "Boots",
+          "sub_category": "Boots",
+          "toe_shape": "round",
+          "view": "main",
+          "score": 0.802073,
+          "image_url": "https://media.adler.co.il/app/products/47572_AQ.jpg"
+        },
+        {
+          "model_id": 2270,
+          "model": "47717_E",
+          "category": "Boots",
+          "sub_category": "Boots",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.664437,
+          "image_url": "https://media.adler.co.il/app/products/47717_E.jpg"
+        },
+        {
+          "model_id": 2377,
+          "model": "49172_C",
+          "category": "Boots",
+          "sub_category": "Boots",
+          "toe_shape": "pointed",
+          "view": "side",
+          "score": 0.798198,
+          "image_url": "https://media.adler.co.il/app/products/49172_C_side.jpg"
+        },
+        {
+          "model_id": 1102,
+          "model": "51925_001",
+          "category": "Boots",
+          "sub_category": "Boots",
+          "toe_shape": "pointed",
+          "view": "pers",
+          "score": 0.786364,
+          "image_url": "https://media.adler.co.il/app/products/51925_001_pers.jpg"
+        },
+        {
+          "model_id": 2034,
+          "model": "49386_H",
+          "category": "Boots",
+          "sub_category": "Boots",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.69185,
+          "image_url": "https://media.adler.co.il/app/products/49386_H_side.jpg"
+        },
+        {
+          "model_id": 1561,
+          "model": "48543_T",
+          "category": "Boots",
+          "sub_category": "Boots",
+          "toe_shape": "round",
+          "view": "main",
+          "score": 0.71479,
+          "image_url": "https://media.adler.co.il/app/products/48543_T.jpg"
+        },
+        {
+          "model_id": 2271,
+          "model": "47717_F",
+          "category": "Boots",
+          "sub_category": "Boots",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.684117,
+          "image_url": "https://media.adler.co.il/app/products/47717_F.jpg"
+        }
+      ]
+    },
+    {
+      "projection": "sub_category",
+      "model_id": 1366,
+      "model": "54114_001",
+      "view": "pers",
+      "category": "Heels",
+      "sub_category": "Heels",
+      "toe_shape": "round",
+      "image_url": "https://media.adler.co.il/app/products/54114_001_pers.jpg",
+      "pool_size": 237,
+      "shortage": 0,
+      "repeated_styles": [],
+      "positives": [
+        {
+          "model_id": 2026,
+          "model": "49240_D",
+          "category": "Heels",
+          "sub_category": "Heels",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.680125,
+          "image_url": "https://media.adler.co.il/app/products/49240_D.jpg"
+        },
+        {
+          "model_id": 1322,
+          "model": "52800_006",
+          "category": "Heels",
+          "sub_category": "Heels",
+          "toe_shape": "pointed",
+          "view": "pers",
+          "score": 0.755837,
+          "image_url": "https://media.adler.co.il/app/products/52800_006_pers.jpg"
+        },
+        {
+          "model_id": 1065,
+          "model": "52645_001",
+          "category": "Heels",
+          "sub_category": "Heels",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.723389,
+          "image_url": "https://media.adler.co.il/app/products/52645_001.jpg"
+        },
+        {
+          "model_id": 698,
+          "model": "50670_B",
+          "category": "Heels",
+          "sub_category": "Heels",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.717867,
+          "image_url": "https://media.adler.co.il/app/products/50670_B.jpg"
+        },
+        {
+          "model_id": 788,
+          "model": "51701_H",
+          "category": "Heels",
+          "sub_category": "Heels",
+          "toe_shape": "round",
+          "view": "pers",
+          "score": 0.739215,
+          "image_url": "https://media.adler.co.il/app/products/51701_H_pers.jpg"
+        },
+        {
+          "model_id": 1354,
+          "model": "51873_003",
+          "category": "Heels",
+          "sub_category": "Heels",
+          "toe_shape": "pointed",
+          "view": "det",
+          "score": 0.764861,
+          "image_url": "https://media.adler.co.il/app/products/51873_003_det.jpg"
+        },
+        {
+          "model_id": 1933,
+          "model": "47619_G",
+          "category": "Heels",
+          "sub_category": "Heels",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.613843,
+          "image_url": "https://media.adler.co.il/app/products/47619_G.jpg"
+        },
+        {
+          "model_id": 584,
+          "model": "48152_G",
+          "category": "Heels",
+          "sub_category": "Heels",
+          "toe_shape": "pointed",
+          "view": "pers",
+          "score": 0.66683,
+          "image_url": "https://media.adler.co.il/app/products/48152_G_pers.jpg"
+        },
+        {
+          "model_id": 1585,
+          "model": "48886_N",
+          "category": "Heels",
+          "sub_category": "Heels",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.731902,
+          "image_url": "https://media.adler.co.il/app/products/48886_N.jpg"
+        },
+        {
+          "model_id": 128,
+          "model": "50403_A",
+          "category": "Heels",
+          "sub_category": "Heels",
+          "toe_shape": "round",
+          "view": "main",
+          "score": 0.721086,
+          "image_url": "https://media.adler.co.il/app/products/50403_A.jpg"
+        }
+      ]
+    },
+    {
+      "projection": "sub_category",
+      "model_id": 846,
+      "model": "52351_001",
+      "view": "det",
+      "category": "Heels",
+      "sub_category": "Heels",
+      "toe_shape": "pointed",
+      "image_url": "https://media.adler.co.il/app/products/52351_001_det.jpg",
+      "pool_size": 237,
+      "shortage": 0,
+      "repeated_styles": [],
+      "positives": [
+        {
+          "model_id": 551,
+          "model": "49512_K",
+          "category": "Heels",
+          "sub_category": "Heels",
+          "toe_shape": "pointed",
+          "view": "side",
+          "score": 0.719281,
+          "image_url": "https://media.adler.co.il/app/products/49512_K_side.jpg"
+        },
+        {
+          "model_id": 607,
+          "model": "46280_C",
+          "category": "Heels",
+          "sub_category": "Heels",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.664875,
+          "image_url": "https://media.adler.co.il/app/products/46280_C.jpg"
+        },
+        {
+          "model_id": 854,
+          "model": "48629_001",
+          "category": "Heels",
+          "sub_category": "Heels",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.748381,
+          "image_url": "https://media.adler.co.il/app/products/48629_001.jpg"
+        },
+        {
+          "model_id": 978,
+          "model": "49068_001",
+          "category": "Heels",
+          "sub_category": "Heels",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.675372,
+          "image_url": "https://media.adler.co.il/app/products/49068_001.jpg"
+        },
+        {
+          "model_id": 383,
+          "model": "50774_A",
+          "category": "Heels",
+          "sub_category": "Heels",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.703592,
+          "image_url": "https://media.adler.co.il/app/products/50774_A.jpg"
+        },
+        {
+          "model_id": 1524,
+          "model": "46765_K",
+          "category": "Heels",
+          "sub_category": "Heels",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.697215,
+          "image_url": "https://media.adler.co.il/app/products/46765_K.jpg"
+        },
+        {
+          "model_id": 1065,
+          "model": "52645_001",
+          "category": "Heels",
+          "sub_category": "Heels",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.668054,
+          "image_url": "https://media.adler.co.il/app/products/52645_001.jpg"
+        },
+        {
+          "model_id": 449,
+          "model": "50650_B",
+          "category": "Heels",
+          "sub_category": "Heels",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.822035,
+          "image_url": "https://media.adler.co.il/app/products/50650_B.jpg"
+        },
+        {
+          "model_id": 33,
+          "model": "48886_K",
+          "category": "Heels",
+          "sub_category": "Heels",
+          "toe_shape": "pointed",
+          "view": "side",
+          "score": 0.757247,
+          "image_url": "https://media.adler.co.il/app/products/48886_K_side.jpg"
+        },
+        {
+          "model_id": 1158,
+          "model": "53229_001",
+          "category": "Heels",
+          "sub_category": "Heels",
+          "toe_shape": "round",
+          "view": "pers",
+          "score": 0.719028,
+          "image_url": "https://media.adler.co.il/app/products/53229_001_pers.jpg"
+        }
+      ]
+    },
+    {
+      "projection": "sub_category",
+      "model_id": 1114,
+      "model": "43283_012",
+      "view": "pers",
+      "category": "Loafers",
+      "sub_category": "Loafers",
+      "toe_shape": "pointed",
+      "image_url": "https://media.adler.co.il/app/products/43283_012_pers.jpg",
+      "pool_size": 272,
+      "shortage": 0,
+      "repeated_styles": [
+        {
+          "style": "43283",
+          "models": [
+            "43283_012",
+            "43283_CX"
+          ]
+        }
+      ],
+      "positives": [
+        {
+          "model_id": 322,
+          "model": "40724_BN",
+          "category": "Loafers",
+          "sub_category": "Loafers",
+          "toe_shape": "square",
+          "view": "pers",
+          "score": 0.713949,
+          "image_url": "https://media.adler.co.il/app/products/40724_BN_pers.jpg"
+        },
+        {
+          "model_id": 882,
+          "model": "49490_I",
+          "category": "Loafers",
+          "sub_category": "Loafers",
+          "toe_shape": "pointed",
+          "view": "pers",
+          "score": 0.777232,
+          "image_url": "https://media.adler.co.il/app/products/49490_I_pers.jpg"
+        },
+        {
+          "model_id": 2389,
+          "model": "49226_A",
+          "category": "Loafers",
+          "sub_category": "Loafers",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.674986,
+          "image_url": "https://media.adler.co.il/app/products/49226_A.jpg"
+        },
+        {
+          "model_id": 350,
+          "model": "43282_FE",
+          "category": "Loafers",
+          "sub_category": "Loafers",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.782377,
+          "image_url": "https://media.adler.co.il/app/products/43282_FE.jpg"
+        },
+        {
+          "model_id": 345,
+          "model": "50703_C",
+          "category": "Loafers",
+          "sub_category": "Mules",
+          "toe_shape": "square",
+          "view": "side",
+          "score": 0.727023,
+          "image_url": "https://media.adler.co.il/app/products/50703_C_side.jpg"
+        },
+        {
+          "model_id": 2036,
+          "model": "49389_F",
+          "category": "Loafers",
+          "sub_category": "Loafers",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.771872,
+          "image_url": "https://media.adler.co.il/app/products/49389_F.jpg"
+        },
+        {
+          "model_id": 2325,
+          "model": "48857_E",
+          "category": "Loafers",
+          "sub_category": "Loafers",
+          "toe_shape": "pointed",
+          "view": "side",
+          "score": 0.740614,
+          "image_url": "https://media.adler.co.il/app/products/48857_E_side.jpg"
+        },
+        {
+          "model_id": 657,
+          "model": "51628_A",
+          "category": "Loafers",
+          "sub_category": "Loafers",
+          "toe_shape": "pointed",
+          "view": "side",
+          "score": 0.778972,
+          "image_url": "https://media.adler.co.il/app/products/51628_A_side.jpg"
+        },
+        {
+          "model_id": 2214,
+          "model": "43283_CX",
+          "category": "Loafers",
+          "sub_category": "Loafers",
+          "toe_shape": "pointed",
+          "view": "side",
+          "score": 0.755428,
+          "image_url": "https://media.adler.co.il/app/products/43283_CX_side.jpg"
+        },
+        {
+          "model_id": 1143,
+          "model": "44843_007",
+          "category": "Loafers",
+          "sub_category": "Loafers",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.77945,
+          "image_url": "https://media.adler.co.il/app/products/44843_007.jpg"
+        }
+      ]
+    },
+    {
+      "projection": "sub_category",
+      "model_id": 152,
+      "model": "50456_D",
+      "view": "main",
+      "category": "Loafers",
+      "sub_category": "Mules",
+      "toe_shape": "pointed",
+      "image_url": "https://media.adler.co.il/app/products/50456_D.jpg",
+      "pool_size": 272,
+      "shortage": 0,
+      "repeated_styles": [],
+      "positives": [
+        {
+          "model_id": 2389,
+          "model": "49226_A",
+          "category": "Loafers",
+          "sub_category": "Loafers",
+          "toe_shape": "pointed",
+          "view": "side",
+          "score": 0.591833,
+          "image_url": "https://media.adler.co.il/app/products/49226_A_side.jpg"
+        },
+        {
+          "model_id": 2259,
+          "model": "47009_V",
+          "category": "Loafers",
+          "sub_category": "Mules",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.68196,
+          "image_url": "https://media.adler.co.il/app/products/47009_V.jpg"
+        },
+        {
+          "model_id": 2329,
+          "model": "48882_D",
+          "category": "Loafers",
+          "sub_category": "Loafers",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.705107,
+          "image_url": "https://media.adler.co.il/app/products/48882_D.jpg"
+        },
+        {
+          "model_id": 1745,
+          "model": "50099_B",
+          "category": "Loafers",
+          "sub_category": "Mules",
+          "toe_shape": "pointed",
+          "view": "side",
+          "score": 0.695969,
+          "image_url": "https://media.adler.co.il/app/products/50099_B_side.jpg"
+        },
+        {
+          "model_id": 1501,
+          "model": "46450_I",
+          "category": "Loafers",
+          "sub_category": "Loafers",
+          "toe_shape": "pointed",
+          "view": "pers",
+          "score": 0.657694,
+          "image_url": "https://media.adler.co.il/app/products/46450_I_pers.jpg"
+        },
+        {
+          "model_id": 1532,
+          "model": "47008_F",
+          "category": "Loafers",
+          "sub_category": "Loafers",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.689479,
+          "image_url": "https://media.adler.co.il/app/products/47008_F.jpg"
+        },
+        {
+          "model_id": 1602,
+          "model": "49168_B",
+          "category": "Loafers",
+          "sub_category": "Loafers",
+          "toe_shape": "pointed",
+          "view": "side",
+          "score": 0.622379,
+          "image_url": "https://media.adler.co.il/app/products/49168_B_side.jpg"
+        },
+        {
+          "model_id": 2319,
+          "model": "48845_G",
+          "category": "Loafers",
+          "sub_category": "Mules",
+          "toe_shape": "pointed",
+          "view": "side",
+          "score": 0.654591,
+          "image_url": "https://media.adler.co.il/app/products/48845_G_side.jpg"
+        },
+        {
+          "model_id": 344,
+          "model": "50675_B",
+          "category": "Loafers",
+          "sub_category": "Mules",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.742274,
+          "image_url": "https://media.adler.co.il/app/products/50675_B.jpg"
+        },
+        {
+          "model_id": 1518,
+          "model": "46459_K",
+          "category": "Loafers",
+          "sub_category": "Loafers",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.721579,
+          "image_url": "https://media.adler.co.il/app/products/46459_K.jpg"
+        }
+      ]
+    },
+    {
+      "projection": "sub_category",
+      "model_id": 217,
+      "model": "50420_A",
+      "view": "side",
+      "category": "Sandals",
+      "sub_category": "Sandals",
+      "toe_shape": "round",
+      "image_url": "https://media.adler.co.il/app/products/50420_A_side.jpg",
+      "pool_size": 121,
+      "shortage": 0,
+      "repeated_styles": [
+        {
+          "style": "49904",
+          "models": [
+            "49904_C",
+            "49904_B"
+          ]
+        }
+      ],
+      "positives": [
+        {
+          "model_id": 1243,
+          "model": "50724_002",
+          "category": "Sandals",
+          "sub_category": "Sandals",
+          "toe_shape": "round",
+          "view": "pers",
+          "score": 0.82322,
+          "image_url": "https://media.adler.co.il/app/products/50724_002_pers.jpg"
+        },
+        {
+          "model_id": 596,
+          "model": "51224_C",
+          "category": "Sandals",
+          "sub_category": "Sandals",
+          "toe_shape": "square",
+          "view": "pers",
+          "score": 0.76173,
+          "image_url": "https://media.adler.co.il/app/products/51224_C_pers.jpg"
+        },
+        {
+          "model_id": 936,
+          "model": "52259_A",
+          "category": "Sandals",
+          "sub_category": "Sandals",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.863955,
+          "image_url": "https://media.adler.co.il/app/products/52259_A_side.jpg"
+        },
+        {
+          "model_id": 1720,
+          "model": "49904_C",
+          "category": "Sandals",
+          "sub_category": "Sandals",
+          "toe_shape": "square",
+          "view": "main",
+          "score": 0.716169,
+          "image_url": "https://media.adler.co.il/app/products/49904_C.jpg"
+        },
+        {
+          "model_id": 922,
+          "model": "52253_B",
+          "category": "Sandals",
+          "sub_category": "Sandals",
+          "toe_shape": "square",
+          "view": "main",
+          "score": 0.642532,
+          "image_url": "https://media.adler.co.il/app/products/52253_B.jpg"
+        },
+        {
+          "model_id": 1715,
+          "model": "49887_A",
+          "category": "Sandals",
+          "sub_category": "Sandals",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.830809,
+          "image_url": "https://media.adler.co.il/app/products/49887_A_side.jpg"
+        },
+        {
+          "model_id": 1248,
+          "model": "53198_003",
+          "category": "Sandals",
+          "sub_category": "Sandals",
+          "toe_shape": "round",
+          "view": "main",
+          "score": 0.757458,
+          "image_url": "https://media.adler.co.il/app/products/53198_003.jpg"
+        },
+        {
+          "model_id": 194,
+          "model": "50418_C",
+          "category": "Sandals",
+          "sub_category": "Sandals",
+          "toe_shape": "square",
+          "view": "main",
+          "score": 0.652719,
+          "image_url": "https://media.adler.co.il/app/products/50418_C.jpg"
+        },
+        {
+          "model_id": 1719,
+          "model": "49904_B",
+          "category": "Sandals",
+          "sub_category": "Sandals",
+          "toe_shape": "square",
+          "view": "main",
+          "score": 0.677976,
+          "image_url": "https://media.adler.co.il/app/products/49904_B.jpg"
+        },
+        {
+          "model_id": 900,
+          "model": "52027_C",
+          "category": "Sandals",
+          "sub_category": "Sandals",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.666732,
+          "image_url": "https://media.adler.co.il/app/products/52027_C.jpg"
+        }
+      ]
+    },
+    {
+      "projection": "sub_category",
+      "model_id": 581,
+      "model": "51069_B",
+      "view": "pers",
+      "category": "Sandals",
+      "sub_category": "Sandals",
+      "toe_shape": "pointed",
+      "image_url": "https://media.adler.co.il/app/products/51069_B_pers.jpg",
+      "pool_size": 121,
+      "shortage": 0,
+      "repeated_styles": [],
+      "positives": [
+        {
+          "model_id": 218,
+          "model": "50420_C",
+          "category": "Sandals",
+          "sub_category": "Sandals",
+          "toe_shape": "round",
+          "view": "pers",
+          "score": 0.703349,
+          "image_url": "https://media.adler.co.il/app/products/50420_C_pers.jpg"
+        },
+        {
+          "model_id": 915,
+          "model": "52085_A",
+          "category": "Sandals",
+          "sub_category": "Sandals",
+          "toe_shape": "pointed",
+          "view": "det",
+          "score": 0.75135,
+          "image_url": "https://media.adler.co.il/app/products/52085_A_det.jpg"
+        },
+        {
+          "model_id": 1714,
+          "model": "49886_B",
+          "category": "Sandals",
+          "sub_category": "Sandals",
+          "toe_shape": "round",
+          "view": "pers",
+          "score": 0.739005,
+          "image_url": "https://media.adler.co.il/app/products/49886_B_pers.jpg"
+        },
+        {
+          "model_id": 1255,
+          "model": "53467_007",
+          "category": "Sandals",
+          "sub_category": "Sandals",
+          "toe_shape": "square",
+          "view": "pers",
+          "score": 0.717241,
+          "image_url": "https://media.adler.co.il/app/products/53467_007_pers.jpg"
+        },
+        {
+          "model_id": 1715,
+          "model": "49887_A",
+          "category": "Sandals",
+          "sub_category": "Sandals",
+          "toe_shape": "round",
+          "view": "pers",
+          "score": 0.742144,
+          "image_url": "https://media.adler.co.il/app/products/49887_A_pers.jpg"
+        },
+        {
+          "model_id": 201,
+          "model": "37590_AH",
+          "category": "Sandals",
+          "sub_category": "Sandals",
+          "toe_shape": "round",
+          "view": "pers",
+          "score": 0.662185,
+          "image_url": "https://media.adler.co.il/app/products/37590_AH_pers.jpg"
+        },
+        {
+          "model_id": 1730,
+          "model": "50032_B",
+          "category": "Sandals",
+          "sub_category": "Sandals",
+          "toe_shape": "square",
+          "view": "side",
+          "score": 0.633974,
+          "image_url": "https://media.adler.co.il/app/products/50032_B_side.jpg"
+        },
+        {
+          "model_id": 1718,
+          "model": "49902_B",
+          "category": "Sandals",
+          "sub_category": "Sandals",
+          "toe_shape": "round",
+          "view": "pers",
+          "score": 0.680488,
+          "image_url": "https://media.adler.co.il/app/products/49902_B_pers.jpg"
+        },
+        {
+          "model_id": 905,
+          "model": "52146_B",
+          "category": "Sandals",
+          "sub_category": "Sandals",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.730161,
+          "image_url": "https://media.adler.co.il/app/products/52146_B.jpg"
+        },
+        {
+          "model_id": 216,
+          "model": "50415_B",
+          "category": "Sandals",
+          "sub_category": "Sandals",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.692,
+          "image_url": "https://media.adler.co.il/app/products/50415_B_side.jpg"
+        }
+      ]
+    },
+    {
+      "projection": "sub_category",
+      "model_id": 1665,
+      "model": "49627_F",
+      "view": "main",
+      "category": "Shoes",
+      "sub_category": "Shoes",
+      "toe_shape": "round",
+      "image_url": "https://media.adler.co.il/app/products/49627_F.jpg",
+      "pool_size": 163,
+      "shortage": 0,
+      "repeated_styles": [
+        {
+          "style": "48917",
+          "models": [
+            "48917_Y",
+            "48917_AT",
+            "48917_BA"
+          ]
+        }
+      ],
+      "positives": [
+        {
+          "model_id": 1991,
+          "model": "48917_Y",
+          "category": "Shoes",
+          "sub_category": "Shoes",
+          "toe_shape": "round",
+          "view": "main",
+          "score": 0.71958,
+          "image_url": "https://media.adler.co.il/app/products/48917_Y.jpg"
+        },
+        {
+          "model_id": 395,
+          "model": "44833_EG",
+          "category": "Shoes",
+          "sub_category": "Shoes",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.663933,
+          "image_url": "https://media.adler.co.il/app/products/44833_EG_side.jpg"
+        },
+        {
+          "model_id": 1591,
+          "model": "48917_AT",
+          "category": "Shoes",
+          "sub_category": "Shoes",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.713589,
+          "image_url": "https://media.adler.co.il/app/products/48917_AT_side.jpg"
+        },
+        {
+          "model_id": 1876,
+          "model": "45295_Z",
+          "category": "Shoes",
+          "sub_category": "Shoes",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.512692,
+          "image_url": "https://media.adler.co.il/app/products/45295_Z_side.jpg"
+        },
+        {
+          "model_id": 781,
+          "model": "51208_002",
+          "category": "Shoes",
+          "sub_category": "Shoes",
+          "toe_shape": "round",
+          "view": "main",
+          "score": 0.768986,
+          "image_url": "https://media.adler.co.il/app/products/51208_002.jpg"
+        },
+        {
+          "model_id": 1066,
+          "model": "49964_001",
+          "category": "Shoes",
+          "sub_category": "Shoes",
+          "toe_shape": "round",
+          "view": "det",
+          "score": 0.634404,
+          "image_url": "https://media.adler.co.il/app/products/49964_001_det.jpg"
+        },
+        {
+          "model_id": 491,
+          "model": "48917_BA",
+          "category": "Shoes",
+          "sub_category": "Shoes",
+          "toe_shape": "round",
+          "view": "main",
+          "score": 0.755357,
+          "image_url": "https://media.adler.co.il/app/products/48917_BA.jpg"
+        },
+        {
+          "model_id": 407,
+          "model": "50704_A",
+          "category": "Shoes",
+          "sub_category": "Shoes",
+          "toe_shape": "square",
+          "view": "side",
+          "score": 0.694074,
+          "image_url": "https://media.adler.co.il/app/products/50704_A_side.jpg"
+        },
+        {
+          "model_id": 1127,
+          "model": "53235_002",
+          "category": "Shoes",
+          "sub_category": "Shoes",
+          "toe_shape": "round",
+          "view": "det",
+          "score": 0.586123,
+          "image_url": "https://media.adler.co.il/app/products/53235_002_det.jpg"
+        },
+        {
+          "model_id": 2211,
+          "model": "43168_BA",
+          "category": "Shoes",
+          "sub_category": "Shoes",
+          "toe_shape": "round",
+          "view": "main",
+          "score": 0.6561,
+          "image_url": "https://media.adler.co.il/app/products/43168_BA.jpg"
+        }
+      ]
+    },
+    {
+      "projection": "sub_category",
+      "model_id": 1590,
+      "model": "48917_AI",
+      "view": "side",
+      "category": "Shoes",
+      "sub_category": "Shoes",
+      "toe_shape": "round",
+      "image_url": "https://media.adler.co.il/app/products/48917_AI_side.jpg",
+      "pool_size": 163,
+      "shortage": 0,
+      "repeated_styles": [
+        {
+          "style": "44833",
+          "models": [
+            "44833_DN",
+            "44833_BN",
+            "44833_ET"
+          ]
+        },
+        {
+          "style": "48917",
+          "models": [
+            "48917_AI",
+            "48917_AC"
+          ]
+        }
+      ],
+      "positives": [
+        {
+          "model_id": 1867,
+          "model": "44833_DN",
+          "category": "Shoes",
+          "sub_category": "Shoes",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.677179,
+          "image_url": "https://media.adler.co.il/app/products/44833_DN_side.jpg"
+        },
+        {
+          "model_id": 1988,
+          "model": "48917_AC",
+          "category": "Shoes",
+          "sub_category": "Shoes",
+          "toe_shape": "round",
+          "view": "main",
+          "score": 0.834983,
+          "image_url": "https://media.adler.co.il/app/products/48917_AC.jpg"
+        },
+        {
+          "model_id": 1126,
+          "model": "53235_001",
+          "category": "Shoes",
+          "sub_category": "Shoes",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.626086,
+          "image_url": "https://media.adler.co.il/app/products/53235_001_side.jpg"
+        },
+        {
+          "model_id": 782,
+          "model": "51208_003",
+          "category": "Shoes",
+          "sub_category": "Shoes",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.860672,
+          "image_url": "https://media.adler.co.il/app/products/51208_003_side.jpg"
+        },
+        {
+          "model_id": 1866,
+          "model": "44833_BN",
+          "category": "Shoes",
+          "sub_category": "Shoes",
+          "toe_shape": "round",
+          "view": "main",
+          "score": 0.591654,
+          "image_url": "https://media.adler.co.il/app/products/44833_BN.jpg"
+        },
+        {
+          "model_id": 750,
+          "model": "44833_ET",
+          "category": "Shoes",
+          "sub_category": "Shoes",
+          "toe_shape": "round",
+          "view": "main",
+          "score": 0.635311,
+          "image_url": "https://media.adler.co.il/app/products/44833_ET.jpg"
+        },
+        {
+          "model_id": 520,
+          "model": "49882_I",
+          "category": "Shoes",
+          "sub_category": "Shoes",
+          "toe_shape": "round",
+          "view": "main",
+          "score": 0.797354,
+          "image_url": "https://media.adler.co.il/app/products/49882_I.jpg"
+        },
+        {
+          "model_id": 398,
+          "model": "48538_J",
+          "category": "Shoes",
+          "sub_category": "Shoes",
+          "toe_shape": "round",
+          "view": "pers",
+          "score": 0.68342,
+          "image_url": "https://media.adler.co.il/app/products/48538_J_pers.jpg"
+        },
+        {
+          "model_id": 1070,
+          "model": "51761_001",
+          "category": "Shoes",
+          "sub_category": "Shoes",
+          "toe_shape": "round",
+          "view": "pers",
+          "score": 0.636142,
+          "image_url": "https://media.adler.co.il/app/products/51761_001_pers.jpg"
+        },
+        {
+          "model_id": 397,
+          "model": "47580_E",
+          "category": "Shoes",
+          "sub_category": "Shoes",
+          "toe_shape": "square",
+          "view": "side",
+          "score": 0.811966,
+          "image_url": "https://media.adler.co.il/app/products/47580_E_side.jpg"
+        }
+      ]
+    },
+    {
+      "projection": "toe_shape",
+      "model_id": 121,
+      "model": "50114_A",
+      "view": "main",
+      "category": "Ballerinas",
+      "sub_category": "Ballerinas",
+      "toe_shape": "pointed",
+      "image_url": "https://media.adler.co.il/app/products/50114_A.jpg",
+      "pool_size": 1133,
+      "shortage": 0,
+      "repeated_styles": [],
+      "positives": [
+        {
+          "model_id": 1967,
+          "model": "48766_G",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.799059,
+          "image_url": "https://media.adler.co.il/app/products/48766_G.jpg"
+        },
+        {
+          "model_id": 528,
+          "model": "51105_B",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "side",
+          "score": 0.667769,
+          "image_url": "https://media.adler.co.il/app/products/51105_B_side.jpg"
+        },
+        {
+          "model_id": 738,
+          "model": "51634_G",
+          "category": "Loafers",
+          "sub_category": "Loafers",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.777606,
+          "image_url": "https://media.adler.co.il/app/products/51634_G.jpg"
+        },
+        {
+          "model_id": 1522,
+          "model": "46765_G",
+          "category": "Heels",
+          "sub_category": "Heels",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.734511,
+          "image_url": "https://media.adler.co.il/app/products/46765_G.jpg"
+        },
+        {
+          "model_id": 1725,
+          "model": "49919_B",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "side",
+          "score": 0.75413,
+          "image_url": "https://media.adler.co.il/app/products/49919_B_side.jpg"
+        },
+        {
+          "model_id": 1902,
+          "model": "46537_J",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "side",
+          "score": 0.720774,
+          "image_url": "https://media.adler.co.il/app/products/46537_J_side.jpg"
+        },
+        {
+          "model_id": 1838,
+          "model": "43282_FQ",
+          "category": "Loafers",
+          "sub_category": "Loafers",
+          "toe_shape": "pointed",
+          "view": "side",
+          "score": 0.751155,
+          "image_url": "https://media.adler.co.il/app/products/43282_FQ_side.jpg"
+        },
+        {
+          "model_id": 2227,
+          "model": "44262_L",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "side",
+          "score": 0.693869,
+          "image_url": "https://media.adler.co.il/app/products/44262_L_side.jpg"
+        },
+        {
+          "model_id": 835,
+          "model": "52124_B",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "side",
+          "score": 0.693522,
+          "image_url": "https://media.adler.co.il/app/products/52124_B_side.jpg"
+        },
+        {
+          "model_id": 1144,
+          "model": "48456_001",
+          "category": "Loafers",
+          "sub_category": "Loafers",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.701224,
+          "image_url": "https://media.adler.co.il/app/products/48456_001.jpg"
+        }
+      ]
+    },
+    {
+      "projection": "toe_shape",
+      "model_id": 120,
+      "model": "50050_J",
+      "view": "side",
+      "category": "Loafers",
+      "sub_category": "Loafers",
+      "toe_shape": "pointed",
+      "image_url": "https://media.adler.co.il/app/products/50050_J_side.jpg",
+      "pool_size": 1133,
+      "shortage": 0,
+      "repeated_styles": [],
+      "positives": [
+        {
+          "model_id": 1934,
+          "model": "47717_G",
+          "category": "Boots",
+          "sub_category": "Boots",
+          "toe_shape": "pointed",
+          "view": "side",
+          "score": 0.608821,
+          "image_url": "https://media.adler.co.il/app/products/47717_G_side.jpg"
+        },
+        {
+          "model_id": 2315,
+          "model": "48844_D",
+          "category": "Loafers",
+          "sub_category": "Loafers",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.671965,
+          "image_url": "https://media.adler.co.il/app/products/48844_D.jpg"
+        },
+        {
+          "model_id": 2212,
+          "model": "43282_ES",
+          "category": "Loafers",
+          "sub_category": "Loafers",
+          "toe_shape": "pointed",
+          "view": "side",
+          "score": 0.70745,
+          "image_url": "https://media.adler.co.il/app/products/43282_ES_side.jpg"
+        },
+        {
+          "model_id": 126,
+          "model": "50352_F",
+          "category": "Loafers",
+          "sub_category": "Mules",
+          "toe_shape": "pointed",
+          "view": "side",
+          "score": 0.731923,
+          "image_url": "https://media.adler.co.il/app/products/50352_F_side.jpg"
+        },
+        {
+          "model_id": 1232,
+          "model": "51074_015",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "det",
+          "score": 0.735287,
+          "image_url": "https://media.adler.co.il/app/products/51074_015_det.jpg"
+        },
+        {
+          "model_id": 610,
+          "model": "49919_E",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "side",
+          "score": 0.83724,
+          "image_url": "https://media.adler.co.il/app/products/49919_E_side.jpg"
+        },
+        {
+          "model_id": 1566,
+          "model": "48629_B",
+          "category": "Heels",
+          "sub_category": "Heels",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.664852,
+          "image_url": "https://media.adler.co.il/app/products/48629_B.jpg"
+        },
+        {
+          "model_id": 2103,
+          "model": "49581_A",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "side",
+          "score": 0.694575,
+          "image_url": "https://media.adler.co.il/app/products/49581_A_side.jpg"
+        },
+        {
+          "model_id": 2227,
+          "model": "44262_L",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.674915,
+          "image_url": "https://media.adler.co.il/app/products/44262_L.jpg"
+        },
+        {
+          "model_id": 1540,
+          "model": "47370_I",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "pers",
+          "score": 0.722892,
+          "image_url": "https://media.adler.co.il/app/products/47370_I_pers.jpg"
+        }
+      ]
+    },
+    {
+      "projection": "toe_shape",
+      "model_id": 1199,
+      "model": "53562_001",
+      "view": "main",
+      "category": "Ballerinas",
+      "sub_category": "Ballerinas",
+      "toe_shape": "pointed",
+      "image_url": "https://media.adler.co.il/app/products/53562_001.jpg",
+      "pool_size": 1133,
+      "shortage": 0,
+      "repeated_styles": [
+        {
+          "style": "46454",
+          "models": [
+            "46454_CE",
+            "46454_CH",
+            "46454_AO",
+            "46454_AF"
+          ]
+        }
+      ],
+      "positives": [
+        {
+          "model_id": 675,
+          "model": "47911_C",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.79686,
+          "image_url": "https://media.adler.co.il/app/products/47911_C.jpg"
+        },
+        {
+          "model_id": 1514,
+          "model": "46454_CE",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.765766,
+          "image_url": "https://media.adler.co.il/app/products/46454_CE.jpg"
+        },
+        {
+          "model_id": 1570,
+          "model": "48766_L",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "side",
+          "score": 0.692977,
+          "image_url": "https://media.adler.co.il/app/products/48766_L_side.jpg"
+        },
+        {
+          "model_id": 995,
+          "model": "52800_002",
+          "category": "Heels",
+          "sub_category": "Heels",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.77233,
+          "image_url": "https://media.adler.co.il/app/products/52800_002.jpg"
+        },
+        {
+          "model_id": 583,
+          "model": "46454_CH",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.815782,
+          "image_url": "https://media.adler.co.il/app/products/46454_CH.jpg"
+        },
+        {
+          "model_id": 2245,
+          "model": "46454_AO",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "side",
+          "score": 0.631351,
+          "image_url": "https://media.adler.co.il/app/products/46454_AO_side.jpg"
+        },
+        {
+          "model_id": 208,
+          "model": "49512_I",
+          "category": "Heels",
+          "sub_category": "Heels",
+          "toe_shape": "pointed",
+          "view": "pers",
+          "score": 0.718491,
+          "image_url": "https://media.adler.co.il/app/products/49512_I_pers.jpg"
+        },
+        {
+          "model_id": 2239,
+          "model": "46454_AF",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.732075,
+          "image_url": "https://media.adler.co.il/app/products/46454_AF.jpg"
+        },
+        {
+          "model_id": 1528,
+          "model": "46902_U",
+          "category": "Heels",
+          "sub_category": "Heels",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.763779,
+          "image_url": "https://media.adler.co.il/app/products/46902_U.jpg"
+        },
+        {
+          "model_id": 1716,
+          "model": "49899_B",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "side",
+          "score": 0.801071,
+          "image_url": "https://media.adler.co.il/app/products/49899_B_side.jpg"
+        }
+      ]
+    },
+    {
+      "projection": "toe_shape",
+      "model_id": 2366,
+      "model": "49153_J",
+      "view": "main",
+      "category": "Loafers",
+      "sub_category": "Loafers",
+      "toe_shape": "pointed",
+      "image_url": "https://media.adler.co.il/app/products/49153_J.jpg",
+      "pool_size": 1133,
+      "shortage": 0,
+      "repeated_styles": [],
+      "positives": [
+        {
+          "model_id": 2322,
+          "model": "48848_D",
+          "category": "Loafers",
+          "sub_category": "Loafers",
+          "toe_shape": "pointed",
+          "view": "side",
+          "score": 0.755178,
+          "image_url": "https://media.adler.co.il/app/products/48848_D_side.jpg"
+        },
+        {
+          "model_id": 481,
+          "model": "51079_C",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "side",
+          "score": 0.659645,
+          "image_url": "https://media.adler.co.il/app/products/51079_C_side.jpg"
+        },
+        {
+          "model_id": 1600,
+          "model": "49156_G",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.746402,
+          "image_url": "https://media.adler.co.il/app/products/49156_G.jpg"
+        },
+        {
+          "model_id": 1644,
+          "model": "49512_H",
+          "category": "Heels",
+          "sub_category": "Heels",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.657764,
+          "image_url": "https://media.adler.co.il/app/products/49512_H.jpg"
+        },
+        {
+          "model_id": 1063,
+          "model": "52792_004",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "det",
+          "score": 0.629475,
+          "image_url": "https://media.adler.co.il/app/products/52792_004_det.jpg"
+        },
+        {
+          "model_id": 177,
+          "model": "50393_A",
+          "category": "Heels",
+          "sub_category": "Heels",
+          "toe_shape": "pointed",
+          "view": "pers",
+          "score": 0.591356,
+          "image_url": "https://media.adler.co.il/app/products/50393_A_pers.jpg"
+        },
+        {
+          "model_id": 1264,
+          "model": "44940_007",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "pers",
+          "score": 0.724396,
+          "image_url": "https://media.adler.co.il/app/products/44940_007_pers.jpg"
+        },
+        {
+          "model_id": 1734,
+          "model": "50056_A",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "side",
+          "score": 0.635345,
+          "image_url": "https://media.adler.co.il/app/products/50056_A_side.jpg"
+        },
+        {
+          "model_id": 1199,
+          "model": "53562_001",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "pers",
+          "score": 0.686027,
+          "image_url": "https://media.adler.co.il/app/products/53562_001_pers.jpg"
+        },
+        {
+          "model_id": 2087,
+          "model": "49561_B",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "pointed",
+          "view": "main",
+          "score": 0.769467,
+          "image_url": "https://media.adler.co.il/app/products/49561_B.jpg"
+        }
+      ]
+    },
+    {
+      "projection": "toe_shape",
+      "model_id": 1794,
+      "model": "38165_JX",
+      "view": "side",
+      "category": "Ballerinas",
+      "sub_category": "Ballerinas",
+      "toe_shape": "round",
+      "image_url": "https://media.adler.co.il/app/products/38165_JX_side.jpg",
+      "pool_size": 715,
+      "shortage": 0,
+      "repeated_styles": [
+        {
+          "style": "35663",
+          "models": [
+            "35663_BOI",
+            "35663_BYX"
+          ]
+        },
+        {
+          "style": "38165",
+          "models": [
+            "38165_JX",
+            "38165_KJ"
+          ]
+        }
+      ],
+      "positives": [
+        {
+          "model_id": 595,
+          "model": "51220_C",
+          "category": "Sandals",
+          "sub_category": "Sandals",
+          "toe_shape": "round",
+          "view": "pers",
+          "score": 0.588369,
+          "image_url": "https://media.adler.co.il/app/products/51220_C_pers.jpg"
+        },
+        {
+          "model_id": 1417,
+          "model": "38165_KJ",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.757011,
+          "image_url": "https://media.adler.co.il/app/products/38165_KJ_side.jpg"
+        },
+        {
+          "model_id": 2135,
+          "model": "35663_BOI",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.817798,
+          "image_url": "https://media.adler.co.il/app/products/35663_BOI_side.jpg"
+        },
+        {
+          "model_id": 89,
+          "model": "48917_AZ",
+          "category": "Shoes",
+          "sub_category": "Shoes",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.638676,
+          "image_url": "https://media.adler.co.il/app/products/48917_AZ_side.jpg"
+        },
+        {
+          "model_id": 1394,
+          "model": "35663_BYX",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "round",
+          "view": "pers",
+          "score": 0.766954,
+          "image_url": "https://media.adler.co.il/app/products/35663_BYX_pers.jpg"
+        },
+        {
+          "model_id": 2010,
+          "model": "49146_A",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.732314,
+          "image_url": "https://media.adler.co.il/app/products/49146_A_side.jpg"
+        },
+        {
+          "model_id": 1876,
+          "model": "45295_Z",
+          "category": "Shoes",
+          "sub_category": "Shoes",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.591846,
+          "image_url": "https://media.adler.co.il/app/products/45295_Z_side.jpg"
+        },
+        {
+          "model_id": 2224,
+          "model": "43671_C",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.606248,
+          "image_url": "https://media.adler.co.il/app/products/43671_C_side.jpg"
+        },
+        {
+          "model_id": 419,
+          "model": "50226_B",
+          "category": "Boots",
+          "sub_category": "Boots",
+          "toe_shape": "round",
+          "view": "pers",
+          "score": 0.517625,
+          "image_url": "https://media.adler.co.il/app/products/50226_B_pers.jpg"
+        },
+        {
+          "model_id": 618,
+          "model": "50744_B",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.67111,
+          "image_url": "https://media.adler.co.il/app/products/50744_B_side.jpg"
+        }
+      ]
+    },
+    {
+      "projection": "toe_shape",
+      "model_id": 2171,
+      "model": "37725_CM",
+      "view": "side",
+      "category": "Ballerinas",
+      "sub_category": "Ballerinas",
+      "toe_shape": "round",
+      "image_url": "https://media.adler.co.il/app/products/37725_CM_side.jpg",
+      "pool_size": 715,
+      "shortage": 0,
+      "repeated_styles": [],
+      "positives": [
+        {
+          "model_id": 1667,
+          "model": "49674_H",
+          "category": "Boots",
+          "sub_category": "Boots",
+          "toe_shape": "round",
+          "view": "pers",
+          "score": 0.537336,
+          "image_url": "https://media.adler.co.il/app/products/49674_H_pers.jpg"
+        },
+        {
+          "model_id": 1883,
+          "model": "45998_K",
+          "category": "Sandals",
+          "sub_category": "Sandals",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.609829,
+          "image_url": "https://media.adler.co.il/app/products/45998_K_side.jpg"
+        },
+        {
+          "model_id": 1095,
+          "model": "50744_001",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.640305,
+          "image_url": "https://media.adler.co.il/app/products/50744_001_side.jpg"
+        },
+        {
+          "model_id": 1176,
+          "model": "52056_003",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.701439,
+          "image_url": "https://media.adler.co.il/app/products/52056_003_side.jpg"
+        },
+        {
+          "model_id": 2266,
+          "model": "47583_B",
+          "category": "Loafers",
+          "sub_category": "Loafers",
+          "toe_shape": "round",
+          "view": "main",
+          "score": 0.612823,
+          "image_url": "https://media.adler.co.il/app/products/47583_B.jpg"
+        },
+        {
+          "model_id": 2263,
+          "model": "47367_AL",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.710642,
+          "image_url": "https://media.adler.co.il/app/products/47367_AL_side.jpg"
+        },
+        {
+          "model_id": 2009,
+          "model": "49101_A",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.706904,
+          "image_url": "https://media.adler.co.il/app/products/49101_A_side.jpg"
+        },
+        {
+          "model_id": 1070,
+          "model": "51761_001",
+          "category": "Shoes",
+          "sub_category": "Shoes",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.534981,
+          "image_url": "https://media.adler.co.il/app/products/51761_001_side.jpg"
+        },
+        {
+          "model_id": 1485,
+          "model": "44833_DT",
+          "category": "Shoes",
+          "sub_category": "Shoes",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.575903,
+          "image_url": "https://media.adler.co.il/app/products/44833_DT_side.jpg"
+        },
+        {
+          "model_id": 1083,
+          "model": "51926_001",
+          "category": "Shoes",
+          "sub_category": "Shoes",
+          "toe_shape": "round",
+          "view": "pers",
+          "score": 0.596924,
+          "image_url": "https://media.adler.co.il/app/products/51926_001_pers.jpg"
+        }
+      ]
+    },
+    {
+      "projection": "toe_shape",
+      "model_id": 2342,
+      "model": "48917_R",
+      "view": "side",
+      "category": "Shoes",
+      "sub_category": "Shoes",
+      "toe_shape": "round",
+      "image_url": "https://media.adler.co.il/app/products/48917_R_side.jpg",
+      "pool_size": 715,
+      "shortage": 0,
+      "repeated_styles": [
+        {
+          "style": "48917",
+          "models": [
+            "48917_R",
+            "48917_T"
+          ]
+        }
+      ],
+      "positives": [
+        {
+          "model_id": 2344,
+          "model": "48917_T",
+          "category": "Shoes",
+          "sub_category": "Shoes",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.907514,
+          "image_url": "https://media.adler.co.il/app/products/48917_T_side.jpg"
+        },
+        {
+          "model_id": 884,
+          "model": "49896_001",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "round",
+          "view": "pers",
+          "score": 0.535502,
+          "image_url": "https://media.adler.co.il/app/products/49896_001_pers.jpg"
+        },
+        {
+          "model_id": 2166,
+          "model": "37190_BBX",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "round",
+          "view": "main",
+          "score": 0.650123,
+          "image_url": "https://media.adler.co.il/app/products/37190_BBX.jpg"
+        },
+        {
+          "model_id": 806,
+          "model": "44833_001",
+          "category": "Shoes",
+          "sub_category": "Shoes",
+          "toe_shape": "round",
+          "view": "det",
+          "score": 0.610432,
+          "image_url": "https://media.adler.co.il/app/products/44833_001_det.jpg"
+        },
+        {
+          "model_id": 1822,
+          "model": "40687_GV",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.685814,
+          "image_url": "https://media.adler.co.il/app/products/40687_GV_side.jpg"
+        },
+        {
+          "model_id": 2410,
+          "model": "35663.BCD",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "round",
+          "view": "main",
+          "score": 0.601386,
+          "image_url": "https://media.adler.co.il/app/products/35663.BCD.jpg"
+        },
+        {
+          "model_id": 755,
+          "model": "50174_B",
+          "category": "Boots",
+          "sub_category": "Boots",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.549293,
+          "image_url": "https://media.adler.co.il/app/products/50174_B_side.jpg"
+        },
+        {
+          "model_id": 284,
+          "model": "50567_D",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.604274,
+          "image_url": "https://media.adler.co.il/app/products/50567_D_side.jpg"
+        },
+        {
+          "model_id": 384,
+          "model": "37667_EN",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "round",
+          "view": "pers",
+          "score": 0.61044,
+          "image_url": "https://media.adler.co.il/app/products/37667_EN_pers.jpg"
+        },
+        {
+          "model_id": 2180,
+          "model": "38165_KF",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.704577,
+          "image_url": "https://media.adler.co.il/app/products/38165_KF_side.jpg"
+        }
+      ]
+    },
+    {
+      "projection": "toe_shape",
+      "model_id": 2130,
+      "model": "35663_BFE",
+      "view": "side",
+      "category": "Ballerinas",
+      "sub_category": "Ballerinas",
+      "toe_shape": "round",
+      "image_url": "https://media.adler.co.il/app/products/35663_BFE_side.jpg",
+      "pool_size": 715,
+      "shortage": 0,
+      "repeated_styles": [],
+      "positives": [
+        {
+          "model_id": 885,
+          "model": "49896_002",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "round",
+          "view": "main",
+          "score": 0.537903,
+          "image_url": "https://media.adler.co.il/app/products/49896_002.jpg"
+        },
+        {
+          "model_id": 1954,
+          "model": "48406_N",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "round",
+          "view": "main",
+          "score": 0.692513,
+          "image_url": "https://media.adler.co.il/app/products/48406_N.jpg"
+        },
+        {
+          "model_id": 1170,
+          "model": "49849_001",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.672315,
+          "image_url": "https://media.adler.co.il/app/products/49849_001_side.jpg"
+        },
+        {
+          "model_id": 1685,
+          "model": "49850_A",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "round",
+          "view": "pers",
+          "score": 0.733865,
+          "image_url": "https://media.adler.co.il/app/products/49850_A_pers.jpg"
+        },
+        {
+          "model_id": 621,
+          "model": "37725_CY",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "round",
+          "view": "main",
+          "score": 0.700108,
+          "image_url": "https://media.adler.co.il/app/products/37725_CY.jpg"
+        },
+        {
+          "model_id": 2082,
+          "model": "49537_D",
+          "category": "Sandals",
+          "sub_category": "Sandals",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.663435,
+          "image_url": "https://media.adler.co.il/app/products/49537_D_side.jpg"
+        },
+        {
+          "model_id": 2387,
+          "model": "49217_C",
+          "category": "Boots",
+          "sub_category": "Boots",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.638284,
+          "image_url": "https://media.adler.co.il/app/products/49217_C_side.jpg"
+        },
+        {
+          "model_id": 148,
+          "model": "48780_BW",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "round",
+          "view": "pers",
+          "score": 0.732273,
+          "image_url": "https://media.adler.co.il/app/products/48780_BW_pers.jpg"
+        },
+        {
+          "model_id": 1431,
+          "model": "40569_AJ",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "round",
+          "view": "side",
+          "score": 0.760427,
+          "image_url": "https://media.adler.co.il/app/products/40569_AJ_side.jpg"
+        },
+        {
+          "model_id": 754,
+          "model": "49766_L",
+          "category": "Boots",
+          "sub_category": "Boots",
+          "toe_shape": "round",
+          "view": "main",
+          "score": 0.538688,
+          "image_url": "https://media.adler.co.il/app/products/49766_L.jpg"
+        }
+      ]
+    },
+    {
+      "projection": "toe_shape",
+      "model_id": 794,
+      "model": "52210_B",
+      "view": "det",
+      "category": "Ballerinas",
+      "sub_category": "Ballerinas",
+      "toe_shape": "square",
+      "image_url": "https://media.adler.co.il/app/products/52210_B_det.jpg",
+      "pool_size": 292,
+      "shortage": 0,
+      "repeated_styles": [],
+      "positives": [
+        {
+          "model_id": 397,
+          "model": "47580_E",
+          "category": "Shoes",
+          "sub_category": "Shoes",
+          "toe_shape": "square",
+          "view": "side",
+          "score": 0.676826,
+          "image_url": "https://media.adler.co.il/app/products/47580_E_side.jpg"
+        },
+        {
+          "model_id": 1069,
+          "model": "51604_J",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "square",
+          "view": "side",
+          "score": 0.639933,
+          "image_url": "https://media.adler.co.il/app/products/51604_J_side.jpg"
+        },
+        {
+          "model_id": 1150,
+          "model": "51591_017",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "square",
+          "view": "main",
+          "score": 0.741724,
+          "image_url": "https://media.adler.co.il/app/products/51591_017.jpg"
+        },
+        {
+          "model_id": 392,
+          "model": "50698_A",
+          "category": "Loafers",
+          "sub_category": "Loafers",
+          "toe_shape": "square",
+          "view": "pers",
+          "score": 0.708374,
+          "image_url": "https://media.adler.co.il/app/products/50698_A_pers.jpg"
+        },
+        {
+          "model_id": 1706,
+          "model": "49872_A",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "square",
+          "view": "pers",
+          "score": 0.760116,
+          "image_url": "https://media.adler.co.il/app/products/49872_A_pers.jpg"
+        },
+        {
+          "model_id": 2001,
+          "model": "48984_A",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "square",
+          "view": "side",
+          "score": 0.685918,
+          "image_url": "https://media.adler.co.il/app/products/48984_A_side.jpg"
+        },
+        {
+          "model_id": 28,
+          "model": "37195_C",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "square",
+          "view": "pers",
+          "score": 0.571393,
+          "image_url": "https://media.adler.co.il/app/products/37195_C_pers.jpg"
+        },
+        {
+          "model_id": 960,
+          "model": "52026_A",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "square",
+          "view": "det",
+          "score": 0.834782,
+          "image_url": "https://media.adler.co.il/app/products/52026_A_det.jpg"
+        },
+        {
+          "model_id": 139,
+          "model": "40724_BC",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "square",
+          "view": "pers",
+          "score": 0.771217,
+          "image_url": "https://media.adler.co.il/app/products/40724_BC_pers.jpg"
+        },
+        {
+          "model_id": 2120,
+          "model": "49658_A",
+          "category": "Heels",
+          "sub_category": "Heels",
+          "toe_shape": "square",
+          "view": "pers",
+          "score": 0.683177,
+          "image_url": "https://media.adler.co.il/app/products/49658_A_pers.jpg"
+        }
+      ]
+    },
+    {
+      "projection": "toe_shape",
+      "model_id": 261,
+      "model": "40724_BI",
+      "view": "pers",
+      "category": "Ballerinas",
+      "sub_category": "Ballerinas",
+      "toe_shape": "square",
+      "image_url": "https://media.adler.co.il/app/products/40724_BI_pers.jpg",
+      "pool_size": 292,
+      "shortage": 0,
+      "repeated_styles": [
+        {
+          "style": "40724",
+          "models": [
+            "40724_BI",
+            "40724_017",
+            "40724_AM"
+          ]
+        }
+      ],
+      "positives": [
+        {
+          "model_id": 1111,
+          "model": "40724_017",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "square",
+          "view": "main",
+          "score": 0.830062,
+          "image_url": "https://media.adler.co.il/app/products/40724_017.jpg"
+        },
+        {
+          "model_id": 1014,
+          "model": "52008_003",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "square",
+          "view": "pers",
+          "score": 0.777415,
+          "image_url": "https://media.adler.co.il/app/products/52008_003_pers.jpg"
+        },
+        {
+          "model_id": 959,
+          "model": "52026_005",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "square",
+          "view": "main",
+          "score": 0.803037,
+          "image_url": "https://media.adler.co.il/app/products/52026_005.jpg"
+        },
+        {
+          "model_id": 639,
+          "model": "51701_A",
+          "category": "Heels",
+          "sub_category": "Heels",
+          "toe_shape": "square",
+          "view": "main",
+          "score": 0.817728,
+          "image_url": "https://media.adler.co.il/app/products/51701_A.jpg"
+        },
+        {
+          "model_id": 1016,
+          "model": "52207_001",
+          "category": "Shoes",
+          "sub_category": "Shoes",
+          "toe_shape": "square",
+          "view": "main",
+          "score": 0.756544,
+          "image_url": "https://media.adler.co.il/app/products/52207_001.jpg"
+        },
+        {
+          "model_id": 970,
+          "model": "52649_001",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "square",
+          "view": "det",
+          "score": 0.672374,
+          "image_url": "https://media.adler.co.il/app/products/52649_001_det.jpg"
+        },
+        {
+          "model_id": 1825,
+          "model": "40724_AM",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "square",
+          "view": "main",
+          "score": 0.696302,
+          "image_url": "https://media.adler.co.il/app/products/40724_AM.jpg"
+        },
+        {
+          "model_id": 41,
+          "model": "37195_I",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "square",
+          "view": "pers",
+          "score": 0.848825,
+          "image_url": "https://media.adler.co.il/app/products/37195_I_pers.jpg"
+        },
+        {
+          "model_id": 1139,
+          "model": "53571_003",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "square",
+          "view": "main",
+          "score": 0.742148,
+          "image_url": "https://media.adler.co.il/app/products/53571_003.jpg"
+        },
+        {
+          "model_id": 458,
+          "model": "51158_B",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "square",
+          "view": "side",
+          "score": 0.800936,
+          "image_url": "https://media.adler.co.il/app/products/51158_B_side.jpg"
+        }
+      ]
+    },
+    {
+      "projection": "toe_shape",
+      "model_id": 939,
+      "model": "52304_C",
+      "view": "pers",
+      "category": "Sandals",
+      "sub_category": "Sandals",
+      "toe_shape": "square",
+      "image_url": "https://media.adler.co.il/app/products/52304_C_pers.jpg",
+      "pool_size": 292,
+      "shortage": 0,
+      "repeated_styles": [
+        {
+          "style": "40724",
+          "models": [
+            "40724_028",
+            "40724_BJ"
+          ]
+        }
+      ],
+      "positives": [
+        {
+          "model_id": 1350,
+          "model": "40724_028",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "square",
+          "view": "main",
+          "score": 0.668357,
+          "image_url": "https://media.adler.co.il/app/products/40724_028.jpg"
+        },
+        {
+          "model_id": 358,
+          "model": "40724_BJ",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "square",
+          "view": "pers",
+          "score": 0.671195,
+          "image_url": "https://media.adler.co.il/app/products/40724_BJ_pers.jpg"
+        },
+        {
+          "model_id": 1337,
+          "model": "53771_003",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "square",
+          "view": "pers",
+          "score": 0.665534,
+          "image_url": "https://media.adler.co.il/app/products/53771_003_pers.jpg"
+        },
+        {
+          "model_id": 831,
+          "model": "51586_001",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "square",
+          "view": "main",
+          "score": 0.638108,
+          "image_url": "https://media.adler.co.il/app/products/51586_001.jpg"
+        },
+        {
+          "model_id": 2025,
+          "model": "49201_B",
+          "category": "Loafers",
+          "sub_category": "Loafers",
+          "toe_shape": "square",
+          "view": "main",
+          "score": 0.540619,
+          "image_url": "https://media.adler.co.il/app/products/49201_B.jpg"
+        },
+        {
+          "model_id": 2121,
+          "model": "49658_C",
+          "category": "Heels",
+          "sub_category": "Heels",
+          "toe_shape": "square",
+          "view": "side",
+          "score": 0.693873,
+          "image_url": "https://media.adler.co.il/app/products/49658_C_side.jpg"
+        },
+        {
+          "model_id": 869,
+          "model": "52196_A",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "square",
+          "view": "main",
+          "score": 0.698652,
+          "image_url": "https://media.adler.co.il/app/products/52196_A.jpg"
+        },
+        {
+          "model_id": 1802,
+          "model": "38258_AL",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "square",
+          "view": "main",
+          "score": 0.63106,
+          "image_url": "https://media.adler.co.il/app/products/38258_AL.jpg"
+        },
+        {
+          "model_id": 1010,
+          "model": "51604_021",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "square",
+          "view": "side",
+          "score": 0.67432,
+          "image_url": "https://media.adler.co.il/app/products/51604_021_side.jpg"
+        },
+        {
+          "model_id": 1719,
+          "model": "49904_B",
+          "category": "Sandals",
+          "sub_category": "Sandals",
+          "toe_shape": "square",
+          "view": "main",
+          "score": 0.744548,
+          "image_url": "https://media.adler.co.il/app/products/49904_B.jpg"
+        }
+      ]
+    },
+    {
+      "projection": "toe_shape",
+      "model_id": 793,
+      "model": "52210_001",
+      "view": "main",
+      "category": "Ballerinas",
+      "sub_category": "Ballerinas",
+      "toe_shape": "square",
+      "image_url": "https://media.adler.co.il/app/products/52210_001.jpg",
+      "pool_size": 292,
+      "shortage": 0,
+      "repeated_styles": [
+        {
+          "style": "40724",
+          "models": [
+            "40724_020",
+            "40724_AT",
+            "40724_007",
+            "40724_AR"
+          ]
+        }
+      ],
+      "positives": [
+        {
+          "model_id": 633,
+          "model": "51586_A",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "square",
+          "view": "pers",
+          "score": 0.69498,
+          "image_url": "https://media.adler.co.il/app/products/51586_A_pers.jpg"
+        },
+        {
+          "model_id": 1112,
+          "model": "40724_020",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "square",
+          "view": "pers",
+          "score": 0.799006,
+          "image_url": "https://media.adler.co.il/app/products/40724_020_pers.jpg"
+        },
+        {
+          "model_id": 1012,
+          "model": "52008_001",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "square",
+          "view": "pers",
+          "score": 0.774994,
+          "image_url": "https://media.adler.co.il/app/products/52008_001_pers.jpg"
+        },
+        {
+          "model_id": 58,
+          "model": "40724_AT",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "square",
+          "view": "side",
+          "score": 0.749913,
+          "image_url": "https://media.adler.co.il/app/products/40724_AT_side.jpg"
+        },
+        {
+          "model_id": 804,
+          "model": "40724_007",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "square",
+          "view": "side",
+          "score": 0.711054,
+          "image_url": "https://media.adler.co.il/app/products/40724_007_side.jpg"
+        },
+        {
+          "model_id": 2385,
+          "model": "49208_A",
+          "category": "Loafers",
+          "sub_category": "Loafers",
+          "toe_shape": "square",
+          "view": "main",
+          "score": 0.62761,
+          "image_url": "https://media.adler.co.il/app/products/49208_A.jpg"
+        },
+        {
+          "model_id": 724,
+          "model": "51604_C",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "square",
+          "view": "main",
+          "score": 0.680735,
+          "image_url": "https://media.adler.co.il/app/products/51604_C.jpg"
+        },
+        {
+          "model_id": 226,
+          "model": "50483_C",
+          "category": "Sandals",
+          "sub_category": "Sandals",
+          "toe_shape": "square",
+          "view": "side",
+          "score": 0.638158,
+          "image_url": "https://media.adler.co.il/app/products/50483_C_side.jpg"
+        },
+        {
+          "model_id": 2068,
+          "model": "49464_B",
+          "category": "Sandals",
+          "sub_category": "Sandals",
+          "toe_shape": "square",
+          "view": "main",
+          "score": 0.629422,
+          "image_url": "https://media.adler.co.il/app/products/49464_B.jpg"
+        },
+        {
+          "model_id": 1443,
+          "model": "40724_AR",
+          "category": "Ballerinas",
+          "sub_category": "Ballerinas",
+          "toe_shape": "square",
+          "view": "side",
+          "score": 0.695228,
+          "image_url": "https://media.adler.co.il/app/products/40724_AR_side.jpg"
+        }
+      ]
+    }
+  ]
+}

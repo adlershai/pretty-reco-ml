@@ -12,9 +12,12 @@ Named cases are pinned for inspection. Similarity is not treated as a correction
 from __future__ import annotations
 
 import argparse
+import csv
 import html
+import io
 import json
 import re
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 
@@ -32,7 +35,18 @@ APPROVED_CHECKS = (
     {"model": "43283_EM", "field": "sub_category", "expected": "Loafers", "also": ("category", "Loafers")},
 )
 PAIR_LIMIT = 40
+DECISIONS = ("keep", "round", "square", "pointed", "unsure")
+DECISION_FIELDS = (
+    "model",
+    "model_id",
+    "current_toe",
+    "current_sub_category",
+    "split",
+    "decision",
+    "comment",
+)
 OUT_DIR = LOCAL_ROOT / "outputs" / "recognition_eval" / "toe_label_review"
+REVIEW_PORT = 8765
 CRITERIA = (
     "Round: the front edge is one continuous curve, with no corner and no flat section. "
     "Square: the front is blunt or has corners, including a soft square whose front is flat rather than curved. "
@@ -47,6 +61,153 @@ SIMILARITY_NOTE = (
     "Each score uses one embedding per shoe: main when that view exists, otherwise pers, side, or det. "
     "This is not a search over every pair of views."
 )
+REVIEW_SCRIPT = """
+<script>
+const STORAGE_KEY = "toe-label-review-decisions";
+function cards() {
+  return Array.from(document.querySelectorAll("article.card[data-model]"));
+}
+function readCard(card) {
+  return {
+    model: card.dataset.model,
+    model_id: card.dataset.modelId || "",
+    current_toe: card.dataset.toe || "",
+    current_sub_category: card.dataset.subCategory || "",
+    split: card.dataset.split || "",
+    decision: card.querySelector("select.decision").value,
+    comment: card.querySelector("textarea.comment").value
+  };
+}
+function siblings(model) {
+  return cards().filter(card => card.dataset.model === model);
+}
+function copyTo(card, decision, comment) {
+  card.querySelector("select.decision").value = decision;
+  card.querySelector("textarea.comment").value = comment;
+}
+function reviewedRows() {
+  const seen = new Map();
+  cards().forEach(card => {
+    const row = readCard(card);
+    if (!seen.has(row.model)) seen.set(row.model, row);
+  });
+  return Array.from(seen.values()).filter(row => row.decision || row.comment.trim());
+}
+function remember() {
+  const seen = new Map();
+  cards().forEach(card => {
+    const row = readCard(card);
+    if (!seen.has(row.model)) seen.set(row.model, row);
+  });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(seen.values())));
+  document.getElementById("save-count").textContent = reviewedRows().length + " with a decision or comment";
+}
+function applyRows(rows) {
+  const byModel = new Map((rows || []).map(row => [row.model, row]));
+  cards().forEach(card => {
+    const saved = byModel.get(card.dataset.model);
+    if (!saved) return;
+    copyTo(card, saved.decision || "", saved.comment || "");
+  });
+  remember();
+}
+function csvEscape(value) {
+  const text = String(value == null ? "" : value);
+  if (text.includes('"') || text.includes(",") || text.includes("\\n")) return '"' + text.replaceAll('"', '""') + '"';
+  return text;
+}
+function download(rows) {
+  const header = ["model", "model_id", "current_toe", "current_sub_category", "split", "decision", "comment"];
+  const lines = [header.join(",")].concat(rows.map(row => header.map(key => csvEscape(row[key])).join(",")));
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([lines.join("\\n") + "\\n"], {type: "text/csv"}));
+  link.download = "decisions.csv";
+  link.click();
+}
+function reviewEndpoint() {
+  return location.protocol === "file:" ? "http://127.0.0.1:8765" : "";
+}
+function reviewedFrom(rows) {
+  return (rows || []).filter(row => row && (row.decision || String(row.comment || "").trim()));
+}
+let saving = false;
+let dirty = false;
+let saveTimer = 0;
+async function saveDecisions(options) {
+  const downloadOnFailure = Boolean(options && options.downloadOnFailure);
+  dirty = true;
+  if (saving) return;
+  saving = true;
+  const status = document.getElementById("save-status");
+  try {
+    while (dirty) {
+      dirty = false;
+      const rows = reviewedRows();
+      remember();
+      const response = await fetch(reviewEndpoint() + "/decisions", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({rows}),
+        keepalive: true
+      });
+      if (!response.ok) throw new Error("save failed");
+      const body = await response.json();
+      status.textContent = "Saved " + body.rows + " rows to decisions.csv and decisions.txt";
+    }
+  } catch (error) {
+    if (downloadOnFailure) {
+      download(reviewedRows());
+      status.textContent = "Downloaded decisions.csv. If this page was opened as a file, move that download into the toe_label_review folder.";
+    } else {
+      status.textContent = "Not saved yet. Keep this page open.";
+    }
+  } finally {
+    saving = false;
+  }
+}
+function scheduleSave() {
+  remember();
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => saveDecisions(), 400);
+}
+document.addEventListener("change", event => {
+  const card = event.target.closest("article.card");
+  if (!card || !event.target.classList.contains("decision")) return;
+  const row = readCard(card);
+  siblings(row.model).forEach(other => copyTo(other, row.decision, row.comment));
+  scheduleSave();
+});
+document.addEventListener("input", event => {
+  const card = event.target.closest("article.card");
+  if (!card || !event.target.classList.contains("comment")) return;
+  const row = readCard(card);
+  siblings(row.model).forEach(other => copyTo(other, row.decision, row.comment));
+  scheduleSave();
+});
+window.addEventListener("pagehide", () => saveDecisions());
+document.getElementById("save-decisions").addEventListener("click", () => saveDecisions({downloadOnFailure: true}));
+async function loadSaved() {
+  let serverRows = [];
+  try {
+    const response = await fetch(reviewEndpoint() + "/decisions.json", {cache: "no-store"});
+    if (response.ok) serverRows = await response.json();
+  } catch (error) {}
+  let localRows = [];
+  try { localRows = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch (error) {}
+  if (reviewedFrom(serverRows).length) {
+    applyRows(serverRows);
+    return;
+  }
+  if (reviewedFrom(localRows).length) {
+    applyRows(localRows);
+    await saveDecisions();
+    return;
+  }
+  remember();
+}
+loadSaved();
+</script>
+"""
 
 
 def style_code(model: str) -> str:
@@ -290,14 +451,33 @@ def render_html(
         return "".join(tags)
 
     def card(row: dict[str, Any], extra: str = "") -> str:
-        note = (verified or {}).get(str(row.get("model") or ""), "")
+        code = str(row.get("model") or "")
+        note = (verified or {}).get(code, "")
+        options = ['<option value="">not reviewed</option>']
+        labels = {
+            "keep": "keep current",
+            "round": "change to round",
+            "square": "change to square",
+            "pointed": "change to pointed",
+            "unsure": "unsure",
+        }
+        options.extend(
+            f'<option value="{html.escape(value)}">{html.escape(label)}</option>' for value, label in labels.items()
+        )
         return (
-            '<article class="card">'
-            f"<h3>{html.escape(str(row.get('model')))}</h3>"
+            f'<article class="card" data-model="{html.escape(code, quote=True)}"'
+            f' data-model-id="{html.escape(str(row.get("model_id") or ""), quote=True)}"'
+            f' data-toe="{html.escape(str(row.get("toe_shape") or ""), quote=True)}"'
+            f' data-sub-category="{html.escape(str(row.get("sub_category") or ""), quote=True)}"'
+            f' data-split="{html.escape(str(row.get("split") or ""), quote=True)}">'
+            f"<h3>{html.escape(code)}</h3>"
             f"<p>toe {html.escape(str(row.get('toe_shape') or ''))} · "
             f"{html.escape(str(row.get('sub_category') or ''))} · "
             f"split {html.escape(str(row.get('split') or ''))} {html.escape(note)} {extra}</p>"
-            f'<div class="photos">{photos(row)}</div></article>'
+            f'<div class="photos">{photos(row)}</div>'
+            f'<label>Decision <select class="decision">{"".join(options)}</select></label>'
+            '<label>Comment <textarea class="comment" rows="2"></textarea></label>'
+            "</article>"
         )
 
     group_html = []
@@ -325,20 +505,24 @@ def render_html(
 <meta charset="utf-8">
 <title>Toe label review</title>
 <style>
-body {{ font-family: Georgia, serif; margin: 0; background: #f7f5f2; color: #1c1c1c; }}
+body {{ font-family: Georgia, serif; margin: 0; background: #f7f5f2; color: #1c1c1c; padding-bottom: 72px; }}
 header, section {{ padding: 16px 24px; }}
 .criteria {{ background: #fff; }}
 .row {{ display: flex; flex-wrap: wrap; gap: 16px; }}
 .card {{ background: #fff; padding: 12px; width: min(100%, 420px); }}
+.card label {{ display: block; margin-top: 8px; }}
+.card select, .card textarea {{ width: 100%; box-sizing: border-box; font: inherit; }}
 .photos {{ display: flex; gap: 8px; flex-wrap: wrap; }}
 img {{ width: 160px; height: 160px; object-fit: contain; background: #eee; }}
 figure {{ margin: 0; }}
+#save-bar {{ position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 16px; align-items: center; padding: 12px 24px; background: #fff; border-top: 1px solid #ddd; }}
 </style>
 </head>
 <body>
 <header>
 <h1>Toe label review</h1>
 <p>{html.escape(confirmed_note)}</p>
+<p>Each decision and comment is written to decisions.csv and decisions.txt as you go, and again when the page closes. Wait until the bar says Saved before you close it.</p>
 </header>
 <section class="criteria"><h2>Round versus soft square</h2><p>{html.escape(CRITERIA)}</p>
 <p>Labels below are the current stored labels. A high cosine is not a correction.</p>
@@ -351,6 +535,12 @@ figure {{ margin: 0; }}
 <h2 style="padding-left:24px">Similar round and square shoes from different prefixes</h2>
 <p style="padding-left:24px">{html.escape(SIMILARITY_NOTE)}</p>
 {''.join(pair_html)}
+<div id="save-bar">
+<button type="button" id="save-decisions">Save decisions</button>
+<span id="save-count"></span>
+<span id="save-status"></span>
+</div>
+{REVIEW_SCRIPT}
 </body>
 </html>
 """
@@ -366,11 +556,146 @@ def load_toe_sources() -> dict[str, str]:
     return {str(row.get("model") or ""): str(row.get("toe_shape_source") or "") for row in rows}
 
 
+def normalize_decisions(rows: list[dict[str, Any]]) -> list[dict[str, str]]:
+    """Keep one reviewed row per model. A blank decision with no comment is dropped."""
+    cleaned: list[dict[str, str]] = []
+    seen: set[str] = set()
+    for row in rows:
+        model = str(row.get("model") or "").strip()
+        decision = str(row.get("decision") or "").strip().lower()
+        comment = " ".join(str(row.get("comment") or "").split())
+        if not model or model in seen:
+            continue
+        if decision not in DECISIONS:
+            if decision:
+                raise ValueError(f"unknown decision for {model}")
+            if not comment:
+                continue
+        seen.add(model)
+        cleaned.append(
+            {
+                "model": model,
+                "model_id": str(row.get("model_id") or ""),
+                "current_toe": str(row.get("current_toe") or ""),
+                "current_sub_category": str(row.get("current_sub_category") or ""),
+                "split": str(row.get("split") or ""),
+                "decision": decision,
+                "comment": comment,
+            }
+        )
+    cleaned.sort(key=lambda item: item["model"])
+    return cleaned
+
+
+def render_decisions_csv(rows: list[dict[str, str]]) -> str:
+    buffer = io.StringIO()
+    writer = csv.DictWriter(buffer, fieldnames=list(DECISION_FIELDS), lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    return buffer.getvalue()
+
+
+def render_decisions_txt(rows: list[dict[str, str]]) -> str:
+    lines = ["model\tdecision\tcurrent_toe\tcurrent_sub_category\tsplit\tcomment"]
+    for row in rows:
+        lines.append(
+            "\t".join(
+                [
+                    row["model"],
+                    row["decision"],
+                    row["current_toe"],
+                    row["current_sub_category"],
+                    row["split"],
+                    row["comment"],
+                ]
+            )
+        )
+    return "\n".join(lines) + "\n"
+
+
+def write_decisions(out_dir: Path, rows: list[dict[str, Any]]) -> dict[str, Any]:
+    cleaned = normalize_decisions(rows)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    csv_path = out_dir / "decisions.csv"
+    txt_path = out_dir / "decisions.txt"
+    json_path = out_dir / "decisions.json"
+    csv_path.write_text(render_decisions_csv(cleaned), encoding="utf-8", newline="\n")
+    txt_path.write_text(render_decisions_txt(cleaned), encoding="utf-8", newline="\n")
+    json_path.write_text(json.dumps(cleaned, indent=2) + "\n", encoding="utf-8")
+    return {"rows": len(cleaned), "csv": str(csv_path), "txt": str(txt_path)}
+
+
+def serve_review(out_dir: Path, port: int = REVIEW_PORT) -> None:
+    """Serve the review and write decisions into that same folder."""
+    root = out_dir.resolve()
+
+    class Handler(BaseHTTPRequestHandler):
+        def _send(self, status: int, body: bytes, content_type: str) -> None:
+            self.send_response(status)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+            self.send_header("Access-Control-Allow-Headers", "Content-Type")
+            self.end_headers()
+            self.wfile.write(body)
+
+        def do_OPTIONS(self) -> None:  # noqa: N802 - stdlib handler name
+            self._send(204, b"", "text/plain")
+
+        def _known(self, name: str) -> Path | None:
+            path = (root / name).resolve()
+            if path.parent != root or not path.is_file():
+                return None
+            return path
+
+        def do_GET(self) -> None:  # noqa: N802 - stdlib handler name
+            route = self.path.split("?", 1)[0]
+            name = {"/": "review.html", "/review.html": "review.html", "/decisions.json": "decisions.json"}.get(route)
+            if name is None:
+                self._send(404, b"not found", "text/plain; charset=utf-8")
+                return
+            path = self._known(name)
+            if path is None:
+                body = b"[]" if name == "decisions.json" else b"review.html is missing"
+                status = 200 if name == "decisions.json" else 404
+                content = "application/json" if name == "decisions.json" else "text/plain; charset=utf-8"
+                self._send(status, body, content)
+                return
+            content = "text/html; charset=utf-8" if name.endswith(".html") else "application/json"
+            self._send(200, path.read_bytes(), content)
+
+        def do_POST(self) -> None:  # noqa: N802 - stdlib handler name
+            if self.path.split("?", 1)[0] != "/decisions":
+                self._send(404, b"not found", "text/plain; charset=utf-8")
+                return
+            length = int(self.headers.get("Content-Length") or 0)
+            if length > 2_000_000:
+                self._send(413, b"too large", "text/plain; charset=utf-8")
+                return
+            try:
+                payload = json.loads(self.rfile.read(length) or b"{}")
+                result = write_decisions(root, list(payload.get("rows") or []))
+            except (json.JSONDecodeError, ValueError, TypeError) as exc:
+                self._send(400, str(exc).encode("utf-8"), "text/plain; charset=utf-8")
+                return
+            self._send(200, json.dumps(result).encode("utf-8"), "application/json")
+
+        def log_message(self, fmt: str, *args: Any) -> None:
+            return
+
+    server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    print(f"http://127.0.0.1:{port}/", flush=True)
+    server.serve_forever()
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Build the toe-label visual review")
     parser.add_argument("--manifest", type=Path, default=None)
     parser.add_argument("--out", type=Path, default=OUT_DIR)
     parser.add_argument("--pairs", type=int, default=PAIR_LIMIT)
+    parser.add_argument("--serve", action="store_true", help="Serve the review and save decisions beside it")
+    parser.add_argument("--port", type=int, default=REVIEW_PORT)
     return parser.parse_args(argv)
 
 
@@ -425,6 +750,12 @@ def run(argv: list[str] | None = None) -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
+    if args.serve:
+        if not (args.out / "review.html").exists():
+            run(argv)
+        serve_review(args.out, args.port)
+        return 0
     print(json.dumps(run(argv), indent=2))
     return 0
 

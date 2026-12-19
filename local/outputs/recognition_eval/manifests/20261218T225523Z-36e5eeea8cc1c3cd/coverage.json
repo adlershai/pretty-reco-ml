@@ -1,0 +1,1250 @@
+{
+  "generated_at": "2026-12-18T22:55:23Z",
+  "manifest_version": "36e5eeea8cc1c3cd",
+  "previous_manifest_rows": 2728,
+  "coverage": {
+    "models": 2728,
+    "splits": {
+      "train": 2381,
+      "excluded": 83,
+      "held_out": 264
+    },
+    "views_embedded": {
+      "main": 2725,
+      "pers": 1718,
+      "side": 2727,
+      "det": 729
+    },
+    "trainable_models": 2645,
+    "toe_shape_labeled": 2645,
+    "trainable_missing_main": [
+      2178
+    ],
+    "trainable_missing_side": [
+      2378
+    ]
+  },
+  "changes": {
+    "new_models": [],
+    "removed_models": [],
+    "view_changes": [],
+    "category_changes": [],
+    "split_changes": [],
+    "toe_shape": {
+      "previous_status": "present",
+      "filled": 0,
+      "still_null": 0,
+      "changed": [
+        {
+          "model_id": 458,
+          "model": "51158_B",
+          "toe_shape": [
+            "round",
+            "square"
+          ]
+        },
+        {
+          "model_id": 639,
+          "model": "51701_A",
+          "toe_shape": [
+            "round",
+            "square"
+          ]
+        },
+        {
+          "model_id": 760,
+          "model": "52012_A",
+          "toe_shape": [
+            "square",
+            "pointed"
+          ]
+        },
+        {
+          "model_id": 785,
+          "model": "51597_A",
+          "toe_shape": [
+            "round",
+            "square"
+          ]
+        },
+        {
+          "model_id": 817,
+          "model": "51701_C",
+          "toe_shape": [
+            "square",
+            "round"
+          ]
+        },
+        {
+          "model_id": 971,
+          "model": "52649_002",
+          "toe_shape": [
+            "round",
+            "square"
+          ]
+        },
+        {
+          "model_id": 972,
+          "model": "52651_001",
+          "toe_shape": [
+            "round",
+            "square"
+          ]
+        },
+        {
+          "model_id": 1120,
+          "model": "52199_002",
+          "toe_shape": [
+            "round",
+            "square"
+          ]
+        },
+        {
+          "model_id": 1121,
+          "model": "52199_003",
+          "toe_shape": [
+            "round",
+            "square"
+          ]
+        },
+        {
+          "model_id": 1318,
+          "model": "51517_004",
+          "toe_shape": [
+            "round",
+            "square"
+          ]
+        },
+        {
+          "model_id": 1319,
+          "model": "51517_005",
+          "toe_shape": [
+            "round",
+            "square"
+          ]
+        },
+        {
+          "model_id": 1320,
+          "model": "52797_004",
+          "toe_shape": [
+            "round",
+            "square"
+          ]
+        },
+        {
+          "model_id": 1330,
+          "model": "53649_003",
+          "toe_shape": [
+            "round",
+            "square"
+          ]
+        },
+        {
+          "model_id": 1611,
+          "model": "49277_G",
+          "toe_shape": [
+            "round",
+            "square"
+          ]
+        },
+        {
+          "model_id": 1612,
+          "model": "49277_H",
+          "toe_shape": [
+            "round",
+            "square"
+          ]
+        },
+        {
+          "model_id": 1801,
+          "model": "38258_AJ",
+          "toe_shape": [
+            "round",
+            "square"
+          ]
+        },
+        {
+          "model_id": 1936,
+          "model": "47867_F",
+          "toe_shape": [
+            "round",
+            "square"
+          ]
+        },
+        {
+          "model_id": 2030,
+          "model": "49277_B",
+          "toe_shape": [
+            "round",
+            "square"
+          ]
+        },
+        {
+          "model_id": 2031,
+          "model": "49277_C",
+          "toe_shape": [
+            "round",
+            "square"
+          ]
+        },
+        {
+          "model_id": 2032,
+          "model": "49277_F",
+          "toe_shape": [
+            "round",
+            "square"
+          ]
+        },
+        {
+          "model_id": 2118,
+          "model": "49655_C",
+          "toe_shape": [
+            "round",
+            "square"
+          ]
+        },
+        {
+          "model_id": 2272,
+          "model": "47758_D",
+          "toe_shape": [
+            "round",
+            "pointed"
+          ]
+        },
+        {
+          "model_id": 2663,
+          "model": "47123.C",
+          "toe_shape": [
+            "round",
+            "pointed"
+          ]
+        },
+        {
+          "model_id": 2882,
+          "model": "51586_011",
+          "toe_shape": [
+            "round",
+            "square"
+          ]
+        },
+        {
+          "model_id": 2898,
+          "model": "54101_003",
+          "toe_shape": [
+            "round",
+            "square"
+          ]
+        }
+      ]
+    }
+  },
+  "reconciliation": {
+    "embedding_model": "google/siglip-base-patch16-224",
+    "stored_views": 7899,
+    "manifest_views": 7899,
+    "manifest_matches_stored_embeddings": true,
+    "index_state": "aligned",
+    "index_embedding_model": "google/siglip-base-patch16-224",
+    "index_views": 7899,
+    "stored_views_missing_from_index": [],
+    "index_views_missing_from_storage": [],
+    "manifest_views_missing_from_storage": [],
+    "stored_views_missing_from_manifest": [],
+    "missing_labels": [],
+    "missing_toe_shape": [],
+    "exclusions": [
+      {
+        "model_id": 9,
+        "model": "44097_T",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 10,
+        "model": "44097_U",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 11,
+        "model": "44097_V",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 12,
+        "model": "44097_I",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 13,
+        "model": "44097_S",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 14,
+        "model": "44097_G",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 15,
+        "model": "44097_N",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 16,
+        "model": "44097_R",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 17,
+        "model": "48807_G",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 18,
+        "model": "44097_J",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 315,
+        "model": "44097_X",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 316,
+        "model": "44097_Y",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 317,
+        "model": "44097_Z",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 353,
+        "model": "202375852",
+        "split": "excluded",
+        "category": "Accessories",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 354,
+        "model": "202375851",
+        "split": "excluded",
+        "category": "Accessories",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 355,
+        "model": "202375850",
+        "split": "excluded",
+        "category": "Accessories",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 462,
+        "model": "44097_AB",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 463,
+        "model": "44097_AA",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 617,
+        "model": "44097_AC",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 688,
+        "model": "48807_U",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 689,
+        "model": "48807_W",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 880,
+        "model": "44097_001",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 926,
+        "model": "69111_B",
+        "split": "excluded",
+        "category": "Accessories",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 927,
+        "model": "69111_C",
+        "split": "excluded",
+        "category": "Accessories",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 928,
+        "model": "69111_D",
+        "split": "excluded",
+        "category": "Accessories",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 999,
+        "model": "44097_003",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 1030,
+        "model": "69111_A",
+        "split": "excluded",
+        "category": "Accessories",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1031,
+        "model": "69111_F",
+        "split": "excluded",
+        "category": "Accessories",
+        "views": [
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1032,
+        "model": "69152_A",
+        "split": "excluded",
+        "category": "Accessories",
+        "views": [
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1256,
+        "model": "44097_006",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 1257,
+        "model": "44097_M",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1346,
+        "model": "44097_012",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side",
+          "det"
+        ]
+      },
+      {
+        "model_id": 1475,
+        "model": "44097_K",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1476,
+        "model": "44097_L",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1478,
+        "model": "44097_O",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1811,
+        "model": "39976.BC",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1812,
+        "model": "39976.Q",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1819,
+        "model": "40569_Y",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1820,
+        "model": "40569_Z",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1847,
+        "model": "43666.A",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1970,
+        "model": "48807_A",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 1971,
+        "model": "48807_B",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2462,
+        "model": "38170.GB",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2463,
+        "model": "38172.CS",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2464,
+        "model": "38172.CT",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2465,
+        "model": "38172.CX",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2466,
+        "model": "38172.CY",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2467,
+        "model": "38172.DA",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2468,
+        "model": "38172.DB",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2472,
+        "model": "39270.FQ",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2473,
+        "model": "39272.FG",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2474,
+        "model": "39272.FI",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2475,
+        "model": "39272.FJ",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2476,
+        "model": "39272.FV",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2477,
+        "model": "39272.FY",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2478,
+        "model": "39289.DJ",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2479,
+        "model": "39289.DN",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2480,
+        "model": "39289.DQ",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2483,
+        "model": "39976.AE",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2484,
+        "model": "39976.AJ",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2485,
+        "model": "39976.AW",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2486,
+        "model": "39976.AX",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2487,
+        "model": "39976.AY",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2489,
+        "model": "40569.W",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2490,
+        "model": "40569.X",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2582,
+        "model": "45360.E",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2630,
+        "model": "46947.B",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2631,
+        "model": "46947.C",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2632,
+        "model": "46947.D",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2677,
+        "model": "47400.A",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2678,
+        "model": "47400.B",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2679,
+        "model": "47422.B",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2680,
+        "model": "47422.C",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2747,
+        "model": "47927.B",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2790,
+        "model": "48119.A",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2791,
+        "model": "48120.A",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2792,
+        "model": "48121.A",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2793,
+        "model": "48121.B",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2794,
+        "model": "48121.C",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2816,
+        "model": "48405.A",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2817,
+        "model": "48405.B",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2818,
+        "model": "48405.C",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "side"
+        ]
+      },
+      {
+        "model_id": 2926,
+        "model": "44097_W",
+        "split": "excluded",
+        "category": "Girls",
+        "views": [
+          "main",
+          "pers",
+          "side"
+        ]
+      }
+    ],
+    "unembedded": [],
+    "holdout": {
+      "pinned": 264,
+      "held_out": 264,
+      "preserved": true,
+      "missing_from_holdout": [],
+      "unexpected_holdout": []
+    },
+    "validation": {
+      "pinned": 238,
+      "still_train": 238,
+      "preserved": true,
+      "overlap_holdout": [],
+      "missing_from_catalog": [],
+      "moved_off_train": []
+    },
+    "actions": {
+      "embeddings": "unchanged",
+      "index": "unchanged",
+      "reason": "stored embeddings match the active index"
+    }
+  },
+  "catalog_summary": {
+    "models": 2728,
+    "embedding_model": "google/siglip-base-patch16-224",
+    "holdout_fraction": 0.1,
+    "holdout_rule": "Persisted model ids stay held out across catalog updates. A new split is chosen only when requested: newest footwear model ids that already have a SigLIP view, leaving at least two training models in each category. All views of a model stay in one split. Girls, Accessories, unmapped labels, and models with no embeddings are not used to train or to hold out. Existing embedding rows are not rewritten.",
+    "minimum_train_models": 2,
+    "categories_under_two_training_models": {},
+    "by_raw_sub_category": {
+      "Ballerinas": 1468,
+      "Loafers": 299,
+      "Heels": 288,
+      "Shoes": 224,
+      "Sandals": 139,
+      "Boots": 118,
+      "Mules": 87,
+      "Girls": 74,
+      "Classics": 17,
+      "Accessories": 9,
+      "New Arrivals": 2,
+      "heels": 1,
+      "loafers": 1,
+      "New Collection": 1
+    },
+    "by_mapped_category": {
+      "Ballerinas": 1488,
+      "Loafers": 387,
+      "Heels": 289,
+      "Shoes": 224,
+      "Sandals": 139,
+      "Boots": 118,
+      "Girls": 74,
+      "Accessories": 9
+    },
+    "unmapped": {},
+    "splits": {
+      "train": 2381,
+      "excluded": 83,
+      "held_out": 264
+    },
+    "views_embedded": {
+      "main": 2725,
+      "pers": 1718,
+      "side": 2727,
+      "det": 729
+    },
+    "missing_views_by_category": {
+      "main": {
+        "Accessories": 2,
+        "Ballerinas": 1
+      },
+      "pers": {
+        "Ballerinas": 496,
+        "Loafers": 201,
+        "Shoes": 93,
+        "Heels": 84,
+        "Boots": 50,
+        "Girls": 49,
+        "Sandals": 37
+      },
+      "side": {
+        "Boots": 1
+      },
+      "det": {
+        "Ballerinas": 1039,
+        "Loafers": 320,
+        "Heels": 208,
+        "Shoes": 173,
+        "Sandals": 95,
+        "Boots": 88,
+        "Girls": 67,
+        "Accessories": 9
+      }
+    },
+    "models_missing_main": [
+      {
+        "model_id": 1031,
+        "model": "69111_F",
+        "sub_category": "Accessories"
+      },
+      {
+        "model_id": 1032,
+        "model": "69152_A",
+        "sub_category": "Accessories"
+      },
+      {
+        "model_id": 2178,
+        "model": "38165_JV",
+        "sub_category": "Ballerinas"
+      }
+    ],
+    "models_missing_side": [
+      {
+        "model_id": 2378,
+        "model": "49173_B",
+        "sub_category": "Boots"
+      }
+    ],
+    "toe_shape": "present",
+    "siglip": "frozen",
+    "holdout_source": "metric_holdout_ids.json"
+  },
+  "manifest_path": "C:\\Users\\LENOVO\\node-projects\\pretty-ballerinas\\pretty-reco-ml\\local\\outputs\\recognition_eval\\manifests\\20261218T225523Z-36e5eeea8cc1c3cd\\manifest.jsonl"
+}
