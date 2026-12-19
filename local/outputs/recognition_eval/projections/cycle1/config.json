@@ -1,0 +1,16 @@
+{
+  "seed": 27,
+  "input_dim": 768,
+  "output_dim": 128,
+  "margin": 0.2,
+  "learning_rate": 0.001,
+  "batch_size": 128,
+  "max_epochs": 40,
+  "patience": 6,
+  "min_epochs": 8,
+  "hard_weight": 0.6,
+  "moderate_weight": 0.3,
+  "random_weight": 0.1,
+  "optimizer": "Adam",
+  "bias": true
+}
