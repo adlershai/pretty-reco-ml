@@ -1,0 +1,1419 @@
+{
+  "cycle": 1,
+  "embedding_model": "google/siglip-base-patch16-224",
+  "preprocessing": "embeddings.match_image",
+  "crop_selection": "SigLIP catalog score, identical across configurations",
+  "gallery": {
+    "images": 7899,
+    "models": 2728,
+    "views": [
+      "det",
+      "main",
+      "pers",
+      "side"
+    ],
+    "onfeet_indexed": false,
+    "excluded_training_models_in_gallery": 156,
+    "excluded_training_scoring": "Girls and Accessories stay in the gallery and receive the same per-view SigLIP, category, and toe scores. They were not used to train the projections."
+  },
+  "projections": {
+    "sub_category": {
+      "path": "C:\\Users\\LENOVO\\node-projects\\pretty-ballerinas\\pretty-reco-ml\\local\\outputs\\recognition_eval\\projections\\cycle1\\sub_category_cycle1.pt",
+      "sha256": "231A5B0D2C39336D5B56B0C1D34EA4AE88AE08C538CFC9900E7382F35318EF53"
+    },
+    "toe_shape": {
+      "path": "C:\\Users\\LENOVO\\node-projects\\pretty-ballerinas\\pretty-reco-ml\\local\\outputs\\recognition_eval\\projections\\cycle1\\toe_shape_cycle1.pt",
+      "sha256": "8956F9E21697320834443F4D41A1DBB657D8DC529FFCD7B8E3B05812715E3F85"
+    },
+    "config": "C:\\Users\\LENOVO\\node-projects\\pretty-ballerinas\\pretty-reco-ml\\local\\outputs\\recognition_eval\\projections\\cycle1\\config.json"
+  },
+  "queries": 157,
+  "runtime_seconds": 66.653,
+  "baseline_equivalence_mismatches": [],
+  "configurations": {
+    "A": {
+      "weights": {
+        "visual": 1.0,
+        "category": 0.0,
+        "toe": 0.0
+      },
+      "metrics": {
+        "queries": 157,
+        "scored": 157,
+        "out_of_catalog": 0,
+        "not_run": 0,
+        "coverage": 1.0,
+        "primary_metric": "recall@10",
+        "recall@1": 0.43312101910828027,
+        "recall@5": 0.5923566878980892,
+        "recall@10": 0.7197452229299363,
+        "mrr": 0.5218530435391919,
+        "category_mismatch_rate": 0.09554140127388536,
+        "toe_shape_mismatch_rate": 0.17834394904458598,
+        "verifier": {
+          "ran": 0,
+          "accuracy": null,
+          "abstention": null,
+          "false_acceptance": null
+        }
+      },
+      "by_category": {
+        "Ballerinas": {
+          "queries": 99,
+          "scored": 99,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.31313131313131315,
+          "recall@5": 0.48484848484848486,
+          "recall@10": 0.6565656565656566,
+          "mrr": 0.4070614855272973,
+          "category_mismatch_rate": 0.0707070707070707,
+          "toe_shape_mismatch_rate": 0.25252525252525254,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "Boots": {
+          "queries": 11,
+          "scored": 11,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.7272727272727273,
+          "recall@5": 0.8181818181818182,
+          "recall@10": 0.8181818181818182,
+          "mrr": 0.7723337268791816,
+          "category_mismatch_rate": 0.0,
+          "toe_shape_mismatch_rate": 0.0,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "Heels": {
+          "queries": 3,
+          "scored": 3,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.3333333333333333,
+          "mrr": 0.09294871794871795,
+          "category_mismatch_rate": 1.0,
+          "toe_shape_mismatch_rate": 0.6666666666666666,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "Loafers": {
+          "queries": 25,
+          "scored": 25,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.56,
+          "recall@5": 0.72,
+          "recall@10": 0.8,
+          "mrr": 0.6531164741691058,
+          "category_mismatch_rate": 0.16,
+          "toe_shape_mismatch_rate": 0.0,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "Sandals": {
+          "queries": 1,
+          "scored": 1,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.029411764705882353,
+          "category_mismatch_rate": 0.0,
+          "toe_shape_mismatch_rate": 0.0,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "Shoes": {
+          "queries": 18,
+          "scored": 18,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.8333333333333334,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.9166666666666666,
+          "category_mismatch_rate": 0.05555555555555555,
+          "toe_shape_mismatch_rate": 0.05555555555555555,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        }
+      },
+      "by_toe": {
+        "pointed": {
+          "queries": 63,
+          "scored": 63,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.4126984126984127,
+          "recall@5": 0.6031746031746031,
+          "recall@10": 0.746031746031746,
+          "mrr": 0.5029795790046648,
+          "category_mismatch_rate": 0.15873015873015872,
+          "toe_shape_mismatch_rate": 0.031746031746031744,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "round": {
+          "queries": 81,
+          "scored": 81,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.4444444444444444,
+          "recall@5": 0.5679012345679012,
+          "recall@10": 0.7037037037037037,
+          "mrr": 0.5346928932676667,
+          "category_mismatch_rate": 0.06172839506172839,
+          "toe_shape_mismatch_rate": 0.2716049382716049,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "square": {
+          "queries": 13,
+          "scored": 13,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.46153846153846156,
+          "recall@5": 0.6923076923076923,
+          "recall@10": 0.6923076923076923,
+          "mrr": 0.5333146156675569,
+          "category_mismatch_rate": 0.0,
+          "toe_shape_mismatch_rate": 0.3076923076923077,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        }
+      }
+    },
+    "B": {
+      "weights": {
+        "visual": 0.85,
+        "category": 0.15,
+        "toe": 0.0
+      },
+      "metrics": {
+        "queries": 157,
+        "scored": 157,
+        "out_of_catalog": 0,
+        "not_run": 0,
+        "coverage": 1.0,
+        "primary_metric": "recall@10",
+        "recall@1": 0.4968152866242038,
+        "recall@5": 0.6942675159235668,
+        "recall@10": 0.7898089171974523,
+        "mrr": 0.5902561889843748,
+        "category_mismatch_rate": 0.05732484076433121,
+        "toe_shape_mismatch_rate": 0.12101910828025478,
+        "verifier": {
+          "ran": 0,
+          "accuracy": null,
+          "abstention": null,
+          "false_acceptance": null
+        }
+      },
+      "by_category": {
+        "Ballerinas": {
+          "queries": 99,
+          "scored": 99,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.36363636363636365,
+          "recall@5": 0.5959595959595959,
+          "recall@10": 0.6868686868686869,
+          "mrr": 0.47223149132568515,
+          "category_mismatch_rate": 0.050505050505050504,
+          "toe_shape_mismatch_rate": 0.1717171717171717,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "Boots": {
+          "queries": 11,
+          "scored": 11,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.7272727272727273,
+          "recall@5": 0.8181818181818182,
+          "recall@10": 0.9090909090909091,
+          "mrr": 0.7683566433566433,
+          "category_mismatch_rate": 0.0,
+          "toe_shape_mismatch_rate": 0.0,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "Heels": {
+          "queries": 3,
+          "scored": 3,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "mrr": 0.1369047619047619,
+          "category_mismatch_rate": 1.0,
+          "toe_shape_mismatch_rate": 0.6666666666666666,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "Loafers": {
+          "queries": 25,
+          "scored": 25,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.72,
+          "recall@5": 0.92,
+          "recall@10": 1.0,
+          "mrr": 0.8006666666666666,
+          "category_mismatch_rate": 0.04,
+          "toe_shape_mismatch_rate": 0.0,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "Sandals": {
+          "queries": 1,
+          "scored": 1,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.04,
+          "category_mismatch_rate": 0.0,
+          "toe_shape_mismatch_rate": 0.0,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "Shoes": {
+          "queries": 18,
+          "scored": 18,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.8888888888888888,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.9444444444444444,
+          "category_mismatch_rate": 0.0,
+          "toe_shape_mismatch_rate": 0.0,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        }
+      },
+      "by_toe": {
+        "pointed": {
+          "queries": 63,
+          "scored": 63,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.49206349206349204,
+          "recall@5": 0.7777777777777778,
+          "recall@10": 0.873015873015873,
+          "mrr": 0.6086145243034073,
+          "category_mismatch_rate": 0.09523809523809523,
+          "toe_shape_mismatch_rate": 0.031746031746031744,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "round": {
+          "queries": 81,
+          "scored": 81,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.5061728395061729,
+          "recall@5": 0.6172839506172839,
+          "recall@10": 0.7283950617283951,
+          "mrr": 0.5741436395752132,
+          "category_mismatch_rate": 0.037037037037037035,
+          "toe_shape_mismatch_rate": 0.1728395061728395,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "square": {
+          "queries": 13,
+          "scored": 13,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.46153846153846156,
+          "recall@5": 0.7692307692307693,
+          "recall@10": 0.7692307692307693,
+          "mrr": 0.6016824487569168,
+          "category_mismatch_rate": 0.0,
+          "toe_shape_mismatch_rate": 0.23076923076923078,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        }
+      },
+      "paired_vs_a": {
+        "paired": 157,
+        "gains": [
+          {
+            "query_id": "onfeet:2497",
+            "model": "40724_AC",
+            "category": "Ballerinas",
+            "toe_shape": "square",
+            "rank_a": 11,
+            "rank_b": 2
+          },
+          {
+            "query_id": "onfeet:2500",
+            "model": "40977.G",
+            "category": "Ballerinas",
+            "toe_shape": "round",
+            "rank_a": 15,
+            "rank_b": 8
+          },
+          {
+            "query_id": "onfeet:2518",
+            "model": "42770.R",
+            "category": "Ballerinas",
+            "toe_shape": "pointed",
+            "rank_a": 15,
+            "rank_b": 4
+          },
+          {
+            "query_id": "onfeet:2520",
+            "model": "42770.T",
+            "category": "Ballerinas",
+            "toe_shape": "pointed",
+            "rank_a": 11,
+            "rank_b": 3
+          },
+          {
+            "query_id": "onfeet:2524",
+            "model": "43282.BX",
+            "category": "Loafers",
+            "toe_shape": "pointed",
+            "rank_a": 36,
+            "rank_b": 6
+          },
+          {
+            "query_id": "onfeet:2525",
+            "model": "43282_CG",
+            "category": "Loafers",
+            "toe_shape": "pointed",
+            "rank_a": 14,
+            "rank_b": 10
+          },
+          {
+            "query_id": "onfeet:2535",
+            "model": "43373.E",
+            "category": "Heels",
+            "toe_shape": "round",
+            "rank_a": 13,
+            "rank_b": 8
+          },
+          {
+            "query_id": "onfeet:2536",
+            "model": "43373.F",
+            "category": "Heels",
+            "toe_shape": "round",
+            "rank_a": 13,
+            "rank_b": 7
+          },
+          {
+            "query_id": "onfeet:2583",
+            "model": "45470.C",
+            "category": "Ballerinas",
+            "toe_shape": "round",
+            "rank_a": 11,
+            "rank_b": 4
+          },
+          {
+            "query_id": "onfeet:2607",
+            "model": "46454.V",
+            "category": "Ballerinas",
+            "toe_shape": "pointed",
+            "rank_a": 27,
+            "rank_b": 10
+          },
+          {
+            "query_id": "onfeet:2644",
+            "model": "47004.W",
+            "category": "Loafers",
+            "toe_shape": "pointed",
+            "rank_a": 19,
+            "rank_b": 3
+          },
+          {
+            "query_id": "onfeet:2646",
+            "model": "47004.Y",
+            "category": "Loafers",
+            "toe_shape": "pointed",
+            "rank_a": 39,
+            "rank_b": 3
+          },
+          {
+            "query_id": "onfeet:2648",
+            "model": "47009.I",
+            "category": "Loafers",
+            "toe_shape": "pointed",
+            "rank_a": 11,
+            "rank_b": 3
+          },
+          {
+            "query_id": "onfeet:2669",
+            "model": "47367.J",
+            "category": "Ballerinas",
+            "toe_shape": "round",
+            "rank_a": 25,
+            "rank_b": 8
+          },
+          {
+            "query_id": "onfeet:2691",
+            "model": "47470.A",
+            "category": "Boots",
+            "toe_shape": "pointed",
+            "rank_a": 11,
+            "rank_b": 8
+          }
+        ],
+        "losses": [
+          {
+            "query_id": "onfeet:2461",
+            "model": "38165.ZZ",
+            "category": "Ballerinas",
+            "toe_shape": "round",
+            "rank_a": 8,
+            "rank_b": 14
+          },
+          {
+            "query_id": "onfeet:2470",
+            "model": "38187.FL",
+            "category": "Ballerinas",
+            "toe_shape": "round",
+            "rank_a": 9,
+            "rank_b": 11
+          },
+          {
+            "query_id": "onfeet:2532",
+            "model": "43357.AL",
+            "category": "Ballerinas",
+            "toe_shape": "pointed",
+            "rank_a": 5,
+            "rank_b": 11
+          },
+          {
+            "query_id": "onfeet:2619",
+            "model": "46557.J",
+            "category": "Ballerinas",
+            "toe_shape": "round",
+            "rank_a": 6,
+            "rank_b": 32
+          }
+        ],
+        "gain_count": 15,
+        "loss_count": 4,
+        "unchanged_hit": 109,
+        "unchanged_miss": 29,
+        "net_recall@10": 11
+      }
+    },
+    "C": {
+      "weights": {
+        "visual": 0.85,
+        "category": 0.0,
+        "toe": 0.15
+      },
+      "metrics": {
+        "queries": 157,
+        "scored": 157,
+        "out_of_catalog": 0,
+        "not_run": 0,
+        "coverage": 1.0,
+        "primary_metric": "recall@10",
+        "recall@1": 0.4585987261146497,
+        "recall@5": 0.6815286624203821,
+        "recall@10": 0.821656050955414,
+        "mrr": 0.5671796356215558,
+        "category_mismatch_rate": 0.10828025477707007,
+        "toe_shape_mismatch_rate": 0.05732484076433121,
+        "verifier": {
+          "ran": 0,
+          "accuracy": null,
+          "abstention": null,
+          "false_acceptance": null
+        }
+      },
+      "by_category": {
+        "Ballerinas": {
+          "queries": 99,
+          "scored": 99,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.3838383838383838,
+          "recall@5": 0.6060606060606061,
+          "recall@10": 0.7777777777777778,
+          "mrr": 0.4897015771055181,
+          "category_mismatch_rate": 0.08080808080808081,
+          "toe_shape_mismatch_rate": 0.050505050505050504,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "Boots": {
+          "queries": 11,
+          "scored": 11,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.6363636363636364,
+          "recall@5": 0.8181818181818182,
+          "recall@10": 1.0,
+          "mrr": 0.7554112554112553,
+          "category_mismatch_rate": 0.0,
+          "toe_shape_mismatch_rate": 0.0,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "Heels": {
+          "queries": 3,
+          "scored": 3,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.0,
+          "recall@5": 0.6666666666666666,
+          "recall@10": 1.0,
+          "mrr": 0.20555555555555557,
+          "category_mismatch_rate": 0.6666666666666666,
+          "toe_shape_mismatch_rate": 0.0,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "Loafers": {
+          "queries": 25,
+          "scored": 25,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.44,
+          "recall@5": 0.72,
+          "recall@10": 0.8,
+          "mrr": 0.5838831168831169,
+          "category_mismatch_rate": 0.28,
+          "toe_shape_mismatch_rate": 0.12,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "Sandals": {
+          "queries": 1,
+          "scored": 1,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.043478260869565216,
+          "category_mismatch_rate": 0.0,
+          "toe_shape_mismatch_rate": 1.0,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "Shoes": {
+          "queries": 18,
+          "scored": 18,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.8888888888888888,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.9444444444444444,
+          "category_mismatch_rate": 0.0,
+          "toe_shape_mismatch_rate": 0.0,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        }
+      },
+      "by_toe": {
+        "pointed": {
+          "queries": 63,
+          "scored": 63,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.36507936507936506,
+          "recall@5": 0.6349206349206349,
+          "recall@10": 0.7936507936507936,
+          "mrr": 0.49195961040507674,
+          "category_mismatch_rate": 0.19047619047619047,
+          "toe_shape_mismatch_rate": 0.06349206349206349,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "round": {
+          "queries": 81,
+          "scored": 81,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.5061728395061729,
+          "recall@5": 0.7160493827160493,
+          "recall@10": 0.8395061728395061,
+          "mrr": 0.6092026420213713,
+          "category_mismatch_rate": 0.06172839506172839,
+          "toe_shape_mismatch_rate": 0.06172839506172839,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "square": {
+          "queries": 13,
+          "scored": 13,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.6153846153846154,
+          "recall@5": 0.6923076923076923,
+          "recall@10": 0.8461538461538461,
+          "mrr": 0.6698717948717948,
+          "category_mismatch_rate": 0.0,
+          "toe_shape_mismatch_rate": 0.0,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        }
+      },
+      "paired_vs_a": {
+        "paired": 157,
+        "gains": [
+          {
+            "query_id": "onfeet:2443",
+            "model": "37190.AXQ",
+            "category": "Ballerinas",
+            "toe_shape": "round",
+            "rank_a": 12,
+            "rank_b": 4
+          },
+          {
+            "query_id": "onfeet:2450",
+            "model": "37196.K",
+            "category": "Ballerinas",
+            "toe_shape": "square",
+            "rank_a": 27,
+            "rank_b": 8
+          },
+          {
+            "query_id": "onfeet:2455",
+            "model": "37725.CI",
+            "category": "Ballerinas",
+            "toe_shape": "round",
+            "rank_a": 11,
+            "rank_b": 7
+          },
+          {
+            "query_id": "onfeet:2456",
+            "model": "38165.EU",
+            "category": "Ballerinas",
+            "toe_shape": "round",
+            "rank_a": 15,
+            "rank_b": 7
+          },
+          {
+            "query_id": "onfeet:2457",
+            "model": "38165.GX",
+            "category": "Ballerinas",
+            "toe_shape": "round",
+            "rank_a": 37,
+            "rank_b": 8
+          },
+          {
+            "query_id": "onfeet:2497",
+            "model": "40724_AC",
+            "category": "Ballerinas",
+            "toe_shape": "square",
+            "rank_a": 11,
+            "rank_b": 1
+          },
+          {
+            "query_id": "onfeet:2518",
+            "model": "42770.R",
+            "category": "Ballerinas",
+            "toe_shape": "pointed",
+            "rank_a": 15,
+            "rank_b": 8
+          },
+          {
+            "query_id": "onfeet:2520",
+            "model": "42770.T",
+            "category": "Ballerinas",
+            "toe_shape": "pointed",
+            "rank_a": 11,
+            "rank_b": 10
+          },
+          {
+            "query_id": "onfeet:2535",
+            "model": "43373.E",
+            "category": "Heels",
+            "toe_shape": "round",
+            "rank_a": 13,
+            "rank_b": 6
+          },
+          {
+            "query_id": "onfeet:2536",
+            "model": "43373.F",
+            "category": "Heels",
+            "toe_shape": "round",
+            "rank_a": 13,
+            "rank_b": 5
+          },
+          {
+            "query_id": "onfeet:2547",
+            "model": "44227.Y",
+            "category": "Ballerinas",
+            "toe_shape": "round",
+            "rank_a": 21,
+            "rank_b": 1
+          },
+          {
+            "query_id": "onfeet:2578",
+            "model": "45029.P",
+            "category": "Ballerinas",
+            "toe_shape": "round",
+            "rank_a": 38,
+            "rank_b": 7
+          },
+          {
+            "query_id": "onfeet:2583",
+            "model": "45470.C",
+            "category": "Ballerinas",
+            "toe_shape": "round",
+            "rank_a": 11,
+            "rank_b": 5
+          },
+          {
+            "query_id": "onfeet:2587",
+            "model": "45763.A",
+            "category": "Boots",
+            "toe_shape": "round",
+            "rank_a": 14,
+            "rank_b": 7
+          },
+          {
+            "query_id": "onfeet:2664",
+            "model": "47367.B",
+            "category": "Ballerinas",
+            "toe_shape": "round",
+            "rank_a": 22,
+            "rank_b": 6
+          },
+          {
+            "query_id": "onfeet:2669",
+            "model": "47367.J",
+            "category": "Ballerinas",
+            "toe_shape": "round",
+            "rank_a": 25,
+            "rank_b": 7
+          },
+          {
+            "query_id": "onfeet:2691",
+            "model": "47470.A",
+            "category": "Boots",
+            "toe_shape": "pointed",
+            "rank_a": 11,
+            "rank_b": 6
+          }
+        ],
+        "losses": [
+          {
+            "query_id": "onfeet:2687",
+            "model": "47439.A",
+            "category": "Ballerinas",
+            "toe_shape": "round",
+            "rank_a": 8,
+            "rank_b": 11
+          }
+        ],
+        "gain_count": 17,
+        "loss_count": 1,
+        "unchanged_hit": 112,
+        "unchanged_miss": 27,
+        "net_recall@10": 16
+      }
+    },
+    "D": {
+      "weights": {
+        "visual": 0.7,
+        "category": 0.15,
+        "toe": 0.15
+      },
+      "metrics": {
+        "queries": 157,
+        "scored": 157,
+        "out_of_catalog": 0,
+        "not_run": 0,
+        "coverage": 1.0,
+        "primary_metric": "recall@10",
+        "recall@1": 0.4968152866242038,
+        "recall@5": 0.7643312101910829,
+        "recall@10": 0.8726114649681529,
+        "mrr": 0.6244796971863316,
+        "category_mismatch_rate": 0.07006369426751592,
+        "toe_shape_mismatch_rate": 0.07006369426751592,
+        "verifier": {
+          "ran": 0,
+          "accuracy": null,
+          "abstention": null,
+          "false_acceptance": null
+        }
+      },
+      "by_category": {
+        "Ballerinas": {
+          "queries": 99,
+          "scored": 99,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.3939393939393939,
+          "recall@5": 0.6666666666666666,
+          "recall@10": 0.8080808080808081,
+          "mrr": 0.5298025789434032,
+          "category_mismatch_rate": 0.050505050505050504,
+          "toe_shape_mismatch_rate": 0.06060606060606061,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "Boots": {
+          "queries": 11,
+          "scored": 11,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.6363636363636364,
+          "recall@5": 0.9090909090909091,
+          "recall@10": 1.0,
+          "mrr": 0.762987012987013,
+          "category_mismatch_rate": 0.0,
+          "toe_shape_mismatch_rate": 0.0,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "Heels": {
+          "queries": 3,
+          "scored": 3,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.3611111111111111,
+          "category_mismatch_rate": 1.0,
+          "toe_shape_mismatch_rate": 0.3333333333333333,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "Loafers": {
+          "queries": 25,
+          "scored": 25,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.64,
+          "recall@5": 0.92,
+          "recall@10": 1.0,
+          "mrr": 0.7624444444444444,
+          "category_mismatch_rate": 0.12,
+          "toe_shape_mismatch_rate": 0.12,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "Sandals": {
+          "queries": 1,
+          "scored": 1,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.05555555555555555,
+          "category_mismatch_rate": 0.0,
+          "toe_shape_mismatch_rate": 1.0,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "Shoes": {
+          "queries": 18,
+          "scored": 18,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.8888888888888888,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.9444444444444444,
+          "category_mismatch_rate": 0.0,
+          "toe_shape_mismatch_rate": 0.0,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        }
+      },
+      "by_toe": {
+        "pointed": {
+          "queries": 63,
+          "scored": 63,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.49206349206349204,
+          "recall@5": 0.7777777777777778,
+          "recall@10": 0.8888888888888888,
+          "mrr": 0.6237726626299259,
+          "category_mismatch_rate": 0.12698412698412698,
+          "toe_shape_mismatch_rate": 0.06349206349206349,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "round": {
+          "queries": 81,
+          "scored": 81,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.4691358024691358,
+          "recall@5": 0.7654320987654321,
+          "recall@10": 0.8641975308641975,
+          "mrr": 0.6092773832827415,
+          "category_mismatch_rate": 0.037037037037037035,
+          "toe_shape_mismatch_rate": 0.08641975308641975,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "square": {
+          "queries": 13,
+          "scored": 13,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.6923076923076923,
+          "recall@5": 0.6923076923076923,
+          "recall@10": 0.8461538461538461,
+          "mrr": 0.7226282051282051,
+          "category_mismatch_rate": 0.0,
+          "toe_shape_mismatch_rate": 0.0,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        }
+      },
+      "paired_vs_a": {
+        "paired": 157,
+        "gains": [
+          {
+            "query_id": "onfeet:2438",
+            "model": "37190.AWC",
+            "category": "Ballerinas",
+            "toe_shape": "round",
+            "rank_a": 30,
+            "rank_b": 8
+          },
+          {
+            "query_id": "onfeet:2439",
+            "model": "37190.AXG",
+            "category": "Ballerinas",
+            "toe_shape": "round",
+            "rank_a": 79,
+            "rank_b": 8
+          },
+          {
+            "query_id": "onfeet:2443",
+            "model": "37190.AXQ",
+            "category": "Ballerinas",
+            "toe_shape": "round",
+            "rank_a": 12,
+            "rank_b": 5
+          },
+          {
+            "query_id": "onfeet:2450",
+            "model": "37196.K",
+            "category": "Ballerinas",
+            "toe_shape": "square",
+            "rank_a": 27,
+            "rank_b": 6
+          },
+          {
+            "query_id": "onfeet:2455",
+            "model": "37725.CI",
+            "category": "Ballerinas",
+            "toe_shape": "round",
+            "rank_a": 11,
+            "rank_b": 10
+          },
+          {
+            "query_id": "onfeet:2456",
+            "model": "38165.EU",
+            "category": "Ballerinas",
+            "toe_shape": "round",
+            "rank_a": 15,
+            "rank_b": 10
+          },
+          {
+            "query_id": "onfeet:2457",
+            "model": "38165.GX",
+            "category": "Ballerinas",
+            "toe_shape": "round",
+            "rank_a": 37,
+            "rank_b": 9
+          },
+          {
+            "query_id": "onfeet:2497",
+            "model": "40724_AC",
+            "category": "Ballerinas",
+            "toe_shape": "square",
+            "rank_a": 11,
+            "rank_b": 1
+          },
+          {
+            "query_id": "onfeet:2518",
+            "model": "42770.R",
+            "category": "Ballerinas",
+            "toe_shape": "pointed",
+            "rank_a": 15,
+            "rank_b": 3
+          },
+          {
+            "query_id": "onfeet:2520",
+            "model": "42770.T",
+            "category": "Ballerinas",
+            "toe_shape": "pointed",
+            "rank_a": 11,
+            "rank_b": 2
+          },
+          {
+            "query_id": "onfeet:2524",
+            "model": "43282.BX",
+            "category": "Loafers",
+            "toe_shape": "pointed",
+            "rank_a": 36,
+            "rank_b": 6
+          },
+          {
+            "query_id": "onfeet:2525",
+            "model": "43282_CG",
+            "category": "Loafers",
+            "toe_shape": "pointed",
+            "rank_a": 14,
+            "rank_b": 9
+          },
+          {
+            "query_id": "onfeet:2535",
+            "model": "43373.E",
+            "category": "Heels",
+            "toe_shape": "round",
+            "rank_a": 13,
+            "rank_b": 4
+          },
+          {
+            "query_id": "onfeet:2536",
+            "model": "43373.F",
+            "category": "Heels",
+            "toe_shape": "round",
+            "rank_a": 13,
+            "rank_b": 2
+          },
+          {
+            "query_id": "onfeet:2547",
+            "model": "44227.Y",
+            "category": "Ballerinas",
+            "toe_shape": "round",
+            "rank_a": 21,
+            "rank_b": 2
+          },
+          {
+            "query_id": "onfeet:2578",
+            "model": "45029.P",
+            "category": "Ballerinas",
+            "toe_shape": "round",
+            "rank_a": 38,
+            "rank_b": 6
+          },
+          {
+            "query_id": "onfeet:2583",
+            "model": "45470.C",
+            "category": "Ballerinas",
+            "toe_shape": "round",
+            "rank_a": 11,
+            "rank_b": 3
+          },
+          {
+            "query_id": "onfeet:2587",
+            "model": "45763.A",
+            "category": "Boots",
+            "toe_shape": "round",
+            "rank_a": 14,
+            "rank_b": 7
+          },
+          {
+            "query_id": "onfeet:2607",
+            "model": "46454.V",
+            "category": "Ballerinas",
+            "toe_shape": "pointed",
+            "rank_a": 27,
+            "rank_b": 4
+          },
+          {
+            "query_id": "onfeet:2644",
+            "model": "47004.W",
+            "category": "Loafers",
+            "toe_shape": "pointed",
+            "rank_a": 19,
+            "rank_b": 3
+          },
+          {
+            "query_id": "onfeet:2646",
+            "model": "47004.Y",
+            "category": "Loafers",
+            "toe_shape": "pointed",
+            "rank_a": 39,
+            "rank_b": 2
+          },
+          {
+            "query_id": "onfeet:2648",
+            "model": "47009.I",
+            "category": "Loafers",
+            "toe_shape": "pointed",
+            "rank_a": 11,
+            "rank_b": 2
+          },
+          {
+            "query_id": "onfeet:2664",
+            "model": "47367.B",
+            "category": "Ballerinas",
+            "toe_shape": "round",
+            "rank_a": 22,
+            "rank_b": 2
+          },
+          {
+            "query_id": "onfeet:2669",
+            "model": "47367.J",
+            "category": "Ballerinas",
+            "toe_shape": "round",
+            "rank_a": 25,
+            "rank_b": 4
+          },
+          {
+            "query_id": "onfeet:2691",
+            "model": "47470.A",
+            "category": "Boots",
+            "toe_shape": "pointed",
+            "rank_a": 11,
+            "rank_b": 4
+          }
+        ],
+        "losses": [
+          {
+            "query_id": "onfeet:2619",
+            "model": "46557.J",
+            "category": "Ballerinas",
+            "toe_shape": "round",
+            "rank_a": 6,
+            "rank_b": 19
+          }
+        ],
+        "gain_count": 25,
+        "loss_count": 1,
+        "unchanged_hit": 112,
+        "unchanged_miss": 19,
+        "net_recall@10": 24
+      }
+    }
+  }
+}

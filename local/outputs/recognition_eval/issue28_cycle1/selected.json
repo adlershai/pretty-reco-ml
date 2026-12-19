@@ -1,0 +1,13 @@
+{
+  "cycle": 1,
+  "selected": "D",
+  "weights": {
+    "visual": 0.7,
+    "category": 0.15,
+    "toe": 0.15
+  },
+  "reason": "D improved validation on-feet Recall@10 from 0.720 to 0.873, with 25 gains and 1 loss versus A.",
+  "frozen_before_final_evaluation": true,
+  "holdout_scored": false,
+  "historical_scored": false
+}

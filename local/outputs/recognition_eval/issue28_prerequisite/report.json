@@ -1,0 +1,81 @@
+{
+  "issue": 28,
+  "prerequisite": "independent validation identity queries",
+  "result": "insufficient",
+  "stopped_before_weight_selection": true,
+  "manifest": "fbe934091c1d20e1",
+  "dataset_manifest": "bc8d412872f6fe3f",
+  "pinned_validation_ids": 238,
+  "pinned_holdout_ids": 264,
+  "eligible_validation_models": 237,
+  "reserved_validation_excluded": [
+    {
+      "model_id": 2598,
+      "model": "46407.B",
+      "category": "Girls",
+      "split": "excluded"
+    }
+  ],
+  "validation_holdout_overlap": [],
+  "validation_ground_truth": {
+    "missing_from_manifest": 0,
+    "missing_views": 0,
+    "missing_category": 0,
+    "missing_toe_shape": 0,
+    "categories": {
+      "Ballerinas": 140,
+      "Loafers": 55,
+      "Shoes": 19,
+      "Boots": 11,
+      "Heels": 11,
+      "Sandals": 1
+    },
+    "toe_shapes": {
+      "pointed": 115,
+      "round": 107,
+      "square": 15
+    },
+    "views": {
+      "main,side": 237
+    }
+  },
+  "identity_queries": {
+    "scored_in_four_view_baseline": 322,
+    "historical": 19,
+    "screenshot": 303,
+    "on_validation": 0,
+    "historical_on_validation": 0,
+    "screenshot_on_validation": 0,
+    "by_current_split": {
+      "historical_train": 14,
+      "historical_held_out": 5,
+      "screenshot_train": 201,
+      "screenshot_held_out": 75,
+      "screenshot_excluded": 27
+    }
+  },
+  "validation_screenshot_rows": {
+    "rows": 238,
+    "counts_as_identity": 0,
+    "unavailable_reason": "no_shop_page",
+    "image_path_present": 0
+  },
+  "shop_recheck": {
+    "checked_at": "2026-12-19",
+    "endpoint": "https://www.prettyballerinas.co.il/wp-json/wc/store/v1/products",
+    "methods": ["search", "sku"],
+    "validation_models_checked": 238,
+    "ready": 0,
+    "unavailable": 238,
+    "reason": "no_shop_page",
+    "errors": 0
+  },
+  "confirmed_historical_labels": 19,
+  "confirmed_historical_on_validation": 0,
+  "catalog_self_matches_used": false,
+  "label_classification_queries_used": false,
+  "holdout_used_for_selection": false,
+  "historical_used_for_selection": false,
+  "weights_selected": false,
+  "cycle1_configs_run": false
+}
