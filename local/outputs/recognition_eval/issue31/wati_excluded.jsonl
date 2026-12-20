@@ -1,0 +1,1 @@
+{"query_id": "wati:2985", "source": "wati", "event_id": 2985, "model": "53602_001", "provenance": "review_wrong", "image_kind": "shoe", "image_source": "customer_photo", "earlier_label_conflict": false, "original_historical": false, "s3_key": "ops/wati/6b125137d71331cf0929aa8f/2985.jpg", "reason": "not_in_catalog"}

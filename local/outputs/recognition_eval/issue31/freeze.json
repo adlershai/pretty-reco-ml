@@ -1,0 +1,236 @@
+{
+  "holdout_queries": 75,
+  "holdout_missing_files": [],
+  "wati_confirmed_labels": 62,
+  "wati_queries": 61,
+  "wati_excluded": [
+    {
+      "query_id": "wati:2985",
+      "source": "wati",
+      "event_id": 2985,
+      "model": "53602_001",
+      "provenance": "review_wrong",
+      "image_kind": "shoe",
+      "image_source": "customer_photo",
+      "earlier_label_conflict": false,
+      "original_historical": false,
+      "s3_key": "ops/wati/6b125137d71331cf0929aa8f/2985.jpg",
+      "reason": "not_in_catalog"
+    }
+  ],
+  "review_dropped": [
+    {
+      "event_id": 1732,
+      "reason": "not_shoe"
+    },
+    {
+      "event_id": 1733,
+      "reason": "unconfirmed"
+    },
+    {
+      "event_id": 1736,
+      "reason": "unconfirmed"
+    },
+    {
+      "event_id": 1768,
+      "reason": "not_shoe"
+    },
+    {
+      "event_id": 1774,
+      "reason": "unconfirmed"
+    },
+    {
+      "event_id": 1800,
+      "reason": "unsure"
+    },
+    {
+      "event_id": 1827,
+      "reason": "order"
+    },
+    {
+      "event_id": 1837,
+      "reason": "order"
+    },
+    {
+      "event_id": 1886,
+      "reason": "order"
+    },
+    {
+      "event_id": 1957,
+      "reason": "not_shoe"
+    },
+    {
+      "event_id": 2422,
+      "reason": "not_shoe"
+    },
+    {
+      "event_id": 2426,
+      "reason": "delivery_notice"
+    },
+    {
+      "event_id": 2431,
+      "reason": "order"
+    },
+    {
+      "event_id": 2467,
+      "reason": "not_shoe"
+    },
+    {
+      "event_id": 2586,
+      "reason": "order"
+    },
+    {
+      "event_id": 2587,
+      "reason": "not_shoe"
+    },
+    {
+      "event_id": 2588,
+      "reason": "not_shoe"
+    },
+    {
+      "event_id": 2618,
+      "reason": "not_shoe"
+    },
+    {
+      "event_id": 2656,
+      "reason": "not_shoe"
+    },
+    {
+      "event_id": 2657,
+      "reason": "not_shoe"
+    },
+    {
+      "event_id": 2670,
+      "reason": "delivery_notice"
+    },
+    {
+      "event_id": 2671,
+      "reason": "delivery_notice"
+    },
+    {
+      "event_id": 3054,
+      "reason": "not_shoe"
+    },
+    {
+      "event_id": 5685,
+      "reason": "not_shoe"
+    },
+    {
+      "event_id": 6247,
+      "reason": "order"
+    },
+    {
+      "event_id": 6426,
+      "reason": "order"
+    }
+  ],
+  "duplicate_same_label": [
+    {
+      "image_sha256": "246a8693e9b1a59a95bedb10dc1c01d99d52876c766bc01977fa0955eafcec2a",
+      "event_ids": [
+        721,
+        727
+      ],
+      "models": [
+        "54101_003"
+      ]
+    },
+    {
+      "image_sha256": "5093702739eecaa7ef42c6d70b558e16dbe8d1fc8a5d892598db7ff655d371ab",
+      "event_ids": [
+        722,
+        726
+      ],
+      "models": [
+        "53566_003"
+      ]
+    },
+    {
+      "image_sha256": "9b1714a1196f145bfb60509f5aaf54048b0e5d535a2f8422e71803b17d7ea0de",
+      "event_ids": [
+        1068,
+        1072
+      ],
+      "models": [
+        "51604_A"
+      ]
+    },
+    {
+      "image_sha256": "0271d1567a88db67068194871d7a52d4e3d59a0bedbd5da8737364b35706cb35",
+      "event_ids": [
+        1731,
+        1735
+      ],
+      "models": [
+        "40724.R"
+      ]
+    },
+    {
+      "image_sha256": "d95590e0ba2b6dfc873ba77d7ea1b40863f152419638253e7b4b317833f0c82a",
+      "event_ids": [
+        1734,
+        1737
+      ],
+      "models": [
+        "35663.PO"
+      ]
+    }
+  ],
+  "duplicate_label_conflicts": [],
+  "duplicate_indexed_hashes": 0,
+  "original_historical": 19,
+  "original_historical_overlap": [
+    576,
+    660,
+    721,
+    722,
+    726,
+    727,
+    748,
+    840,
+    845,
+    861,
+    862,
+    863,
+    864,
+    885,
+    887,
+    1068,
+    1070,
+    1071,
+    1072
+  ],
+  "original_historical_missing": [],
+  "wati_by_split": {
+    "train": 34,
+    "held_out": 27
+  },
+  "wati_by_source": {
+    "unreviewed": 38,
+    "customer_photo": 7,
+    "website": 16
+  },
+  "wati_by_provenance": {
+    "confirmed_set": 15,
+    "review_wrong": 29,
+    "review_correct": 17
+  },
+  "wati_projection_training": 34,
+  "wati_unseen": 27,
+  "training_pool": 2072,
+  "not_in_catalog": [
+    {
+      "query_id": "wati:2985",
+      "source": "wati",
+      "event_id": 2985,
+      "model": "53602_001",
+      "provenance": "review_wrong",
+      "image_kind": "shoe",
+      "image_source": "customer_photo",
+      "earlier_label_conflict": false,
+      "original_historical": false,
+      "s3_key": "ops/wati/6b125137d71331cf0929aa8f/2985.jpg",
+      "reason": "not_in_catalog"
+    }
+  ]
+}
