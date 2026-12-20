@@ -1,0 +1,1440 @@
+{
+  "checked": 238,
+  "status": {
+    "unavailable": 238
+  },
+  "reasons": {
+    "no_shop_page": 238
+  },
+  "errors": [],
+  "pages": [
+    {
+      "model": "37190.AVZ",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "37190.AWA",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "37190.AWB",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "37190.AWC",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "37190.AXG",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "37190.AXH",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "37190.AXI",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "37190.AXP",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "37190.AXQ",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "37190.AYO",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "37190.AZC",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "37190.AZD",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "37190_AZO",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "37196.J",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "37196.K",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "37725.CF",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "37725.CG",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "37725.CH",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "37725.CI",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "38165.EU",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "38165.GX",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "38165.HH",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "38165.HS",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "38165.HX",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "38165.ZZ",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "38187.FK",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "38187.FL",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "38189.SS",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "39356.A",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "39356.D",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "40724.AB",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "40724.V",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "40724.W",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "40724.X",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "40724.Y",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "40724_AC",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "40724_AD",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "40977.F",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "40977.G",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "42131.B",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "42131.C",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "42165.J",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "42619.AY",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "42619.AZ",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "42766.G",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "42767.R",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "42767.S",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "42767.T",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "42768.U",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "42768.V",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "42768.W",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "42768.X",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "42770.L",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "42770.P",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "42770.Q",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "42770.R",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "42770.S",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "42770.T",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "42788.O",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "42788.P",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "43255.L",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "43282.BX",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "43282_CG",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "43283.BQ",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "43283.BZ",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "43283.CA",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "43357.AH",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "43357.AI",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "43357.AJ",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "43357.AL",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "43357.AM",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "43359.K",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "43373.E",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "43373.F",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "43384.A",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "43384.K",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "43726.B",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "43726.BH",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "43726.D",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "44162.J",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "44176.F",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "44176.H",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "44227.B",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "44227.E",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "44227.Y",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "44295.M",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "44314.AS",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "44314.AT",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "44314.AV",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "44328.E",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "44447.C",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "44579.D",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "44682.K",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "44694.H",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "44694.I",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "44694.J",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "44694.K",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "44833.BF",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "44833.BH",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "44833.BI",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "44833.Z",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "44833_BX",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "44842.L",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "44842.N",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "44843.N",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "44843.O",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "44940.M",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "44940.N",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "45029.BT",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "45029.BU",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "45029.BV",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "45029.BW",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "45029.BX",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "45029.CF",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "45029.P",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "45031.AU",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "45031.AV",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "45295.L",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "45470.C",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "45470.D",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "45554.E",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "45554.G",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "45763.A",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "45814.D",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "45814.E",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "45814.F",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "45978.O",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "45978.P",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "45978.Q",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "45978.R",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "45978.S",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46052_A",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46368.A",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46407.B",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46454.AA",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46454.AC",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46454.J",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46454.K",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46454.N",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46454.P",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46454.R",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46454.U",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46454.V",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46454.W",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46454.X",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46454.Y",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46454.Z",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46459.A",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46459.B",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46508.E",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46536.F",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46536.G",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46537.F",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46537.G",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46557.J",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46557.K",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46611.C",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46623.K",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46623.L",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46899.B",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46902.E",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46904.B",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46904.D",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46938.A",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46988.N",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46988.O",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "46998.G",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47004.AF",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47004.I",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47004.J",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47004.Q",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47004.R",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47004.S",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47004.T",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47004.V",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47004.W",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47004.X",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47004.Y",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47009.G",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47009.I",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47009.J",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47009.K",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47009.L",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47010.D",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47014.B",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47015.E",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47015_F",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47041.C",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47059.D",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47059.E",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47092.H",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47114.F",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47114.G",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47123.B",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47123.C",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47367.B",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47367.D",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47367.G",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47367.H",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47367.I",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47367.J",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47370.B",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47370.F",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47370.G",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47397.B",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47397.D",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47397.E",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47397.F",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47429.B",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47436.B",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47436.E",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47438.C",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47438.D",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47438.E",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47439.A",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47439.B",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47448.B",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47448.C",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47470.A",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47476.D",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47481.A",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47486.B",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47486.F",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47487.E",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47487.F",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47489.A",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47498.B",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47500.B",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47500.C",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47502.A",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47503.A",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47503.C",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47507.C",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47512.A",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47512.B",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47514.A",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47515.A",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    },
+    {
+      "model": "47525.A",
+      "status": "unavailable",
+      "reason": "no_shop_page",
+      "rejected": []
+    }
+  ]
+}
