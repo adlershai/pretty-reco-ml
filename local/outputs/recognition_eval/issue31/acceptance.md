@@ -91,3 +91,14 @@ Config A matched the existing SigLIP top-10 ranking on every holdout query that 
 One WATI query swapped two punctuation-equivalent `35663` codes inside the A top-10.
 Weights were not changed after these scores. Production ranking is unchanged.
 
+## Review closure
+
+Holdout screenshot review: `holdout_review.html`.
+Original-view diagnostic: `original_view_review.html`.
+
+Coverage by view: Main 75/75, Side 75/75, Perspective 75/75, Detail 75/75, On-feet 73/75, Inspiration 14/75.
+
+With the identical reference present, every indexed original view ranked the correct model first. After self-exclusion, Top-10 counts were Main 67/75, Side 73/75, Perspective 71/75, and Detail 70/75. On-feet Top-10 was 63/73. Inspiration Top-10 was 6/14.
+
+Issue 31 is closed. Frozen D is retained. No additional training or weight tuning. Production ranking stays the current SigLIP model. The original-versus-screenshot gap is issue 32.
+
