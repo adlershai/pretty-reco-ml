@@ -1,0 +1,98 @@
+[
+  {
+    "model_id": 2879,
+    "model": "49166_013",
+    "category": "Ballerinas",
+    "current_crop": "studio_panel",
+    "current_box": [
+      8,
+      120,
+      772,
+      1680
+    ],
+    "current_rank": 728,
+    "current_top1": "53425_001",
+    "hero_box": [
+      62,
+      200,
+      719,
+      856
+    ],
+    "hero_rank": 3,
+    "hero_top1": "50335_A",
+    "oracle_rank": 1,
+    "oracle_box": [
+      153,
+      488,
+      507,
+      752
+    ],
+    "stored_current_rank": 728,
+    "current_path": "local\\outputs\\recognition_eval\\issue32\\hero_probe\\2879_current.jpg",
+    "hero_path": "local\\outputs\\recognition_eval\\issue32\\hero_probe\\2879_hero.jpg"
+  },
+  {
+    "model_id": 2888,
+    "model": "52207_005",
+    "category": "Shoes",
+    "current_crop": "studio_panel",
+    "current_box": [
+      8,
+      118,
+      772,
+      1680
+    ],
+    "current_rank": 147,
+    "current_top1": "48917_M",
+    "hero_box": [
+      62,
+      200,
+      719,
+      856
+    ],
+    "hero_rank": 1,
+    "hero_top1": "52207_005",
+    "oracle_rank": 1,
+    "oracle_box": [
+      153,
+      398,
+      628,
+      752
+    ],
+    "stored_current_rank": 147,
+    "current_path": "local\\outputs\\recognition_eval\\issue32\\hero_probe\\2888_current.jpg",
+    "hero_path": "local\\outputs\\recognition_eval\\issue32\\hero_probe\\2888_hero.jpg"
+  },
+  {
+    "model_id": 2899,
+    "model": "54158_001",
+    "category": "Ballerinas",
+    "current_crop": "studio_panel",
+    "current_box": [
+      8,
+      118,
+      772,
+      1680
+    ],
+    "current_rank": 2160,
+    "current_top1": "51701_H",
+    "hero_box": [
+      62,
+      200,
+      719,
+      856
+    ],
+    "hero_rank": 480,
+    "hero_top1": "50709_I",
+    "oracle_rank": 3,
+    "oracle_box": [
+      439,
+      993,
+      669,
+      1149
+    ],
+    "stored_current_rank": 2160,
+    "current_path": "local\\outputs\\recognition_eval\\issue32\\hero_probe\\2899_current.jpg",
+    "hero_path": "local\\outputs\\recognition_eval\\issue32\\hero_probe\\2899_hero.jpg"
+  }
+]
