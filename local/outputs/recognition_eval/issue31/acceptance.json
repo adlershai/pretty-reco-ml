@@ -1,0 +1,4491 @@
+{
+  "selected": {
+    "issue": 28,
+    "selected": "D",
+    "weights": {
+      "visual": 0.7,
+      "category": 0.15,
+      "toe": 0.15
+    },
+    "selection_cohort": "validation on-feet",
+    "selection_queries": 157,
+    "validation_recall@10": {
+      "A": 0.7197452229299363,
+      "D": 0.8726114649681529
+    },
+    "no_cycle_2": true,
+    "retraining": false,
+    "further_weight_tuning": false,
+    "embedding_model": "google/siglip-base-patch16-224",
+    "manifest": "fbe934091c1d20e1",
+    "projection_config": "local/outputs/recognition_eval/projections/cycle1/config.json",
+    "projections": {
+      "sub_category_cycle1.pt": "231A5B0D2C39336D5B56B0C1D34EA4AE88AE08C538CFC9900E7382F35318EF53",
+      "toe_shape_cycle1.pt": "8956F9E21697320834443F4D41A1DBB657D8DC529FFCD7B8E3B05812715E3F85"
+    },
+    "gallery": {
+      "models": 2728,
+      "images": 7899,
+      "views": [
+        "main",
+        "pers",
+        "side",
+        "det"
+      ],
+      "onfeet_indexed": false
+    },
+    "production_ranking_changed": false,
+    "acceptance_testing": "separate issue"
+  },
+  "embedding_model": "google/siglip-base-patch16-224",
+  "preprocessing": "embeddings.match_image",
+  "crop_selection": "SigLIP catalog score, identical across configurations",
+  "gallery": {
+    "images": 7899,
+    "models": 2728,
+    "views": [
+      "det",
+      "main",
+      "pers",
+      "side"
+    ],
+    "onfeet_indexed": false
+  },
+  "projections": {
+    "sub_category": "231A5B0D2C39336D5B56B0C1D34EA4AE88AE08C538CFC9900E7382F35318EF53",
+    "toe_shape": "8956F9E21697320834443F4D41A1DBB657D8DC529FFCD7B8E3B05812715E3F85",
+    "config": "C:\\Users\\LENOVO\\node-projects\\pretty-ballerinas\\pretty-reco-ml\\local\\outputs\\recognition_eval\\projections\\cycle1\\config.json"
+  },
+  "runtime_seconds": 70.524,
+  "weights_changed_after_scoring": false,
+  "production_ranking_changed": false,
+  "freeze": {
+    "holdout_queries": 75,
+    "holdout_missing_files": [],
+    "wati_confirmed_labels": 62,
+    "wati_queries": 61,
+    "wati_excluded": [
+      {
+        "query_id": "wati:2985",
+        "source": "wati",
+        "event_id": 2985,
+        "model": "53602_001",
+        "provenance": "review_wrong",
+        "image_kind": "shoe",
+        "image_source": "customer_photo",
+        "earlier_label_conflict": false,
+        "original_historical": false,
+        "s3_key": "ops/wati/6b125137d71331cf0929aa8f/2985.jpg",
+        "reason": "not_in_catalog"
+      }
+    ],
+    "review_dropped": [
+      {
+        "event_id": 1732,
+        "reason": "not_shoe"
+      },
+      {
+        "event_id": 1733,
+        "reason": "unconfirmed"
+      },
+      {
+        "event_id": 1736,
+        "reason": "unconfirmed"
+      },
+      {
+        "event_id": 1768,
+        "reason": "not_shoe"
+      },
+      {
+        "event_id": 1774,
+        "reason": "unconfirmed"
+      },
+      {
+        "event_id": 1800,
+        "reason": "unsure"
+      },
+      {
+        "event_id": 1827,
+        "reason": "order"
+      },
+      {
+        "event_id": 1837,
+        "reason": "order"
+      },
+      {
+        "event_id": 1886,
+        "reason": "order"
+      },
+      {
+        "event_id": 1957,
+        "reason": "not_shoe"
+      },
+      {
+        "event_id": 2422,
+        "reason": "not_shoe"
+      },
+      {
+        "event_id": 2426,
+        "reason": "delivery_notice"
+      },
+      {
+        "event_id": 2431,
+        "reason": "order"
+      },
+      {
+        "event_id": 2467,
+        "reason": "not_shoe"
+      },
+      {
+        "event_id": 2586,
+        "reason": "order"
+      },
+      {
+        "event_id": 2587,
+        "reason": "not_shoe"
+      },
+      {
+        "event_id": 2588,
+        "reason": "not_shoe"
+      },
+      {
+        "event_id": 2618,
+        "reason": "not_shoe"
+      },
+      {
+        "event_id": 2656,
+        "reason": "not_shoe"
+      },
+      {
+        "event_id": 2657,
+        "reason": "not_shoe"
+      },
+      {
+        "event_id": 2670,
+        "reason": "delivery_notice"
+      },
+      {
+        "event_id": 2671,
+        "reason": "delivery_notice"
+      },
+      {
+        "event_id": 3054,
+        "reason": "not_shoe"
+      },
+      {
+        "event_id": 5685,
+        "reason": "not_shoe"
+      },
+      {
+        "event_id": 6247,
+        "reason": "order"
+      },
+      {
+        "event_id": 6426,
+        "reason": "order"
+      }
+    ],
+    "duplicate_same_label": [
+      {
+        "image_sha256": "246a8693e9b1a59a95bedb10dc1c01d99d52876c766bc01977fa0955eafcec2a",
+        "event_ids": [
+          721,
+          727
+        ],
+        "models": [
+          "54101_003"
+        ]
+      },
+      {
+        "image_sha256": "5093702739eecaa7ef42c6d70b558e16dbe8d1fc8a5d892598db7ff655d371ab",
+        "event_ids": [
+          722,
+          726
+        ],
+        "models": [
+          "53566_003"
+        ]
+      },
+      {
+        "image_sha256": "9b1714a1196f145bfb60509f5aaf54048b0e5d535a2f8422e71803b17d7ea0de",
+        "event_ids": [
+          1068,
+          1072
+        ],
+        "models": [
+          "51604_A"
+        ]
+      },
+      {
+        "image_sha256": "0271d1567a88db67068194871d7a52d4e3d59a0bedbd5da8737364b35706cb35",
+        "event_ids": [
+          1731,
+          1735
+        ],
+        "models": [
+          "40724.R"
+        ]
+      },
+      {
+        "image_sha256": "d95590e0ba2b6dfc873ba77d7ea1b40863f152419638253e7b4b317833f0c82a",
+        "event_ids": [
+          1734,
+          1737
+        ],
+        "models": [
+          "35663.PO"
+        ]
+      }
+    ],
+    "duplicate_label_conflicts": [],
+    "duplicate_indexed_hashes": 0,
+    "original_historical": 19,
+    "original_historical_overlap": [
+      576,
+      660,
+      721,
+      722,
+      726,
+      727,
+      748,
+      840,
+      845,
+      861,
+      862,
+      863,
+      864,
+      885,
+      887,
+      1068,
+      1070,
+      1071,
+      1072
+    ],
+    "original_historical_missing": [],
+    "wati_by_split": {
+      "train": 34,
+      "held_out": 27
+    },
+    "wati_by_source": {
+      "unreviewed": 38,
+      "customer_photo": 7,
+      "website": 16
+    },
+    "wati_by_provenance": {
+      "confirmed_set": 15,
+      "review_wrong": 29,
+      "review_correct": 17
+    },
+    "wati_projection_training": 34,
+    "wati_unseen": 27,
+    "training_pool": 2072,
+    "not_in_catalog": [
+      {
+        "query_id": "wati:2985",
+        "source": "wati",
+        "event_id": 2985,
+        "model": "53602_001",
+        "provenance": "review_wrong",
+        "image_kind": "shoe",
+        "image_source": "customer_photo",
+        "earlier_label_conflict": false,
+        "original_historical": false,
+        "s3_key": "ops/wati/6b125137d71331cf0929aa8f/2985.jpg",
+        "reason": "not_in_catalog"
+      }
+    ]
+  },
+  "holdout": {
+    "queries": 75,
+    "empty_candidate_queries": 8,
+    "baseline_equivalence_mismatches": [],
+    "configurations": {
+      "A": {
+        "weights": {
+          "visual": 1.0,
+          "category": 0.0,
+          "toe": 0.0
+        },
+        "metrics": {
+          "queries": 75,
+          "scored": 75,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.10666666666666667,
+          "recall@5": 0.25333333333333335,
+          "recall@10": 0.32,
+          "mrr": 0.1749479733709875,
+          "category_mismatch_rate": 0.24,
+          "toe_shape_mismatch_rate": 0.3333333333333333,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "by_category": {
+          "Ballerinas": {
+            "queries": 28,
+            "scored": 28,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.03571428571428571,
+            "recall@5": 0.07142857142857142,
+            "recall@10": 0.10714285714285714,
+            "mrr": 0.06192287309924591,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.5,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Boots": {
+            "queries": 14,
+            "scored": 14,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.35714285714285715,
+            "recall@5": 0.6428571428571429,
+            "recall@10": 0.8571428571428571,
+            "mrr": 0.5347462061747775,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.07142857142857142,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Heels": {
+            "queries": 4,
+            "scored": 4,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.013885896406192096,
+            "category_mismatch_rate": 0.5,
+            "toe_shape_mismatch_rate": 0.25,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Loafers": {
+            "queries": 10,
+            "scored": 10,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.0,
+            "recall@5": 0.1,
+            "recall@10": 0.1,
+            "mrr": 0.04100272949418291,
+            "category_mismatch_rate": 0.7,
+            "toe_shape_mismatch_rate": 0.3,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Shoes": {
+            "queries": 19,
+            "scored": 19,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.10526315789473684,
+            "recall@5": 0.3684210526315789,
+            "recall@10": 0.42105263157894735,
+            "mrr": 0.1808020941595629,
+            "category_mismatch_rate": 0.47368421052631576,
+            "toe_shape_mismatch_rate": 0.3157894736842105,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_toe": {
+          "pointed": {
+            "queries": 34,
+            "scored": 34,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.058823529411764705,
+            "recall@5": 0.29411764705882354,
+            "recall@10": 0.3235294117647059,
+            "mrr": 0.1666444220145854,
+            "category_mismatch_rate": 0.29411764705882354,
+            "toe_shape_mismatch_rate": 0.35294117647058826,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "round": {
+            "queries": 28,
+            "scored": 28,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.14285714285714285,
+            "recall@5": 0.21428571428571427,
+            "recall@10": 0.35714285714285715,
+            "mrr": 0.18523179030167022,
+            "category_mismatch_rate": 0.2857142857142857,
+            "toe_shape_mismatch_rate": 0.42857142857142855,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "square": {
+            "queries": 13,
+            "scored": 13,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.15384615384615385,
+            "recall@5": 0.23076923076923078,
+            "recall@10": 0.23076923076923078,
+            "mrr": 0.17451519429856888,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.07692307692307693,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_split": {
+          "held_out": {
+            "queries": 75,
+            "scored": 75,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.10666666666666667,
+            "recall@5": 0.25333333333333335,
+            "recall@10": 0.32,
+            "mrr": 0.1749479733709875,
+            "category_mismatch_rate": 0.24,
+            "toe_shape_mismatch_rate": 0.3333333333333333,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_projection_training": {
+          "unseen": {
+            "queries": 75,
+            "scored": 75,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.10666666666666667,
+            "recall@5": 0.25333333333333335,
+            "recall@10": 0.32,
+            "mrr": 0.1749479733709875,
+            "category_mismatch_rate": 0.24,
+            "toe_shape_mismatch_rate": 0.3333333333333333,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        }
+      },
+      "D": {
+        "weights": {
+          "visual": 0.7,
+          "category": 0.15,
+          "toe": 0.15
+        },
+        "metrics": {
+          "queries": 75,
+          "scored": 75,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.10666666666666667,
+          "recall@5": 0.28,
+          "recall@10": 0.3333333333333333,
+          "mrr": 0.19030168749598636,
+          "category_mismatch_rate": 0.26666666666666666,
+          "toe_shape_mismatch_rate": 0.3333333333333333,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "by_category": {
+          "Ballerinas": {
+            "queries": 28,
+            "scored": 28,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.0,
+            "recall@5": 0.07142857142857142,
+            "recall@10": 0.14285714285714285,
+            "mrr": 0.03876484405958293,
+            "category_mismatch_rate": 0.25,
+            "toe_shape_mismatch_rate": 0.5714285714285714,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Boots": {
+            "queries": 14,
+            "scored": 14,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.2857142857142857,
+            "recall@5": 0.5714285714285714,
+            "recall@10": 0.7142857142857143,
+            "mrr": 0.4409065365276545,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.21428571428571427,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Heels": {
+            "queries": 4,
+            "scored": 4,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0069578333986328325,
+            "category_mismatch_rate": 0.25,
+            "toe_shape_mismatch_rate": 0.25,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Loafers": {
+            "queries": 10,
+            "scored": 10,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.0,
+            "recall@5": 0.3,
+            "recall@10": 0.3,
+            "mrr": 0.12835712267642432,
+            "category_mismatch_rate": 0.7,
+            "toe_shape_mismatch_rate": 0.4,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Shoes": {
+            "queries": 19,
+            "scored": 19,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.21052631578947367,
+            "recall@5": 0.42105263157894735,
+            "recall@10": 0.42105263157894735,
+            "mrr": 0.3001640450939326,
+            "category_mismatch_rate": 0.2631578947368421,
+            "toe_shape_mismatch_rate": 0.05263157894736842,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_toe": {
+          "pointed": {
+            "queries": 34,
+            "scored": 34,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.058823529411764705,
+            "recall@5": 0.29411764705882354,
+            "recall@10": 0.29411764705882354,
+            "mrr": 0.16711158574989127,
+            "category_mismatch_rate": 0.29411764705882354,
+            "toe_shape_mismatch_rate": 0.35294117647058826,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "round": {
+            "queries": 28,
+            "scored": 28,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.17857142857142858,
+            "recall@5": 0.32142857142857145,
+            "recall@10": 0.42857142857142855,
+            "mrr": 0.2590365809511192,
+            "category_mismatch_rate": 0.2857142857142857,
+            "toe_shape_mismatch_rate": 0.10714285714285714,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "square": {
+            "queries": 13,
+            "scored": 13,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.07692307692307693,
+            "recall@5": 0.15384615384615385,
+            "recall@10": 0.23076923076923078,
+            "mrr": 0.10290833692856462,
+            "category_mismatch_rate": 0.15384615384615385,
+            "toe_shape_mismatch_rate": 0.7692307692307693,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_split": {
+          "held_out": {
+            "queries": 75,
+            "scored": 75,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.10666666666666667,
+            "recall@5": 0.28,
+            "recall@10": 0.3333333333333333,
+            "mrr": 0.19030168749598636,
+            "category_mismatch_rate": 0.26666666666666666,
+            "toe_shape_mismatch_rate": 0.3333333333333333,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_projection_training": {
+          "unseen": {
+            "queries": 75,
+            "scored": 75,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.10666666666666667,
+            "recall@5": 0.28,
+            "recall@10": 0.3333333333333333,
+            "mrr": 0.19030168749598636,
+            "category_mismatch_rate": 0.26666666666666666,
+            "toe_shape_mismatch_rate": 0.3333333333333333,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "paired_vs_a": {
+          "paired": 75,
+          "gains": [
+            {
+              "query_id": "screenshot:2884",
+              "model": "51839_010",
+              "category": "Loafers",
+              "toe_shape": "pointed",
+              "rank_a": 34,
+              "rank_b": 2
+            },
+            {
+              "query_id": "screenshot:2897",
+              "model": "54101_002",
+              "category": "Ballerinas",
+              "toe_shape": "round",
+              "rank_a": 14,
+              "rank_b": 6
+            },
+            {
+              "query_id": "screenshot:2942",
+              "model": "50322_084",
+              "category": "Ballerinas",
+              "toe_shape": "round",
+              "rank_a": 16,
+              "rank_b": 3
+            },
+            {
+              "query_id": "screenshot:2978",
+              "model": "53820_002",
+              "category": "Boots",
+              "toe_shape": "round",
+              "rank_a": 18,
+              "rank_b": 7
+            },
+            {
+              "query_id": "screenshot:2984",
+              "model": "53162_002",
+              "category": "Loafers",
+              "toe_shape": "pointed",
+              "rank_a": 18,
+              "rank_b": 4
+            }
+          ],
+          "losses": [
+            {
+              "query_id": "screenshot:2879",
+              "model": "49166_013",
+              "category": "Ballerinas",
+              "toe_shape": "pointed",
+              "rank_a": 4,
+              "rank_b": 728
+            },
+            {
+              "query_id": "screenshot:2968",
+              "model": "49612_001",
+              "category": "Boots",
+              "toe_shape": "pointed",
+              "rank_a": 7,
+              "rank_b": 46
+            },
+            {
+              "query_id": "screenshot:2972",
+              "model": "54042_001",
+              "category": "Boots",
+              "toe_shape": "pointed",
+              "rank_a": 1,
+              "rank_b": 50
+            },
+            {
+              "query_id": "screenshot:2977",
+              "model": "53820_001",
+              "category": "Boots",
+              "toe_shape": "round",
+              "rank_a": 10,
+              "rank_b": 14
+            }
+          ],
+          "gain_count": 5,
+          "loss_count": 4,
+          "unchanged_hit": 20,
+          "unchanged_miss": 46,
+          "net_recall@10": 1
+        }
+      }
+    }
+  },
+  "wati": {
+    "queries": 61,
+    "empty_candidate_queries": 0,
+    "baseline_equivalence_mismatches": [
+      {
+        "query_id": "wati:1267",
+        "match_image": [
+          "35663_CAO",
+          "35663_JE",
+          "35663.JE",
+          "35663.MH",
+          "47987_AN",
+          "35663_PO",
+          "49873_L",
+          "47015_M",
+          "50320_K",
+          "50650_C"
+        ],
+        "config_a": [
+          "35663_CAO",
+          "35663.JE",
+          "35663_JE",
+          "35663.MH",
+          "47987_AN",
+          "35663_PO",
+          "49873_L",
+          "47015_M",
+          "50320_K",
+          "50650_C"
+        ]
+      }
+    ],
+    "configurations": {
+      "A": {
+        "weights": {
+          "visual": 1.0,
+          "category": 0.0,
+          "toe": 0.0
+        },
+        "metrics": {
+          "queries": 61,
+          "scored": 61,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.4262295081967213,
+          "recall@5": 0.5737704918032787,
+          "recall@10": 0.7049180327868853,
+          "mrr": 0.5050800410768013,
+          "category_mismatch_rate": 0.16393442622950818,
+          "toe_shape_mismatch_rate": 0.2459016393442623,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "by_category": {
+          "Ballerinas": {
+            "queries": 40,
+            "scored": 40,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.3,
+            "recall@5": 0.475,
+            "recall@10": 0.625,
+            "mrr": 0.3937167103448493,
+            "category_mismatch_rate": 0.125,
+            "toe_shape_mismatch_rate": 0.275,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Boots": {
+            "queries": 4,
+            "scored": 4,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Heels": {
+            "queries": 4,
+            "scored": 4,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.25,
+            "recall@5": 0.5,
+            "recall@10": 1.0,
+            "mrr": 0.3839285714285714,
+            "category_mismatch_rate": 0.5,
+            "toe_shape_mismatch_rate": 0.5,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Loafers": {
+            "queries": 2,
+            "scored": 2,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0005547811370913193,
+            "category_mismatch_rate": 1.0,
+            "toe_shape_mismatch_rate": 1.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Sandals": {
+            "queries": 1,
+            "scored": 1,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Shoes": {
+            "queries": 10,
+            "scored": 10,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.8,
+            "recall@5": 0.9,
+            "recall@10": 0.9,
+            "mrr": 0.8524390243902438,
+            "category_mismatch_rate": 0.1,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_toe": {
+          "pointed": {
+            "queries": 20,
+            "scored": 20,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.35,
+            "recall@5": 0.45,
+            "recall@10": 0.6,
+            "mrr": 0.4071395569114742,
+            "category_mismatch_rate": 0.25,
+            "toe_shape_mismatch_rate": 0.25,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "round": {
+            "queries": 15,
+            "scored": 15,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.6,
+            "recall@5": 0.6666666666666666,
+            "recall@10": 0.8666666666666667,
+            "mrr": 0.6668246419239044,
+            "category_mismatch_rate": 0.13333333333333333,
+            "toe_shape_mismatch_rate": 0.13333333333333333,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "square": {
+            "queries": 26,
+            "scored": 26,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.38461538461538464,
+            "recall@5": 0.6153846153846154,
+            "recall@10": 0.6923076923076923,
+            "mrr": 0.4871046822537243,
+            "category_mismatch_rate": 0.11538461538461539,
+            "toe_shape_mismatch_rate": 0.3076923076923077,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_split": {
+          "held_out": {
+            "queries": 27,
+            "scored": 27,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.5555555555555556,
+            "recall@5": 0.5925925925925926,
+            "recall@10": 0.6666666666666666,
+            "mrr": 0.590859283432234,
+            "category_mismatch_rate": 0.2222222222222222,
+            "toe_shape_mismatch_rate": 0.2222222222222222,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "train": {
+            "queries": 34,
+            "scored": 34,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.3235294117647059,
+            "recall@5": 0.5588235294117647,
+            "recall@10": 0.7352941176470589,
+            "mrr": 0.43696123097101647,
+            "category_mismatch_rate": 0.11764705882352941,
+            "toe_shape_mismatch_rate": 0.2647058823529412,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_projection_training": {
+          "training": {
+            "queries": 34,
+            "scored": 34,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.3235294117647059,
+            "recall@5": 0.5588235294117647,
+            "recall@10": 0.7352941176470589,
+            "mrr": 0.43696123097101647,
+            "category_mismatch_rate": 0.11764705882352941,
+            "toe_shape_mismatch_rate": 0.2647058823529412,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "unseen": {
+            "queries": 27,
+            "scored": 27,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.5555555555555556,
+            "recall@5": 0.5925925925925926,
+            "recall@10": 0.6666666666666666,
+            "mrr": 0.590859283432234,
+            "category_mismatch_rate": 0.2222222222222222,
+            "toe_shape_mismatch_rate": 0.2222222222222222,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        }
+      },
+      "D": {
+        "weights": {
+          "visual": 0.7,
+          "category": 0.15,
+          "toe": 0.15
+        },
+        "metrics": {
+          "queries": 61,
+          "scored": 61,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.4426229508196721,
+          "recall@5": 0.5901639344262295,
+          "recall@10": 0.6229508196721312,
+          "mrr": 0.5018036351767012,
+          "category_mismatch_rate": 0.16393442622950818,
+          "toe_shape_mismatch_rate": 0.14754098360655737,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "by_category": {
+          "Ballerinas": {
+            "queries": 40,
+            "scored": 40,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.35,
+            "recall@5": 0.55,
+            "recall@10": 0.55,
+            "mrr": 0.42398594876548606,
+            "category_mismatch_rate": 0.125,
+            "toe_shape_mismatch_rate": 0.1,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Boots": {
+            "queries": 4,
+            "scored": 4,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.75,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.8333333333333334,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.25,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Heels": {
+            "queries": 4,
+            "scored": 4,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.25,
+            "recall@5": 0.25,
+            "recall@10": 0.5,
+            "mrr": 0.292763959130563,
+            "category_mismatch_rate": 0.5,
+            "toe_shape_mismatch_rate": 0.5,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Loafers": {
+            "queries": 2,
+            "scored": 2,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.00037003992460359514,
+            "category_mismatch_rate": 1.0,
+            "toe_shape_mismatch_rate": 1.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Sandals": {
+            "queries": 1,
+            "scored": 1,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Shoes": {
+            "queries": 10,
+            "scored": 10,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.8,
+            "recall@5": 0.8,
+            "recall@10": 0.9,
+            "mrr": 0.8145454545454545,
+            "category_mismatch_rate": 0.1,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_toe": {
+          "pointed": {
+            "queries": 20,
+            "scored": 20,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.3,
+            "recall@5": 0.45,
+            "recall@10": 0.5,
+            "mrr": 0.34636065827710255,
+            "category_mismatch_rate": 0.3,
+            "toe_shape_mismatch_rate": 0.3,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "round": {
+            "queries": 15,
+            "scored": 15,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.5333333333333333,
+            "recall@5": 0.6666666666666666,
+            "recall@10": 0.7333333333333333,
+            "mrr": 0.592398567615959,
+            "category_mismatch_rate": 0.13333333333333333,
+            "toe_shape_mismatch_rate": 0.06666666666666667,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "square": {
+            "queries": 26,
+            "scored": 26,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.5,
+            "recall@5": 0.6538461538461539,
+            "recall@10": 0.6538461538461539,
+            "mrr": 0.5691088486922056,
+            "category_mismatch_rate": 0.07692307692307693,
+            "toe_shape_mismatch_rate": 0.07692307692307693,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_split": {
+          "held_out": {
+            "queries": 27,
+            "scored": 27,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.5185185185185185,
+            "recall@5": 0.6296296296296297,
+            "recall@10": 0.6666666666666666,
+            "mrr": 0.5615053922472425,
+            "category_mismatch_rate": 0.18518518518518517,
+            "toe_shape_mismatch_rate": 0.14814814814814814,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "train": {
+            "queries": 34,
+            "scored": 34,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.38235294117647056,
+            "recall@5": 0.5588235294117647,
+            "recall@10": 0.5882352941176471,
+            "mrr": 0.4543934163265656,
+            "category_mismatch_rate": 0.14705882352941177,
+            "toe_shape_mismatch_rate": 0.14705882352941177,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_projection_training": {
+          "training": {
+            "queries": 34,
+            "scored": 34,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.38235294117647056,
+            "recall@5": 0.5588235294117647,
+            "recall@10": 0.5882352941176471,
+            "mrr": 0.4543934163265656,
+            "category_mismatch_rate": 0.14705882352941177,
+            "toe_shape_mismatch_rate": 0.14705882352941177,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "unseen": {
+            "queries": 27,
+            "scored": 27,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.5185185185185185,
+            "recall@5": 0.6296296296296297,
+            "recall@10": 0.6666666666666666,
+            "mrr": 0.5615053922472425,
+            "category_mismatch_rate": 0.18518518518518517,
+            "toe_shape_mismatch_rate": 0.14814814814814814,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "paired_vs_a": {
+          "paired": 61,
+          "gains": [],
+          "losses": [
+            {
+              "query_id": "wati:1734",
+              "model": "35663.PO",
+              "category": "Ballerinas",
+              "toe_shape": "round",
+              "rank_a": 6,
+              "rank_b": 13
+            },
+            {
+              "query_id": "wati:1737",
+              "model": "35663.PO",
+              "category": "Ballerinas",
+              "toe_shape": "round",
+              "rank_a": 6,
+              "rank_b": 13
+            },
+            {
+              "query_id": "wati:1771",
+              "model": "52800_008",
+              "category": "Heels",
+              "toe_shape": "pointed",
+              "rank_a": 7,
+              "rank_b": 437
+            },
+            {
+              "query_id": "wati:1772",
+              "model": "52800_008",
+              "category": "Heels",
+              "toe_shape": "pointed",
+              "rank_a": 4,
+              "rank_b": 476
+            },
+            {
+              "query_id": "wati:975",
+              "model": "51591_017",
+              "category": "Ballerinas",
+              "toe_shape": "square",
+              "rank_a": 4,
+              "rank_b": 36
+            }
+          ],
+          "gain_count": 0,
+          "loss_count": 5,
+          "unchanged_hit": 38,
+          "unchanged_miss": 18,
+          "net_recall@10": -5
+        }
+      }
+    }
+  },
+  "wati_training": {
+    "queries": 34,
+    "empty_candidate_queries": 0,
+    "baseline_equivalence_mismatches": [],
+    "configurations": {
+      "A": {
+        "weights": {
+          "visual": 1.0,
+          "category": 0.0,
+          "toe": 0.0
+        },
+        "metrics": {
+          "queries": 34,
+          "scored": 34,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.3235294117647059,
+          "recall@5": 0.5588235294117647,
+          "recall@10": 0.7352941176470589,
+          "mrr": 0.43696123097101647,
+          "category_mismatch_rate": 0.11764705882352941,
+          "toe_shape_mismatch_rate": 0.2647058823529412,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "by_category": {
+          "Ballerinas": {
+            "queries": 28,
+            "scored": 28,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.2857142857142857,
+            "recall@5": 0.5357142857142857,
+            "recall@10": 0.6785714285714286,
+            "mrr": 0.4043202702607241,
+            "category_mismatch_rate": 0.07142857142857142,
+            "toe_shape_mismatch_rate": 0.25,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Heels": {
+            "queries": 4,
+            "scored": 4,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.25,
+            "recall@5": 0.5,
+            "recall@10": 1.0,
+            "mrr": 0.3839285714285714,
+            "category_mismatch_rate": 0.5,
+            "toe_shape_mismatch_rate": 0.5,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Sandals": {
+            "queries": 1,
+            "scored": 1,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Shoes": {
+            "queries": 1,
+            "scored": 1,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_toe": {
+          "pointed": {
+            "queries": 11,
+            "scored": 11,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.18181818181818182,
+            "recall@5": 0.36363636363636365,
+            "recall@10": 0.5454545454545454,
+            "mrr": 0.27033644080380476,
+            "category_mismatch_rate": 0.2727272727272727,
+            "toe_shape_mismatch_rate": 0.2727272727272727,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "round": {
+            "queries": 4,
+            "scored": 4,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.25,
+            "recall@5": 0.25,
+            "recall@10": 0.75,
+            "mrr": 0.3337805605247466,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.5,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "square": {
+            "queries": 19,
+            "scored": 19,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.42105263157894735,
+            "recall@5": 0.7368421052631579,
+            "recall@10": 0.8421052631578947,
+            "mrr": 0.5551504611617749,
+            "category_mismatch_rate": 0.05263157894736842,
+            "toe_shape_mismatch_rate": 0.21052631578947367,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_split": {
+          "train": {
+            "queries": 34,
+            "scored": 34,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.3235294117647059,
+            "recall@5": 0.5588235294117647,
+            "recall@10": 0.7352941176470589,
+            "mrr": 0.43696123097101647,
+            "category_mismatch_rate": 0.11764705882352941,
+            "toe_shape_mismatch_rate": 0.2647058823529412,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_projection_training": {
+          "training": {
+            "queries": 34,
+            "scored": 34,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.3235294117647059,
+            "recall@5": 0.5588235294117647,
+            "recall@10": 0.7352941176470589,
+            "mrr": 0.43696123097101647,
+            "category_mismatch_rate": 0.11764705882352941,
+            "toe_shape_mismatch_rate": 0.2647058823529412,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        }
+      },
+      "D": {
+        "weights": {
+          "visual": 0.7,
+          "category": 0.15,
+          "toe": 0.15
+        },
+        "metrics": {
+          "queries": 34,
+          "scored": 34,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.38235294117647056,
+          "recall@5": 0.5588235294117647,
+          "recall@10": 0.5882352941176471,
+          "mrr": 0.4543934163265656,
+          "category_mismatch_rate": 0.14705882352941177,
+          "toe_shape_mismatch_rate": 0.14705882352941177,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "by_category": {
+          "Ballerinas": {
+            "queries": 28,
+            "scored": 28,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.35714285714285715,
+            "recall@5": 0.5714285714285714,
+            "recall@10": 0.5714285714285714,
+            "mrr": 0.4385114399493207,
+            "category_mismatch_rate": 0.10714285714285714,
+            "toe_shape_mismatch_rate": 0.10714285714285714,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Heels": {
+            "queries": 4,
+            "scored": 4,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.25,
+            "recall@5": 0.25,
+            "recall@10": 0.5,
+            "mrr": 0.292763959130563,
+            "category_mismatch_rate": 0.5,
+            "toe_shape_mismatch_rate": 0.5,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Sandals": {
+            "queries": 1,
+            "scored": 1,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Shoes": {
+            "queries": 1,
+            "scored": 1,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_toe": {
+          "pointed": {
+            "queries": 11,
+            "scored": 11,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.09090909090909091,
+            "recall@5": 0.2727272727272727,
+            "recall@10": 0.36363636363636365,
+            "mrr": 0.15652124992726837,
+            "category_mismatch_rate": 0.36363636363636365,
+            "toe_shape_mismatch_rate": 0.36363636363636365,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "round": {
+            "queries": 4,
+            "scored": 4,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.25,
+            "recall@5": 0.25,
+            "recall@10": 0.25,
+            "mrr": 0.28929765886287623,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "square": {
+            "queries": 19,
+            "scored": 19,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.5789473684210527,
+            "recall@5": 0.7894736842105263,
+            "recall@10": 0.7894736842105263,
+            "mrr": 0.6616027247606195,
+            "category_mismatch_rate": 0.05263157894736842,
+            "toe_shape_mismatch_rate": 0.05263157894736842,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_split": {
+          "train": {
+            "queries": 34,
+            "scored": 34,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.38235294117647056,
+            "recall@5": 0.5588235294117647,
+            "recall@10": 0.5882352941176471,
+            "mrr": 0.4543934163265656,
+            "category_mismatch_rate": 0.14705882352941177,
+            "toe_shape_mismatch_rate": 0.14705882352941177,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_projection_training": {
+          "training": {
+            "queries": 34,
+            "scored": 34,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.38235294117647056,
+            "recall@5": 0.5588235294117647,
+            "recall@10": 0.5882352941176471,
+            "mrr": 0.4543934163265656,
+            "category_mismatch_rate": 0.14705882352941177,
+            "toe_shape_mismatch_rate": 0.14705882352941177,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "paired_vs_a": {
+          "paired": 34,
+          "gains": [],
+          "losses": [
+            {
+              "query_id": "wati:1734",
+              "model": "35663.PO",
+              "category": "Ballerinas",
+              "toe_shape": "round",
+              "rank_a": 6,
+              "rank_b": 13
+            },
+            {
+              "query_id": "wati:1737",
+              "model": "35663.PO",
+              "category": "Ballerinas",
+              "toe_shape": "round",
+              "rank_a": 6,
+              "rank_b": 13
+            },
+            {
+              "query_id": "wati:1771",
+              "model": "52800_008",
+              "category": "Heels",
+              "toe_shape": "pointed",
+              "rank_a": 7,
+              "rank_b": 437
+            },
+            {
+              "query_id": "wati:1772",
+              "model": "52800_008",
+              "category": "Heels",
+              "toe_shape": "pointed",
+              "rank_a": 4,
+              "rank_b": 476
+            },
+            {
+              "query_id": "wati:975",
+              "model": "51591_017",
+              "category": "Ballerinas",
+              "toe_shape": "square",
+              "rank_a": 4,
+              "rank_b": 36
+            }
+          ],
+          "gain_count": 0,
+          "loss_count": 5,
+          "unchanged_hit": 20,
+          "unchanged_miss": 9,
+          "net_recall@10": -5
+        }
+      }
+    }
+  },
+  "wati_unseen": {
+    "queries": 27,
+    "empty_candidate_queries": 0,
+    "baseline_equivalence_mismatches": [],
+    "configurations": {
+      "A": {
+        "weights": {
+          "visual": 1.0,
+          "category": 0.0,
+          "toe": 0.0
+        },
+        "metrics": {
+          "queries": 27,
+          "scored": 27,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.5555555555555556,
+          "recall@5": 0.5925925925925926,
+          "recall@10": 0.6666666666666666,
+          "mrr": 0.590859283432234,
+          "category_mismatch_rate": 0.2222222222222222,
+          "toe_shape_mismatch_rate": 0.2222222222222222,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "by_category": {
+          "Ballerinas": {
+            "queries": 12,
+            "scored": 12,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.3333333333333333,
+            "recall@5": 0.3333333333333333,
+            "recall@10": 0.5,
+            "mrr": 0.3689750705411415,
+            "category_mismatch_rate": 0.25,
+            "toe_shape_mismatch_rate": 0.3333333333333333,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Boots": {
+            "queries": 4,
+            "scored": 4,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Loafers": {
+            "queries": 2,
+            "scored": 2,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0005547811370913193,
+            "category_mismatch_rate": 1.0,
+            "toe_shape_mismatch_rate": 1.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Shoes": {
+            "queries": 9,
+            "scored": 9,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.7777777777777778,
+            "recall@5": 0.8888888888888888,
+            "recall@10": 0.8888888888888888,
+            "mrr": 0.8360433604336044,
+            "category_mismatch_rate": 0.1111111111111111,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_toe": {
+          "pointed": {
+            "queries": 9,
+            "scored": 9,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.5555555555555556,
+            "recall@5": 0.5555555555555556,
+            "recall@10": 0.6666666666666666,
+            "mrr": 0.5743433654875144,
+            "category_mismatch_rate": 0.2222222222222222,
+            "toe_shape_mismatch_rate": 0.2222222222222222,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "round": {
+            "queries": 11,
+            "scored": 11,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.7272727272727273,
+            "recall@5": 0.8181818181818182,
+            "recall@10": 0.9090909090909091,
+            "mrr": 0.7879315806145075,
+            "category_mismatch_rate": 0.18181818181818182,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "square": {
+            "queries": 7,
+            "scored": 7,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.2857142857142857,
+            "recall@5": 0.2857142857142857,
+            "recall@10": 0.2857142857142857,
+            "mrr": 0.3024089966461582,
+            "category_mismatch_rate": 0.2857142857142857,
+            "toe_shape_mismatch_rate": 0.5714285714285714,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_split": {
+          "held_out": {
+            "queries": 27,
+            "scored": 27,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.5555555555555556,
+            "recall@5": 0.5925925925925926,
+            "recall@10": 0.6666666666666666,
+            "mrr": 0.590859283432234,
+            "category_mismatch_rate": 0.2222222222222222,
+            "toe_shape_mismatch_rate": 0.2222222222222222,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_projection_training": {
+          "unseen": {
+            "queries": 27,
+            "scored": 27,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.5555555555555556,
+            "recall@5": 0.5925925925925926,
+            "recall@10": 0.6666666666666666,
+            "mrr": 0.590859283432234,
+            "category_mismatch_rate": 0.2222222222222222,
+            "toe_shape_mismatch_rate": 0.2222222222222222,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        }
+      },
+      "D": {
+        "weights": {
+          "visual": 0.7,
+          "category": 0.15,
+          "toe": 0.15
+        },
+        "metrics": {
+          "queries": 27,
+          "scored": 27,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.5185185185185185,
+          "recall@5": 0.6296296296296297,
+          "recall@10": 0.6666666666666666,
+          "mrr": 0.5615053922472425,
+          "category_mismatch_rate": 0.18518518518518517,
+          "toe_shape_mismatch_rate": 0.14814814814814814,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "by_category": {
+          "Ballerinas": {
+            "queries": 12,
+            "scored": 12,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.3333333333333333,
+            "recall@5": 0.5,
+            "recall@10": 0.5,
+            "mrr": 0.3900931360032052,
+            "category_mismatch_rate": 0.16666666666666666,
+            "toe_shape_mismatch_rate": 0.08333333333333333,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Boots": {
+            "queries": 4,
+            "scored": 4,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.75,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.8333333333333334,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.25,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Loafers": {
+            "queries": 2,
+            "scored": 2,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.00037003992460359514,
+            "category_mismatch_rate": 1.0,
+            "toe_shape_mismatch_rate": 1.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Shoes": {
+            "queries": 9,
+            "scored": 9,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.7777777777777778,
+            "recall@5": 0.7777777777777778,
+            "recall@10": 0.8888888888888888,
+            "mrr": 0.7939393939393938,
+            "category_mismatch_rate": 0.1111111111111111,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_toe": {
+          "pointed": {
+            "queries": 9,
+            "scored": 9,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.5555555555555556,
+            "recall@5": 0.6666666666666666,
+            "recall@10": 0.6666666666666666,
+            "mrr": 0.5783866018157887,
+            "category_mismatch_rate": 0.2222222222222222,
+            "toe_shape_mismatch_rate": 0.2222222222222222,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "round": {
+            "queries": 11,
+            "scored": 11,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.6363636363636364,
+            "recall@5": 0.8181818181818182,
+            "recall@10": 0.9090909090909091,
+            "mrr": 0.702617079889807,
+            "category_mismatch_rate": 0.18181818181818182,
+            "toe_shape_mismatch_rate": 0.09090909090909091,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "square": {
+            "queries": 7,
+            "scored": 7,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.2857142857142857,
+            "recall@5": 0.2857142857142857,
+            "recall@10": 0.2857142857142857,
+            "mrr": 0.3180540422207959,
+            "category_mismatch_rate": 0.14285714285714285,
+            "toe_shape_mismatch_rate": 0.14285714285714285,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_split": {
+          "held_out": {
+            "queries": 27,
+            "scored": 27,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.5185185185185185,
+            "recall@5": 0.6296296296296297,
+            "recall@10": 0.6666666666666666,
+            "mrr": 0.5615053922472425,
+            "category_mismatch_rate": 0.18518518518518517,
+            "toe_shape_mismatch_rate": 0.14814814814814814,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_projection_training": {
+          "unseen": {
+            "queries": 27,
+            "scored": 27,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.5185185185185185,
+            "recall@5": 0.6296296296296297,
+            "recall@10": 0.6666666666666666,
+            "mrr": 0.5615053922472425,
+            "category_mismatch_rate": 0.18518518518518517,
+            "toe_shape_mismatch_rate": 0.14814814814814814,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "paired_vs_a": {
+          "paired": 27,
+          "gains": [],
+          "losses": [],
+          "gain_count": 0,
+          "loss_count": 0,
+          "unchanged_hit": 18,
+          "unchanged_miss": 9,
+          "net_recall@10": 0
+        }
+      }
+    }
+  },
+  "wati_original_19": {
+    "queries": 19,
+    "empty_candidate_queries": 0,
+    "baseline_equivalence_mismatches": [],
+    "configurations": {
+      "A": {
+        "weights": {
+          "visual": 1.0,
+          "category": 0.0,
+          "toe": 0.0
+        },
+        "metrics": {
+          "queries": 19,
+          "scored": 19,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.5263157894736842,
+          "recall@5": 0.7368421052631579,
+          "recall@10": 0.8947368421052632,
+          "mrr": 0.6383040935672515,
+          "category_mismatch_rate": 0.0,
+          "toe_shape_mismatch_rate": 0.21052631578947367,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "by_category": {
+          "Ballerinas": {
+            "queries": 16,
+            "scored": 16,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.4375,
+            "recall@5": 0.6875,
+            "recall@10": 0.875,
+            "mrr": 0.5704861111111111,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.25,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Heels": {
+            "queries": 1,
+            "scored": 1,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Shoes": {
+            "queries": 2,
+            "scored": 2,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_toe": {
+          "pointed": {
+            "queries": 4,
+            "scored": 4,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.5,
+            "recall@5": 0.75,
+            "recall@10": 1.0,
+            "mrr": 0.625,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "round": {
+            "queries": 1,
+            "scored": 1,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "square": {
+            "queries": 14,
+            "scored": 14,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.5,
+            "recall@5": 0.7142857142857143,
+            "recall@10": 0.8571428571428571,
+            "mrr": 0.6162698412698413,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.2857142857142857,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_split": {
+          "held_out": {
+            "queries": 5,
+            "scored": 5,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.4,
+            "recall@5": 0.4,
+            "recall@10": 0.6,
+            "mrr": 0.44222222222222224,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.4,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "train": {
+            "queries": 14,
+            "scored": 14,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.5714285714285714,
+            "recall@5": 0.8571428571428571,
+            "recall@10": 1.0,
+            "mrr": 0.7083333333333334,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.14285714285714285,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_projection_training": {
+          "training": {
+            "queries": 14,
+            "scored": 14,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.5714285714285714,
+            "recall@5": 0.8571428571428571,
+            "recall@10": 1.0,
+            "mrr": 0.7083333333333334,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.14285714285714285,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "unseen": {
+            "queries": 5,
+            "scored": 5,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.4,
+            "recall@5": 0.4,
+            "recall@10": 0.6,
+            "mrr": 0.44222222222222224,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.4,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        }
+      },
+      "D": {
+        "weights": {
+          "visual": 0.7,
+          "category": 0.15,
+          "toe": 0.15
+        },
+        "metrics": {
+          "queries": 19,
+          "scored": 19,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.7368421052631579,
+          "recall@5": 0.8947368421052632,
+          "recall@10": 0.8947368421052632,
+          "mrr": 0.7912280701754386,
+          "category_mismatch_rate": 0.0,
+          "toe_shape_mismatch_rate": 0.0,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "by_category": {
+          "Ballerinas": {
+            "queries": 16,
+            "scored": 16,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.6875,
+            "recall@5": 0.875,
+            "recall@10": 0.875,
+            "mrr": 0.7520833333333333,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Heels": {
+            "queries": 1,
+            "scored": 1,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Shoes": {
+            "queries": 2,
+            "scored": 2,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_toe": {
+          "pointed": {
+            "queries": 4,
+            "scored": 4,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.6125,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "round": {
+            "queries": 1,
+            "scored": 1,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "square": {
+            "queries": 14,
+            "scored": 14,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.7857142857142857,
+            "recall@5": 0.8571428571428571,
+            "recall@10": 0.8571428571428571,
+            "mrr": 0.8273809523809524,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_split": {
+          "held_out": {
+            "queries": 5,
+            "scored": 5,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.4,
+            "recall@5": 0.6,
+            "recall@10": 0.6,
+            "mrr": 0.45666666666666667,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "train": {
+            "queries": 14,
+            "scored": 14,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.8571428571428571,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.9107142857142857,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_projection_training": {
+          "training": {
+            "queries": 14,
+            "scored": 14,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.8571428571428571,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.9107142857142857,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "unseen": {
+            "queries": 5,
+            "scored": 5,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.4,
+            "recall@5": 0.6,
+            "recall@10": 0.6,
+            "mrr": 0.45666666666666667,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "paired_vs_a": {
+          "paired": 19,
+          "gains": [],
+          "losses": [],
+          "gain_count": 0,
+          "loss_count": 0,
+          "unchanged_hit": 17,
+          "unchanged_miss": 2,
+          "net_recall@10": 0
+        }
+      }
+    }
+  },
+  "wati_unique_images": {
+    "queries": 56,
+    "empty_candidate_queries": 0,
+    "baseline_equivalence_mismatches": [],
+    "configurations": {
+      "A": {
+        "weights": {
+          "visual": 1.0,
+          "category": 0.0,
+          "toe": 0.0
+        },
+        "metrics": {
+          "queries": 56,
+          "scored": 56,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.4642857142857143,
+          "recall@5": 0.6071428571428571,
+          "recall@10": 0.7142857142857143,
+          "mrr": 0.5347983745107363,
+          "category_mismatch_rate": 0.17857142857142858,
+          "toe_shape_mismatch_rate": 0.21428571428571427,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "by_category": {
+          "Ballerinas": {
+            "queries": 35,
+            "scored": 35,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.34285714285714286,
+            "recall@5": 0.5142857142857142,
+            "recall@10": 0.6285714285714286,
+            "mrr": 0.4253569965917236,
+            "category_mismatch_rate": 0.14285714285714285,
+            "toe_shape_mismatch_rate": 0.22857142857142856,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Boots": {
+            "queries": 4,
+            "scored": 4,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Heels": {
+            "queries": 4,
+            "scored": 4,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.25,
+            "recall@5": 0.5,
+            "recall@10": 1.0,
+            "mrr": 0.3839285714285714,
+            "category_mismatch_rate": 0.5,
+            "toe_shape_mismatch_rate": 0.5,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Loafers": {
+            "queries": 2,
+            "scored": 2,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.0005547811370913193,
+            "category_mismatch_rate": 1.0,
+            "toe_shape_mismatch_rate": 1.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Sandals": {
+            "queries": 1,
+            "scored": 1,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Shoes": {
+            "queries": 10,
+            "scored": 10,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.8,
+            "recall@5": 0.9,
+            "recall@10": 0.9,
+            "mrr": 0.8524390243902438,
+            "category_mismatch_rate": 0.1,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_toe": {
+          "pointed": {
+            "queries": 20,
+            "scored": 20,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.35,
+            "recall@5": 0.45,
+            "recall@10": 0.6,
+            "mrr": 0.4071395569114742,
+            "category_mismatch_rate": 0.25,
+            "toe_shape_mismatch_rate": 0.25,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "round": {
+            "queries": 14,
+            "scored": 14,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.6428571428571429,
+            "recall@5": 0.7142857142857143,
+            "recall@10": 0.8571428571428571,
+            "mrr": 0.7025502115851359,
+            "category_mismatch_rate": 0.14285714285714285,
+            "toe_shape_mismatch_rate": 0.07142857142857142,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "square": {
+            "queries": 22,
+            "scored": 22,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.45454545454545453,
+            "recall@5": 0.6818181818181818,
+            "recall@10": 0.7272727272727273,
+            "mrr": 0.5441006760081751,
+            "category_mismatch_rate": 0.13636363636363635,
+            "toe_shape_mismatch_rate": 0.2727272727272727,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_split": {
+          "held_out": {
+            "queries": 26,
+            "scored": 26,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.5769230769230769,
+            "recall@5": 0.6153846153846154,
+            "recall@10": 0.6923076923076923,
+            "mrr": 0.6127299396326191,
+            "category_mismatch_rate": 0.23076923076923078,
+            "toe_shape_mismatch_rate": 0.19230769230769232,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "train": {
+            "queries": 30,
+            "scored": 30,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.36666666666666664,
+            "recall@5": 0.6,
+            "recall@10": 0.7333333333333333,
+            "mrr": 0.46725768473843793,
+            "category_mismatch_rate": 0.13333333333333333,
+            "toe_shape_mismatch_rate": 0.23333333333333334,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_projection_training": {
+          "training": {
+            "queries": 30,
+            "scored": 30,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.36666666666666664,
+            "recall@5": 0.6,
+            "recall@10": 0.7333333333333333,
+            "mrr": 0.46725768473843793,
+            "category_mismatch_rate": 0.13333333333333333,
+            "toe_shape_mismatch_rate": 0.23333333333333334,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "unseen": {
+            "queries": 26,
+            "scored": 26,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.5769230769230769,
+            "recall@5": 0.6153846153846154,
+            "recall@10": 0.6923076923076923,
+            "mrr": 0.6127299396326191,
+            "category_mismatch_rate": 0.23076923076923078,
+            "toe_shape_mismatch_rate": 0.19230769230769232,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        }
+      },
+      "D": {
+        "weights": {
+          "visual": 0.7,
+          "category": 0.15,
+          "toe": 0.15
+        },
+        "metrics": {
+          "queries": 56,
+          "scored": 56,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.44642857142857145,
+          "recall@5": 0.6071428571428571,
+          "recall@10": 0.6428571428571429,
+          "mrr": 0.5085008461929361,
+          "category_mismatch_rate": 0.17857142857142858,
+          "toe_shape_mismatch_rate": 0.16071428571428573,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "by_category": {
+          "Ballerinas": {
+            "queries": 35,
+            "scored": 35,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.34285714285714286,
+            "recall@5": 0.5714285714285714,
+            "recall@10": 0.5714285714285714,
+            "mrr": 0.4235846740470024,
+            "category_mismatch_rate": 0.14285714285714285,
+            "toe_shape_mismatch_rate": 0.11428571428571428,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Boots": {
+            "queries": 4,
+            "scored": 4,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.75,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.8333333333333334,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.25,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Heels": {
+            "queries": 4,
+            "scored": 4,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.25,
+            "recall@5": 0.25,
+            "recall@10": 0.5,
+            "mrr": 0.292763959130563,
+            "category_mismatch_rate": 0.5,
+            "toe_shape_mismatch_rate": 0.5,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Loafers": {
+            "queries": 2,
+            "scored": 2,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr": 0.00037003992460359514,
+            "category_mismatch_rate": 1.0,
+            "toe_shape_mismatch_rate": 1.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Sandals": {
+            "queries": 1,
+            "scored": 1,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Shoes": {
+            "queries": 10,
+            "scored": 10,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.8,
+            "recall@5": 0.8,
+            "recall@10": 0.9,
+            "mrr": 0.8145454545454545,
+            "category_mismatch_rate": 0.1,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_toe": {
+          "pointed": {
+            "queries": 20,
+            "scored": 20,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.3,
+            "recall@5": 0.45,
+            "recall@10": 0.5,
+            "mrr": 0.34636065827710255,
+            "category_mismatch_rate": 0.3,
+            "toe_shape_mismatch_rate": 0.3,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "round": {
+            "queries": 14,
+            "scored": 14,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.5714285714285714,
+            "recall@5": 0.7142857142857143,
+            "recall@10": 0.7857142857142857,
+            "mrr": 0.6292182455225933,
+            "category_mismatch_rate": 0.14285714285714285,
+            "toe_shape_mismatch_rate": 0.07142857142857142,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "square": {
+            "queries": 22,
+            "scored": 22,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.5,
+            "recall@5": 0.6818181818181818,
+            "recall@10": 0.6818181818181818,
+            "mrr": 0.5790808538157299,
+            "category_mismatch_rate": 0.09090909090909091,
+            "toe_shape_mismatch_rate": 0.09090909090909091,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_split": {
+          "held_out": {
+            "queries": 26,
+            "scored": 26,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.5384615384615384,
+            "recall@5": 0.6538461538461539,
+            "recall@10": 0.6923076923076923,
+            "mrr": 0.581499189384957,
+            "category_mismatch_rate": 0.19230769230769232,
+            "toe_shape_mismatch_rate": 0.15384615384615385,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "train": {
+            "queries": 30,
+            "scored": 30,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.36666666666666664,
+            "recall@5": 0.5666666666666667,
+            "recall@10": 0.6,
+            "mrr": 0.44523561542651796,
+            "category_mismatch_rate": 0.16666666666666666,
+            "toe_shape_mismatch_rate": 0.16666666666666666,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_projection_training": {
+          "training": {
+            "queries": 30,
+            "scored": 30,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.36666666666666664,
+            "recall@5": 0.5666666666666667,
+            "recall@10": 0.6,
+            "mrr": 0.44523561542651796,
+            "category_mismatch_rate": 0.16666666666666666,
+            "toe_shape_mismatch_rate": 0.16666666666666666,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "unseen": {
+            "queries": 26,
+            "scored": 26,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.5384615384615384,
+            "recall@5": 0.6538461538461539,
+            "recall@10": 0.6923076923076923,
+            "mrr": 0.581499189384957,
+            "category_mismatch_rate": 0.19230769230769232,
+            "toe_shape_mismatch_rate": 0.15384615384615385,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "paired_vs_a": {
+          "paired": 56,
+          "gains": [],
+          "losses": [
+            {
+              "query_id": "wati:1734",
+              "model": "35663.PO",
+              "category": "Ballerinas",
+              "toe_shape": "round",
+              "rank_a": 6,
+              "rank_b": 13
+            },
+            {
+              "query_id": "wati:1771",
+              "model": "52800_008",
+              "category": "Heels",
+              "toe_shape": "pointed",
+              "rank_a": 7,
+              "rank_b": 437
+            },
+            {
+              "query_id": "wati:1772",
+              "model": "52800_008",
+              "category": "Heels",
+              "toe_shape": "pointed",
+              "rank_a": 4,
+              "rank_b": 476
+            },
+            {
+              "query_id": "wati:975",
+              "model": "51591_017",
+              "category": "Ballerinas",
+              "toe_shape": "square",
+              "rank_a": 4,
+              "rank_b": 36
+            }
+          ],
+          "gain_count": 0,
+          "loss_count": 4,
+          "unchanged_hit": 36,
+          "unchanged_miss": 16,
+          "net_recall@10": -4
+        }
+      }
+    }
+  },
+  "wati_customer_photo": {
+    "queries": 7,
+    "empty_candidate_queries": 0,
+    "baseline_equivalence_mismatches": [],
+    "configurations": {
+      "A": {
+        "weights": {
+          "visual": 1.0,
+          "category": 0.0,
+          "toe": 0.0
+        },
+        "metrics": {
+          "queries": 7,
+          "scored": 7,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.14285714285714285,
+          "recall@5": 0.14285714285714285,
+          "recall@10": 0.2857142857142857,
+          "mrr": 0.17375120896925683,
+          "category_mismatch_rate": 0.14285714285714285,
+          "toe_shape_mismatch_rate": 0.0,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "by_category": {
+          "Ballerinas": {
+            "queries": 6,
+            "scored": 6,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.16666666666666666,
+            "recall@5": 0.16666666666666666,
+            "recall@10": 0.16666666666666666,
+            "mrr": 0.1789002199879425,
+            "category_mismatch_rate": 0.16666666666666666,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Heels": {
+            "queries": 1,
+            "scored": 1,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 1.0,
+            "mrr": 0.14285714285714285,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_toe": {
+          "pointed": {
+            "queries": 5,
+            "scored": 5,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.2,
+            "mrr": 0.041382533678454944,
+            "category_mismatch_rate": 0.2,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "square": {
+            "queries": 2,
+            "scored": 2,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.5,
+            "recall@5": 0.5,
+            "recall@10": 0.5,
+            "mrr": 0.5046728971962616,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_split": {
+          "held_out": {
+            "queries": 3,
+            "scored": 3,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.3333333333333333,
+            "recall@5": 0.3333333333333333,
+            "recall@10": 0.3333333333333333,
+            "mrr": 0.3368866182797679,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "train": {
+            "queries": 4,
+            "scored": 4,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.25,
+            "mrr": 0.05139965198637355,
+            "category_mismatch_rate": 0.25,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_projection_training": {
+          "training": {
+            "queries": 4,
+            "scored": 4,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.25,
+            "mrr": 0.05139965198637355,
+            "category_mismatch_rate": 0.25,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "unseen": {
+            "queries": 3,
+            "scored": 3,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.3333333333333333,
+            "recall@5": 0.3333333333333333,
+            "recall@10": 0.3333333333333333,
+            "mrr": 0.3368866182797679,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        }
+      },
+      "D": {
+        "weights": {
+          "visual": 0.7,
+          "category": 0.15,
+          "toe": 0.15
+        },
+        "metrics": {
+          "queries": 7,
+          "scored": 7,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.14285714285714285,
+          "recall@5": 0.14285714285714285,
+          "recall@10": 0.2857142857142857,
+          "mrr": 0.17881010722445026,
+          "category_mismatch_rate": 0.14285714285714285,
+          "toe_shape_mismatch_rate": 0.2857142857142857,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "by_category": {
+          "Ballerinas": {
+            "queries": 6,
+            "scored": 6,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.16666666666666666,
+            "recall@5": 0.16666666666666666,
+            "recall@10": 0.16666666666666666,
+            "mrr": 0.18083401398408083,
+            "category_mismatch_rate": 0.16666666666666666,
+            "toe_shape_mismatch_rate": 0.3333333333333333,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Heels": {
+            "queries": 1,
+            "scored": 1,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 1.0,
+            "mrr": 0.16666666666666666,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_toe": {
+          "pointed": {
+            "queries": 5,
+            "scored": 5,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.2,
+            "mrr": 0.03856944423187739,
+            "category_mismatch_rate": 0.2,
+            "toe_shape_mismatch_rate": 0.2,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "square": {
+            "queries": 2,
+            "scored": 2,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.5,
+            "recall@5": 0.5,
+            "recall@10": 0.5,
+            "mrr": 0.5294117647058824,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.5,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_split": {
+          "held_out": {
+            "queries": 3,
+            "scored": 3,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.3333333333333333,
+            "recall@5": 0.3333333333333333,
+            "recall@10": 0.3333333333333333,
+            "mrr": 0.35452095530155187,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.3333333333333333,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "train": {
+            "queries": 4,
+            "scored": 4,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.25,
+            "mrr": 0.047026971166623986,
+            "category_mismatch_rate": 0.25,
+            "toe_shape_mismatch_rate": 0.25,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_projection_training": {
+          "training": {
+            "queries": 4,
+            "scored": 4,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.25,
+            "mrr": 0.047026971166623986,
+            "category_mismatch_rate": 0.25,
+            "toe_shape_mismatch_rate": 0.25,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "unseen": {
+            "queries": 3,
+            "scored": 3,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.3333333333333333,
+            "recall@5": 0.3333333333333333,
+            "recall@10": 0.3333333333333333,
+            "mrr": 0.35452095530155187,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.3333333333333333,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "paired_vs_a": {
+          "paired": 7,
+          "gains": [],
+          "losses": [],
+          "gain_count": 0,
+          "loss_count": 0,
+          "unchanged_hit": 2,
+          "unchanged_miss": 5,
+          "net_recall@10": 0
+        }
+      }
+    }
+  },
+  "wati_website": {
+    "queries": 16,
+    "empty_candidate_queries": 0,
+    "baseline_equivalence_mismatches": [],
+    "configurations": {
+      "A": {
+        "weights": {
+          "visual": 1.0,
+          "category": 0.0,
+          "toe": 0.0
+        },
+        "metrics": {
+          "queries": 16,
+          "scored": 16,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.875,
+          "recall@5": 0.9375,
+          "recall@10": 1.0,
+          "mrr": 0.9151785714285714,
+          "category_mismatch_rate": 0.0625,
+          "toe_shape_mismatch_rate": 0.0,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "by_category": {
+          "Ballerinas": {
+            "queries": 5,
+            "scored": 5,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.8,
+            "recall@5": 0.8,
+            "recall@10": 1.0,
+            "mrr": 0.8285714285714285,
+            "category_mismatch_rate": 0.2,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Boots": {
+            "queries": 4,
+            "scored": 4,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Shoes": {
+            "queries": 7,
+            "scored": 7,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.8571428571428571,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.9285714285714286,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_toe": {
+          "pointed": {
+            "queries": 5,
+            "scored": 5,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "round": {
+            "queries": 9,
+            "scored": 9,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.7777777777777778,
+            "recall@5": 0.8888888888888888,
+            "recall@10": 1.0,
+            "mrr": 0.8492063492063492,
+            "category_mismatch_rate": 0.1111111111111111,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "square": {
+            "queries": 2,
+            "scored": 2,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_split": {
+          "held_out": {
+            "queries": 14,
+            "scored": 14,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.8571428571428571,
+            "recall@5": 0.9285714285714286,
+            "recall@10": 1.0,
+            "mrr": 0.9030612244897959,
+            "category_mismatch_rate": 0.07142857142857142,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "train": {
+            "queries": 2,
+            "scored": 2,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_projection_training": {
+          "training": {
+            "queries": 2,
+            "scored": 2,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "unseen": {
+            "queries": 14,
+            "scored": 14,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.8571428571428571,
+            "recall@5": 0.9285714285714286,
+            "recall@10": 1.0,
+            "mrr": 0.9030612244897959,
+            "category_mismatch_rate": 0.07142857142857142,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        }
+      },
+      "D": {
+        "weights": {
+          "visual": 0.7,
+          "category": 0.15,
+          "toe": 0.15
+        },
+        "metrics": {
+          "queries": 16,
+          "scored": 16,
+          "out_of_catalog": 0,
+          "not_run": 0,
+          "coverage": 1.0,
+          "primary_metric": "recall@10",
+          "recall@1": 0.6875,
+          "recall@5": 0.9375,
+          "recall@10": 1.0,
+          "mrr": 0.7770833333333333,
+          "category_mismatch_rate": 0.0625,
+          "toe_shape_mismatch_rate": 0.0625,
+          "verifier": {
+            "ran": 0,
+            "accuracy": null,
+            "abstention": null,
+            "false_acceptance": null
+          }
+        },
+        "by_category": {
+          "Ballerinas": {
+            "queries": 5,
+            "scored": 5,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.4,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.6,
+            "category_mismatch_rate": 0.2,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Boots": {
+            "queries": 4,
+            "scored": 4,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.75,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.8333333333333334,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.25,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "Shoes": {
+            "queries": 7,
+            "scored": 7,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.8571428571428571,
+            "recall@5": 0.8571428571428571,
+            "recall@10": 1.0,
+            "mrr": 0.8714285714285713,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_toe": {
+          "pointed": {
+            "queries": 5,
+            "scored": 5,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.8,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.85,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "round": {
+            "queries": 9,
+            "scored": 9,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.6666666666666666,
+            "recall@5": 0.8888888888888888,
+            "recall@10": 1.0,
+            "mrr": 0.7425925925925925,
+            "category_mismatch_rate": 0.1111111111111111,
+            "toe_shape_mismatch_rate": 0.1111111111111111,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "square": {
+            "queries": 2,
+            "scored": 2,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.75,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_split": {
+          "held_out": {
+            "queries": 14,
+            "scored": 14,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.7857142857142857,
+            "recall@5": 0.9285714285714286,
+            "recall@10": 1.0,
+            "mrr": 0.8345238095238096,
+            "category_mismatch_rate": 0.07142857142857142,
+            "toe_shape_mismatch_rate": 0.07142857142857142,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "train": {
+            "queries": 2,
+            "scored": 2,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.375,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "by_projection_training": {
+          "training": {
+            "queries": 2,
+            "scored": 2,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.375,
+            "category_mismatch_rate": 0.0,
+            "toe_shape_mismatch_rate": 0.0,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          },
+          "unseen": {
+            "queries": 14,
+            "scored": 14,
+            "out_of_catalog": 0,
+            "not_run": 0,
+            "coverage": 1.0,
+            "primary_metric": "recall@10",
+            "recall@1": 0.7857142857142857,
+            "recall@5": 0.9285714285714286,
+            "recall@10": 1.0,
+            "mrr": 0.8345238095238096,
+            "category_mismatch_rate": 0.07142857142857142,
+            "toe_shape_mismatch_rate": 0.07142857142857142,
+            "verifier": {
+              "ran": 0,
+              "accuracy": null,
+              "abstention": null,
+              "false_acceptance": null
+            }
+          }
+        },
+        "paired_vs_a": {
+          "paired": 16,
+          "gains": [],
+          "losses": [],
+          "gain_count": 0,
+          "loss_count": 0,
+          "unchanged_hit": 16,
+          "unchanged_miss": 0,
+          "net_recall@10": 0
+        }
+      }
+    }
+  }
+}

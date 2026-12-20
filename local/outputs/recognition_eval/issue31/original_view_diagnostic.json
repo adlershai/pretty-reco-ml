@@ -1,0 +1,81 @@
+{
+  "selected": "D",
+  "weights": {
+    "visual": 0.7,
+    "category": 0.15,
+    "toe": 0.15
+  },
+  "embedding_model": "google/siglip-base-patch16-224",
+  "preprocessing": "encoder",
+  "crop_selection": false,
+  "gallery": {
+    "images": 7899,
+    "models": 2728,
+    "views": [
+      "det",
+      "main",
+      "pers",
+      "side"
+    ],
+    "onfeet_indexed": false,
+    "inspiration_indexed": false
+  },
+  "projections": {
+    "sub_category": "231A5B0D2C39336D5B56B0C1D34EA4AE88AE08C538CFC9900E7382F35318EF53",
+    "toe_shape": "8956F9E21697320834443F4D41A1DBB657D8DC529FFCD7B8E3B05812715E3F85"
+  },
+  "runtime_seconds": 73.435,
+  "coverage": {
+    "main": {
+      "label": "Main",
+      "models": 75,
+      "available": 75,
+      "unavailable": 0,
+      "indexed": true,
+      "hash_match": 75
+    },
+    "side": {
+      "label": "Side",
+      "models": 75,
+      "available": 75,
+      "unavailable": 0,
+      "indexed": true,
+      "hash_match": 75
+    },
+    "pers": {
+      "label": "Perspective",
+      "models": 75,
+      "available": 75,
+      "unavailable": 0,
+      "indexed": true,
+      "hash_match": 74
+    },
+    "det": {
+      "label": "Detail",
+      "models": 75,
+      "available": 75,
+      "unavailable": 0,
+      "indexed": true,
+      "hash_match": 75
+    },
+    "onfeet": {
+      "label": "On-feet",
+      "models": 75,
+      "available": 73,
+      "unavailable": 2,
+      "indexed": false,
+      "hash_match": 0
+    },
+    "inspiration": {
+      "label": "Inspiration",
+      "models": 75,
+      "available": 14,
+      "unavailable": 61,
+      "indexed": false,
+      "hash_match": 0
+    }
+  },
+  "html": "C:\\Users\\LENOVO\\node-projects\\pretty-ballerinas\\pretty-reco-ml\\local\\outputs\\recognition_eval\\issue31\\original_view_review.html",
+  "weights_changed_after_scoring": false,
+  "production_ranking_changed": false
+}
