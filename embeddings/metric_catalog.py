@@ -1,10 +1,12 @@
 """Recognition-catalog manifest for later footwear metric learning.
 
-Reads commercial ``models.sub_category`` and existing SigLIP rows. Does not
-change ranking, the verifier, or the sales recommender, and does not write
-``models.sub_category``. The manifest uses a normalized label: Girls and
-Accessories replace the stored bucket name, and a Girls category always
-carries sub_category Girls.
+Reads commercial ``models.sub_category``, ``models.main_category``, and
+existing SigLIP rows. Does not change ranking, the verifier, or the sales
+recommender, and does not write ``models.sub_category``. The manifest uses a
+normalized label: Girls and Accessories replace the stored bucket name, and a
+Girls category always carries sub_category Girls. A catalog
+``main_category`` of CHILDREN or Girls is Girls, regardless of sub_category
+or a model-code override.
 
 ``toe_shape`` is reported only when a caller supplies it. The payments
 ``models`` table has no ``toe_shape`` column; this step does not add one.
@@ -42,6 +44,8 @@ DEFAULT_CATEGORY_MAP: dict[str, str] = {
 
 # Labeled for the manifest, and kept out of projection training.
 NON_TRAINING_CATEGORIES = frozenset({"Girls", "Accessories"})
+# Original catalog membership. CHILDREN is the stored Girls category.
+GIRLS_MAIN_CATEGORIES = frozenset({"children", "girls"})
 
 # Adult ballerinas stored under a seasonal commercial label.
 BALLERINA_MODELS = frozenset({"51074_004", "51074_010"})
@@ -65,12 +69,20 @@ def map_sub_category(raw: Any, mapping: Mapping[str, str] | None = None) -> str 
     return str(mapped) if mapped else None
 
 
+def is_girls_catalog(main_category: Any) -> bool:
+    """True when the original catalog category is Girls."""
+    return normalize_label(main_category).casefold() in GIRLS_MAIN_CATEGORIES
+
+
 def map_training_category(
     model: Any,
     raw: Any,
     mapping: Mapping[str, str] | None = None,
+    main_category: Any = None,
 ) -> str | None:
-    """Category for one model. Named codes override the stored label."""
+    """Category for one model. Catalog Girls membership wins over other labels."""
+    if is_girls_catalog(main_category):
+        return "Girls"
     code = str(model or "").strip()
     style = code.split(".", 1)[0]
     if code in BALLERINA_MODELS or style in BALLERINA_STYLES:
@@ -147,7 +159,12 @@ def build_manifest(
     for row in models:
         model_id = int(row["id"] if "id" in row else row["model_id"])
         raw = row.get("sub_category")
-        category = map_training_category(row.get("model"), raw, mapping)
+        category = map_training_category(
+            row.get("model"),
+            raw,
+            mapping,
+            main_category=row.get("main_category"),
+        )
         stored = normalize_label(raw)
         if category in NON_TRAINING_CATEGORIES:
             stored = category

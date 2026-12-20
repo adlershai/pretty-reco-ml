@@ -1,0 +1,2312 @@
+{
+  "cycle": 1,
+  "manifest": "C:\\Users\\LENOVO\\node-projects\\pretty-ballerinas\\pretty-reco-ml\\local\\outputs\\recognition_eval\\manifests\\20261219T114202Z-fbe934091c1d20e1\\manifest.jsonl",
+  "manifest_version": "fbe934091c1d20e1",
+  "embedding_model": "google/siglip-base-patch16-224",
+  "config": {
+    "seed": 27,
+    "input_dim": 768,
+    "output_dim": 128,
+    "margin": 0.2,
+    "learning_rate": 0.001,
+    "batch_size": 128,
+    "max_epochs": 40,
+    "patience": 6,
+    "min_epochs": 8,
+    "hard_weight": 0.6,
+    "moderate_weight": 0.3,
+    "random_weight": 0.1,
+    "optimizer": "Adam",
+    "bias": true
+  },
+  "splits": {
+    "reserved_validation": 238,
+    "reserved_holdout": 264,
+    "eligible_validation": {
+      "sub_category": 237,
+      "toe_shape": 237
+    },
+    "eligible_holdout": {
+      "sub_category": 263,
+      "toe_shape": 263
+    }
+  },
+  "validation_ids": [
+    2435,
+    2436,
+    2437,
+    2438,
+    2439,
+    2440,
+    2441,
+    2442,
+    2443,
+    2444,
+    2445,
+    2446,
+    2448,
+    2449,
+    2450,
+    2452,
+    2453,
+    2454,
+    2455,
+    2456,
+    2457,
+    2458,
+    2459,
+    2460,
+    2461,
+    2469,
+    2470,
+    2471,
+    2481,
+    2482,
+    2491,
+    2493,
+    2494,
+    2495,
+    2496,
+    2497,
+    2498,
+    2499,
+    2500,
+    2501,
+    2502,
+    2503,
+    2504,
+    2505,
+    2506,
+    2507,
+    2508,
+    2509,
+    2510,
+    2511,
+    2512,
+    2513,
+    2515,
+    2516,
+    2517,
+    2518,
+    2519,
+    2520,
+    2521,
+    2522,
+    2523,
+    2524,
+    2525,
+    2526,
+    2527,
+    2528,
+    2529,
+    2530,
+    2531,
+    2532,
+    2533,
+    2534,
+    2535,
+    2536,
+    2537,
+    2538,
+    2539,
+    2540,
+    2541,
+    2542,
+    2543,
+    2544,
+    2545,
+    2546,
+    2547,
+    2548,
+    2549,
+    2550,
+    2551,
+    2552,
+    2553,
+    2554,
+    2555,
+    2556,
+    2557,
+    2558,
+    2559,
+    2560,
+    2561,
+    2562,
+    2564,
+    2565,
+    2566,
+    2567,
+    2568,
+    2569,
+    2570,
+    2571,
+    2572,
+    2573,
+    2574,
+    2575,
+    2576,
+    2577,
+    2578,
+    2579,
+    2580,
+    2581,
+    2583,
+    2584,
+    2585,
+    2586,
+    2587,
+    2588,
+    2589,
+    2590,
+    2591,
+    2592,
+    2593,
+    2594,
+    2595,
+    2596,
+    2597,
+    2598,
+    2599,
+    2600,
+    2601,
+    2602,
+    2603,
+    2604,
+    2605,
+    2606,
+    2607,
+    2608,
+    2609,
+    2610,
+    2611,
+    2612,
+    2613,
+    2614,
+    2615,
+    2616,
+    2617,
+    2618,
+    2619,
+    2620,
+    2621,
+    2622,
+    2623,
+    2624,
+    2626,
+    2627,
+    2628,
+    2629,
+    2633,
+    2634,
+    2635,
+    2636,
+    2637,
+    2638,
+    2639,
+    2640,
+    2641,
+    2642,
+    2643,
+    2644,
+    2645,
+    2646,
+    2647,
+    2648,
+    2649,
+    2650,
+    2651,
+    2652,
+    2653,
+    2654,
+    2655,
+    2656,
+    2657,
+    2658,
+    2659,
+    2660,
+    2661,
+    2662,
+    2663,
+    2664,
+    2665,
+    2666,
+    2667,
+    2668,
+    2669,
+    2670,
+    2671,
+    2672,
+    2673,
+    2674,
+    2675,
+    2676,
+    2681,
+    2682,
+    2683,
+    2684,
+    2685,
+    2686,
+    2687,
+    2688,
+    2689,
+    2690,
+    2691,
+    2692,
+    2693,
+    2694,
+    2695,
+    2696,
+    2697,
+    2698,
+    2699,
+    2700,
+    2701,
+    2702,
+    2703,
+    2704,
+    2705,
+    2706,
+    2707,
+    2708,
+    2709,
+    2710
+  ],
+  "holdout_ids": [
+    2711,
+    2712,
+    2713,
+    2714,
+    2715,
+    2716,
+    2717,
+    2718,
+    2719,
+    2720,
+    2721,
+    2722,
+    2723,
+    2724,
+    2725,
+    2726,
+    2727,
+    2728,
+    2729,
+    2730,
+    2731,
+    2732,
+    2733,
+    2734,
+    2735,
+    2736,
+    2737,
+    2738,
+    2739,
+    2740,
+    2741,
+    2742,
+    2743,
+    2744,
+    2745,
+    2746,
+    2748,
+    2749,
+    2750,
+    2751,
+    2752,
+    2753,
+    2754,
+    2755,
+    2756,
+    2757,
+    2758,
+    2759,
+    2760,
+    2761,
+    2762,
+    2763,
+    2764,
+    2765,
+    2766,
+    2767,
+    2768,
+    2769,
+    2770,
+    2771,
+    2772,
+    2773,
+    2774,
+    2775,
+    2776,
+    2777,
+    2778,
+    2779,
+    2780,
+    2781,
+    2782,
+    2783,
+    2784,
+    2785,
+    2786,
+    2787,
+    2788,
+    2789,
+    2795,
+    2796,
+    2797,
+    2798,
+    2799,
+    2800,
+    2801,
+    2802,
+    2803,
+    2804,
+    2805,
+    2806,
+    2807,
+    2808,
+    2809,
+    2810,
+    2811,
+    2812,
+    2813,
+    2814,
+    2815,
+    2819,
+    2820,
+    2821,
+    2822,
+    2823,
+    2824,
+    2825,
+    2826,
+    2827,
+    2828,
+    2829,
+    2830,
+    2831,
+    2832,
+    2833,
+    2834,
+    2835,
+    2836,
+    2837,
+    2838,
+    2839,
+    2840,
+    2841,
+    2842,
+    2843,
+    2844,
+    2845,
+    2846,
+    2847,
+    2848,
+    2849,
+    2850,
+    2851,
+    2852,
+    2853,
+    2854,
+    2855,
+    2856,
+    2857,
+    2858,
+    2859,
+    2860,
+    2861,
+    2862,
+    2863,
+    2864,
+    2865,
+    2866,
+    2867,
+    2868,
+    2869,
+    2870,
+    2871,
+    2872,
+    2873,
+    2874,
+    2875,
+    2876,
+    2877,
+    2878,
+    2879,
+    2880,
+    2881,
+    2882,
+    2883,
+    2884,
+    2885,
+    2886,
+    2887,
+    2888,
+    2889,
+    2890,
+    2891,
+    2892,
+    2893,
+    2894,
+    2895,
+    2896,
+    2897,
+    2898,
+    2899,
+    2900,
+    2901,
+    2902,
+    2903,
+    2904,
+    2905,
+    2906,
+    2907,
+    2908,
+    2909,
+    2910,
+    2911,
+    2912,
+    2913,
+    2914,
+    2915,
+    2916,
+    2917,
+    2918,
+    2919,
+    2920,
+    2921,
+    2922,
+    2923,
+    2925,
+    2927,
+    2928,
+    2929,
+    2930,
+    2931,
+    2932,
+    2933,
+    2934,
+    2935,
+    2936,
+    2937,
+    2938,
+    2939,
+    2940,
+    2941,
+    2942,
+    2943,
+    2944,
+    2945,
+    2946,
+    2947,
+    2948,
+    2949,
+    2951,
+    2952,
+    2953,
+    2954,
+    2955,
+    2956,
+    2957,
+    2958,
+    2959,
+    2960,
+    2961,
+    2962,
+    2963,
+    2964,
+    2965,
+    2966,
+    2967,
+    2968,
+    2969,
+    2970,
+    2971,
+    2972,
+    2973,
+    2974,
+    2975,
+    2976,
+    2977,
+    2978,
+    2979,
+    2980,
+    2981,
+    2982,
+    2983,
+    2984,
+    2985,
+    2986
+  ],
+  "projections": {
+    "sub_category": {
+      "training_models": 2072,
+      "validation_models": 237,
+      "best_epoch": 9,
+      "epochs_ran": 15,
+      "runtime_seconds": 27.529,
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 0.136424,
+          "validation_balanced_top1": 0.9015692640692641
+        },
+        {
+          "epoch": 2,
+          "loss": 0.076224,
+          "validation_balanced_top1": 0.8880411255411255
+        },
+        {
+          "epoch": 3,
+          "loss": 0.064179,
+          "validation_balanced_top1": 0.8982683982683982
+        },
+        {
+          "epoch": 4,
+          "loss": 0.051469,
+          "validation_balanced_top1": 0.9061688311688312
+        },
+        {
+          "epoch": 5,
+          "loss": 0.052353,
+          "validation_balanced_top1": 0.896482683982684
+        },
+        {
+          "epoch": 6,
+          "loss": 0.049482,
+          "validation_balanced_top1": 0.8935064935064935
+        },
+        {
+          "epoch": 7,
+          "loss": 0.037743,
+          "validation_balanced_top1": 0.9147186147186147
+        },
+        {
+          "epoch": 8,
+          "loss": 0.04106,
+          "validation_balanced_top1": 0.9115800865800866
+        },
+        {
+          "epoch": 9,
+          "loss": 0.042635,
+          "validation_balanced_top1": 0.916504329004329
+        },
+        {
+          "epoch": 10,
+          "loss": 0.035688,
+          "validation_balanced_top1": 0.9162337662337663
+        },
+        {
+          "epoch": 11,
+          "loss": 0.040417,
+          "validation_balanced_top1": 0.905573593073593
+        },
+        {
+          "epoch": 12,
+          "loss": 0.033338,
+          "validation_balanced_top1": 0.8925324675324675
+        },
+        {
+          "epoch": 13,
+          "loss": 0.038178,
+          "validation_balanced_top1": 0.899512987012987
+        },
+        {
+          "epoch": 14,
+          "loss": 0.040305,
+          "validation_balanced_top1": 0.8985930735930735
+        },
+        {
+          "epoch": 15,
+          "loss": 0.037221,
+          "validation_balanced_top1": 0.9064935064935065
+        }
+      ],
+      "weights": "C:\\Users\\LENOVO\\node-projects\\pretty-ballerinas\\pretty-reco-ml\\local\\outputs\\recognition_eval\\projections\\cycle1\\sub_category_cycle1.pt",
+      "baseline": {
+        "view": {
+          "count": 474,
+          "top1": 0.879746835443038,
+          "top5": 0.9873417721518988,
+          "balanced_top1": 0.8635281385281385,
+          "per_class": {
+            "Ballerinas": {
+              "count": 280,
+              "correct": 262,
+              "accuracy": 0.9357142857142857
+            },
+            "Boots": {
+              "count": 22,
+              "correct": 21,
+              "accuracy": 0.9545454545454546
+            },
+            "Heels": {
+              "count": 22,
+              "correct": 12,
+              "accuracy": 0.5454545454545454
+            },
+            "Loafers": {
+              "count": 110,
+              "correct": 82,
+              "accuracy": 0.7454545454545455
+            },
+            "Sandals": {
+              "count": 2,
+              "correct": 2,
+              "accuracy": 1.0
+            },
+            "Shoes": {
+              "count": 38,
+              "correct": 38,
+              "accuracy": 1.0
+            }
+          }
+        },
+        "model_balanced": {
+          "count": 237,
+          "top1": 0.879746835443038,
+          "top5": 0.9873417721518988,
+          "balanced_top1": 0.8635281385281385,
+          "per_class": {
+            "Ballerinas": {
+              "count": 140,
+              "accuracy": 0.9357142857142857
+            },
+            "Boots": {
+              "count": 11,
+              "accuracy": 0.9545454545454546
+            },
+            "Heels": {
+              "count": 11,
+              "accuracy": 0.5454545454545454
+            },
+            "Loafers": {
+              "count": 55,
+              "accuracy": 0.7454545454545455
+            },
+            "Sandals": {
+              "count": 1,
+              "accuracy": 1.0
+            },
+            "Shoes": {
+              "count": 19,
+              "accuracy": 1.0
+            }
+          }
+        },
+        "by_view": {
+          "main": {
+            "count": 237,
+            "top1": 0.8438818565400844,
+            "top5": 0.9831223628691983,
+            "balanced_top1": 0.8166666666666668,
+            "per_class": {
+              "Ballerinas": {
+                "count": 140,
+                "correct": 126,
+                "accuracy": 0.9
+              },
+              "Boots": {
+                "count": 11,
+                "correct": 11,
+                "accuracy": 1.0
+              },
+              "Heels": {
+                "count": 11,
+                "correct": 3,
+                "accuracy": 0.2727272727272727
+              },
+              "Loafers": {
+                "count": 55,
+                "correct": 40,
+                "accuracy": 0.7272727272727273
+              },
+              "Sandals": {
+                "count": 1,
+                "correct": 1,
+                "accuracy": 1.0
+              },
+              "Shoes": {
+                "count": 19,
+                "correct": 19,
+                "accuracy": 1.0
+              }
+            }
+          },
+          "side": {
+            "count": 237,
+            "top1": 0.9156118143459916,
+            "top5": 0.9915611814345991,
+            "balanced_top1": 0.9103896103896104,
+            "per_class": {
+              "Ballerinas": {
+                "count": 140,
+                "correct": 136,
+                "accuracy": 0.9714285714285714
+              },
+              "Boots": {
+                "count": 11,
+                "correct": 10,
+                "accuracy": 0.9090909090909091
+              },
+              "Heels": {
+                "count": 11,
+                "correct": 9,
+                "accuracy": 0.8181818181818182
+              },
+              "Loafers": {
+                "count": 55,
+                "correct": 42,
+                "accuracy": 0.7636363636363637
+              },
+              "Sandals": {
+                "count": 1,
+                "correct": 1,
+                "accuracy": 1.0
+              },
+              "Shoes": {
+                "count": 19,
+                "correct": 19,
+                "accuracy": 1.0
+              }
+            }
+          }
+        },
+        "confusion": {
+          "Ballerinas": {
+            "Ballerinas": 262,
+            "Boots": 0,
+            "Heels": 8,
+            "Loafers": 10,
+            "Sandals": 0,
+            "Shoes": 0
+          },
+          "Boots": {
+            "Ballerinas": 0,
+            "Boots": 21,
+            "Heels": 0,
+            "Loafers": 0,
+            "Sandals": 0,
+            "Shoes": 1
+          },
+          "Heels": {
+            "Ballerinas": 10,
+            "Boots": 0,
+            "Heels": 12,
+            "Loafers": 0,
+            "Sandals": 0,
+            "Shoes": 0
+          },
+          "Loafers": {
+            "Ballerinas": 18,
+            "Boots": 0,
+            "Heels": 8,
+            "Loafers": 82,
+            "Sandals": 0,
+            "Shoes": 2
+          },
+          "Sandals": {
+            "Ballerinas": 0,
+            "Boots": 0,
+            "Heels": 0,
+            "Loafers": 0,
+            "Sandals": 2,
+            "Shoes": 0
+          },
+          "Shoes": {
+            "Ballerinas": 0,
+            "Boots": 0,
+            "Heels": 0,
+            "Loafers": 0,
+            "Sandals": 0,
+            "Shoes": 38
+          }
+        },
+        "query_models": 237,
+        "query_views": 474
+      },
+      "projected": {
+        "view": {
+          "count": 474,
+          "top1": 0.9430379746835443,
+          "top5": 0.9683544303797469,
+          "balanced_top1": 0.916504329004329,
+          "per_class": {
+            "Ballerinas": {
+              "count": 280,
+              "correct": 267,
+              "accuracy": 0.9535714285714286
+            },
+            "Boots": {
+              "count": 22,
+              "correct": 22,
+              "accuracy": 1.0
+            },
+            "Heels": {
+              "count": 22,
+              "correct": 13,
+              "accuracy": 0.5909090909090909
+            },
+            "Loafers": {
+              "count": 110,
+              "correct": 105,
+              "accuracy": 0.9545454545454546
+            },
+            "Sandals": {
+              "count": 2,
+              "correct": 2,
+              "accuracy": 1.0
+            },
+            "Shoes": {
+              "count": 38,
+              "correct": 38,
+              "accuracy": 1.0
+            }
+          }
+        },
+        "model_balanced": {
+          "count": 237,
+          "top1": 0.9430379746835443,
+          "top5": 0.9683544303797469,
+          "balanced_top1": 0.916504329004329,
+          "per_class": {
+            "Ballerinas": {
+              "count": 140,
+              "accuracy": 0.9535714285714286
+            },
+            "Boots": {
+              "count": 11,
+              "accuracy": 1.0
+            },
+            "Heels": {
+              "count": 11,
+              "accuracy": 0.5909090909090909
+            },
+            "Loafers": {
+              "count": 55,
+              "accuracy": 0.9545454545454546
+            },
+            "Sandals": {
+              "count": 1,
+              "accuracy": 1.0
+            },
+            "Shoes": {
+              "count": 19,
+              "accuracy": 1.0
+            }
+          }
+        },
+        "by_view": {
+          "main": {
+            "count": 237,
+            "top1": 0.919831223628692,
+            "top5": 0.9578059071729957,
+            "balanced_top1": 0.875974025974026,
+            "per_class": {
+              "Ballerinas": {
+                "count": 140,
+                "correct": 130,
+                "accuracy": 0.9285714285714286
+              },
+              "Boots": {
+                "count": 11,
+                "correct": 11,
+                "accuracy": 1.0
+              },
+              "Heels": {
+                "count": 11,
+                "correct": 4,
+                "accuracy": 0.36363636363636365
+              },
+              "Loafers": {
+                "count": 55,
+                "correct": 53,
+                "accuracy": 0.9636363636363636
+              },
+              "Sandals": {
+                "count": 1,
+                "correct": 1,
+                "accuracy": 1.0
+              },
+              "Shoes": {
+                "count": 19,
+                "correct": 19,
+                "accuracy": 1.0
+              }
+            }
+          },
+          "side": {
+            "count": 237,
+            "top1": 0.9662447257383966,
+            "top5": 0.9789029535864979,
+            "balanced_top1": 0.957034632034632,
+            "per_class": {
+              "Ballerinas": {
+                "count": 140,
+                "correct": 137,
+                "accuracy": 0.9785714285714285
+              },
+              "Boots": {
+                "count": 11,
+                "correct": 11,
+                "accuracy": 1.0
+              },
+              "Heels": {
+                "count": 11,
+                "correct": 9,
+                "accuracy": 0.8181818181818182
+              },
+              "Loafers": {
+                "count": 55,
+                "correct": 52,
+                "accuracy": 0.9454545454545454
+              },
+              "Sandals": {
+                "count": 1,
+                "correct": 1,
+                "accuracy": 1.0
+              },
+              "Shoes": {
+                "count": 19,
+                "correct": 19,
+                "accuracy": 1.0
+              }
+            }
+          }
+        },
+        "confusion": {
+          "Ballerinas": {
+            "Ballerinas": 267,
+            "Boots": 0,
+            "Heels": 4,
+            "Loafers": 8,
+            "Sandals": 0,
+            "Shoes": 1
+          },
+          "Boots": {
+            "Ballerinas": 0,
+            "Boots": 22,
+            "Heels": 0,
+            "Loafers": 0,
+            "Sandals": 0,
+            "Shoes": 0
+          },
+          "Heels": {
+            "Ballerinas": 9,
+            "Boots": 0,
+            "Heels": 13,
+            "Loafers": 0,
+            "Sandals": 0,
+            "Shoes": 0
+          },
+          "Loafers": {
+            "Ballerinas": 3,
+            "Boots": 0,
+            "Heels": 0,
+            "Loafers": 105,
+            "Sandals": 0,
+            "Shoes": 2
+          },
+          "Sandals": {
+            "Ballerinas": 0,
+            "Boots": 0,
+            "Heels": 0,
+            "Loafers": 0,
+            "Sandals": 2,
+            "Shoes": 0
+          },
+          "Shoes": {
+            "Ballerinas": 0,
+            "Boots": 0,
+            "Heels": 0,
+            "Loafers": 0,
+            "Sandals": 0,
+            "Shoes": 38
+          }
+        },
+        "query_models": 237,
+        "query_views": 474
+      },
+      "baseline_pairs": {
+        "pair_rule": "maximum cosine across the two models' approved views",
+        "same_label_pairs": 11496,
+        "different_label_pairs": 16470,
+        "same_label_mean": 0.7984226321750991,
+        "different_label_mean": 0.7235383223604273,
+        "separation": 0.07488430981467187,
+        "same_label_class_coverage": {
+          "Ballerinas": 9730,
+          "Loafers": 1485,
+          "Heels": 55,
+          "Boots": 55,
+          "Shoes": 171
+        }
+      },
+      "projected_pairs": {
+        "pair_rule": "maximum cosine across the two models' approved views",
+        "same_label_pairs": 11496,
+        "different_label_pairs": 16470,
+        "same_label_mean": 0.8382556035845082,
+        "different_label_mean": 0.387198003445558,
+        "separation": 0.45105760013895024,
+        "same_label_class_coverage": {
+          "Ballerinas": 9730,
+          "Loafers": 1485,
+          "Heels": 55,
+          "Boots": 55,
+          "Shoes": 171
+        }
+      }
+    },
+    "toe_shape": {
+      "training_models": 2072,
+      "validation_models": 237,
+      "best_epoch": 14,
+      "epochs_ran": 20,
+      "runtime_seconds": 39.273,
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 0.199212,
+          "validation_balanced_top1": 0.8631586076120819
+        },
+        {
+          "epoch": 2,
+          "loss": 0.107676,
+          "validation_balanced_top1": 0.8711454241726488
+        },
+        {
+          "epoch": 3,
+          "loss": 0.080389,
+          "validation_balanced_top1": 0.9033455234999322
+        },
+        {
+          "epoch": 4,
+          "loss": 0.055284,
+          "validation_balanced_top1": 0.9284662964467921
+        },
+        {
+          "epoch": 5,
+          "loss": 0.052547,
+          "validation_balanced_top1": 0.9314822339609012
+        },
+        {
+          "epoch": 6,
+          "loss": 0.049039,
+          "validation_balanced_top1": 0.9409273556368234
+        },
+        {
+          "epoch": 7,
+          "loss": 0.039469,
+          "validation_balanced_top1": 0.9231703462910289
+        },
+        {
+          "epoch": 8,
+          "loss": 0.041338,
+          "validation_balanced_top1": 0.9371800081267777
+        },
+        {
+          "epoch": 9,
+          "loss": 0.038484,
+          "validation_balanced_top1": 0.9036389904736106
+        },
+        {
+          "epoch": 10,
+          "loss": 0.040128,
+          "validation_balanced_top1": 0.9659488013002845
+        },
+        {
+          "epoch": 11,
+          "loss": 0.0356,
+          "validation_balanced_top1": 0.9298162445257122
+        },
+        {
+          "epoch": 12,
+          "loss": 0.034368,
+          "validation_balanced_top1": 0.9280509278071244
+        },
+        {
+          "epoch": 13,
+          "loss": 0.031709,
+          "validation_balanced_top1": 0.9599349857781391
+        },
+        {
+          "epoch": 14,
+          "loss": 0.038007,
+          "validation_balanced_top1": 0.9708384125694162
+        },
+        {
+          "epoch": 15,
+          "loss": 0.028623,
+          "validation_balanced_top1": 0.9580613120231162
+        },
+        {
+          "epoch": 16,
+          "loss": 0.030881,
+          "validation_balanced_top1": 0.9597182717052689
+        },
+        {
+          "epoch": 17,
+          "loss": 0.036508,
+          "validation_balanced_top1": 0.9408189986003883
+        },
+        {
+          "epoch": 18,
+          "loss": 0.029414,
+          "validation_balanced_top1": 0.9550544042620435
+        },
+        {
+          "epoch": 19,
+          "loss": 0.030795,
+          "validation_balanced_top1": 0.9502731500293468
+        },
+        {
+          "epoch": 20,
+          "loss": 0.031327,
+          "validation_balanced_top1": 0.9566120366607973
+        }
+      ],
+      "weights": "C:\\Users\\LENOVO\\node-projects\\pretty-ballerinas\\pretty-reco-ml\\local\\outputs\\recognition_eval\\projections\\cycle1\\toe_shape_cycle1.pt",
+      "baseline": {
+        "view": {
+          "count": 474,
+          "top1": 0.8523206751054853,
+          "top5": 0.9746835443037974,
+          "balanced_top1": 0.7699128628832002,
+          "per_class": {
+            "pointed": {
+              "count": 230,
+              "correct": 201,
+              "accuracy": 0.8739130434782608
+            },
+            "round": {
+              "count": 214,
+              "correct": 186,
+              "accuracy": 0.8691588785046729
+            },
+            "square": {
+              "count": 30,
+              "correct": 17,
+              "accuracy": 0.5666666666666667
+            }
+          }
+        },
+        "model_balanced": {
+          "count": 237,
+          "top1": 0.8523206751054853,
+          "top5": 0.9746835443037974,
+          "balanced_top1": 0.7699128628832002,
+          "per_class": {
+            "pointed": {
+              "count": 115,
+              "accuracy": 0.8739130434782608
+            },
+            "round": {
+              "count": 107,
+              "accuracy": 0.8691588785046729
+            },
+            "square": {
+              "count": 15,
+              "accuracy": 0.5666666666666667
+            }
+          }
+        },
+        "by_view": {
+          "main": {
+            "count": 237,
+            "top1": 0.8945147679324894,
+            "top5": 0.9789029535864979,
+            "balanced_top1": 0.8094270621698496,
+            "per_class": {
+              "pointed": {
+                "count": 115,
+                "correct": 106,
+                "accuracy": 0.9217391304347826
+              },
+              "round": {
+                "count": 107,
+                "correct": 97,
+                "accuracy": 0.9065420560747663
+              },
+              "square": {
+                "count": 15,
+                "correct": 9,
+                "accuracy": 0.6
+              }
+            }
+          },
+          "side": {
+            "count": 237,
+            "top1": 0.810126582278481,
+            "top5": 0.9704641350210971,
+            "balanced_top1": 0.7303986635965506,
+            "per_class": {
+              "pointed": {
+                "count": 115,
+                "correct": 95,
+                "accuracy": 0.8260869565217391
+              },
+              "round": {
+                "count": 107,
+                "correct": 89,
+                "accuracy": 0.8317757009345794
+              },
+              "square": {
+                "count": 15,
+                "correct": 8,
+                "accuracy": 0.5333333333333333
+              }
+            }
+          }
+        },
+        "confusion": {
+          "pointed": {
+            "pointed": 201,
+            "round": 28,
+            "square": 1
+          },
+          "round": {
+            "pointed": 19,
+            "round": 186,
+            "square": 9
+          },
+          "square": {
+            "pointed": 1,
+            "round": 12,
+            "square": 17
+          }
+        },
+        "query_models": 237,
+        "query_views": 474
+      },
+      "projected": {
+        "view": {
+          "count": 474,
+          "top1": 0.959915611814346,
+          "top5": 0.989451476793249,
+          "balanced_top1": 0.9708384125694162,
+          "per_class": {
+            "pointed": {
+              "count": 230,
+              "correct": 226,
+              "accuracy": 0.9826086956521739
+            },
+            "round": {
+              "count": 214,
+              "correct": 199,
+              "accuracy": 0.9299065420560748
+            },
+            "square": {
+              "count": 30,
+              "correct": 30,
+              "accuracy": 1.0
+            }
+          }
+        },
+        "model_balanced": {
+          "count": 237,
+          "top1": 0.959915611814346,
+          "top5": 0.989451476793249,
+          "balanced_top1": 0.9708384125694162,
+          "per_class": {
+            "pointed": {
+              "count": 115,
+              "accuracy": 0.9826086956521739
+            },
+            "round": {
+              "count": 107,
+              "accuracy": 0.9299065420560748
+            },
+            "square": {
+              "count": 15,
+              "accuracy": 1.0
+            }
+          }
+        },
+        "by_view": {
+          "main": {
+            "count": 237,
+            "top1": 0.9789029535864979,
+            "top5": 0.9957805907172996,
+            "balanced_top1": 0.9848571041582014,
+            "per_class": {
+              "pointed": {
+                "count": 115,
+                "correct": 113,
+                "accuracy": 0.9826086956521739
+              },
+              "round": {
+                "count": 107,
+                "correct": 104,
+                "accuracy": 0.9719626168224299
+              },
+              "square": {
+                "count": 15,
+                "correct": 15,
+                "accuracy": 1.0
+              }
+            }
+          },
+          "side": {
+            "count": 237,
+            "top1": 0.9409282700421941,
+            "top5": 0.9831223628691983,
+            "balanced_top1": 0.9568197209806312,
+            "per_class": {
+              "pointed": {
+                "count": 115,
+                "correct": 113,
+                "accuracy": 0.9826086956521739
+              },
+              "round": {
+                "count": 107,
+                "correct": 95,
+                "accuracy": 0.8878504672897196
+              },
+              "square": {
+                "count": 15,
+                "correct": 15,
+                "accuracy": 1.0
+              }
+            }
+          }
+        },
+        "confusion": {
+          "pointed": {
+            "pointed": 226,
+            "round": 3,
+            "square": 1
+          },
+          "round": {
+            "pointed": 6,
+            "round": 199,
+            "square": 9
+          },
+          "square": {
+            "pointed": 0,
+            "round": 0,
+            "square": 30
+          }
+        },
+        "query_models": 237,
+        "query_views": 474
+      },
+      "baseline_pairs": {
+        "pair_rule": "maximum cosine across the two models' approved views",
+        "same_label_pairs": 12331,
+        "different_label_pairs": 15635,
+        "same_label_mean": 0.7697332964675501,
+        "different_label_mean": 0.7421657480025466,
+        "separation": 0.027567548465003422,
+        "same_label_class_coverage": {
+          "round": 5671,
+          "square": 105,
+          "pointed": 6555
+        }
+      },
+      "projected_pairs": {
+        "pair_rule": "maximum cosine across the two models' approved views",
+        "same_label_pairs": 12331,
+        "different_label_pairs": 15635,
+        "same_label_mean": 0.9206895581364641,
+        "different_label_mean": 0.24058051342719425,
+        "separation": 0.6801090447092699,
+        "same_label_class_coverage": {
+          "round": 5671,
+          "square": 105,
+          "pointed": 6555
+        }
+      }
+    }
+  },
+  "decision": {
+    "met": true,
+    "checks": {
+      "category_balanced_top1": true,
+      "toe_balanced_top1": true,
+      "category_beats_siglip": true,
+      "toe_beats_siglip": true,
+      "category_separation": true,
+      "toe_separation": true
+    }
+  },
+  "holdout": {
+    "sub_category": {
+      "models": 263,
+      "baseline": {
+        "view": {
+          "count": 706,
+          "top1": 0.8087818696883853,
+          "top5": 0.9390934844192634,
+          "balanced_top1": 0.789733822057523,
+          "per_class": {
+            "Ballerinas": {
+              "count": 234,
+              "correct": 210,
+              "accuracy": 0.8974358974358975
+            },
+            "Boots": {
+              "count": 78,
+              "correct": 71,
+              "accuracy": 0.9102564102564102
+            },
+            "Heels": {
+              "count": 92,
+              "correct": 58,
+              "accuracy": 0.6304347826086957
+            },
+            "Loafers": {
+              "count": 144,
+              "correct": 99,
+              "accuracy": 0.6875
+            },
+            "Sandals": {
+              "count": 35,
+              "correct": 26,
+              "accuracy": 0.7428571428571429
+            },
+            "Shoes": {
+              "count": 123,
+              "correct": 107,
+              "accuracy": 0.8699186991869918
+            }
+          }
+        },
+        "model_balanced": {
+          "count": 263,
+          "top1": 0.8038656527249682,
+          "top5": 0.9334600760456274,
+          "balanced_top1": 0.7914469362913968,
+          "per_class": {
+            "Ballerinas": {
+              "count": 82,
+              "accuracy": 0.8973577235772358
+            },
+            "Boots": {
+              "count": 25,
+              "accuracy": 0.91
+            },
+            "Heels": {
+              "count": 40,
+              "accuracy": 0.6354166666666667
+            },
+            "Loafers": {
+              "count": 59,
+              "accuracy": 0.7274011299435028
+            },
+            "Sandals": {
+              "count": 16,
+              "accuracy": 0.71875
+            },
+            "Shoes": {
+              "count": 41,
+              "accuracy": 0.8597560975609756
+            }
+          }
+        },
+        "by_view": {
+          "main": {
+            "count": 263,
+            "top1": 0.7604562737642585,
+            "top5": 0.9125475285171103,
+            "balanced_top1": 0.7526884387487942,
+            "per_class": {
+              "Ballerinas": {
+                "count": 82,
+                "correct": 70,
+                "accuracy": 0.8536585365853658
+              },
+              "Boots": {
+                "count": 25,
+                "correct": 22,
+                "accuracy": 0.88
+              },
+              "Heels": {
+                "count": 40,
+                "correct": 18,
+                "accuracy": 0.45
+              },
+              "Loafers": {
+                "count": 59,
+                "correct": 43,
+                "accuracy": 0.7288135593220338
+              },
+              "Sandals": {
+                "count": 16,
+                "correct": 12,
+                "accuracy": 0.75
+              },
+              "Shoes": {
+                "count": 41,
+                "correct": 35,
+                "accuracy": 0.8536585365853658
+              }
+            }
+          },
+          "pers": {
+            "count": 105,
+            "top1": 0.8,
+            "top5": 0.9809523809523809,
+            "balanced_top1": 0.7943722943722943,
+            "per_class": {
+              "Ballerinas": {
+                "count": 42,
+                "correct": 36,
+                "accuracy": 0.8571428571428571
+              },
+              "Boots": {
+                "count": 14,
+                "correct": 14,
+                "accuracy": 1.0
+              },
+              "Heels": {
+                "count": 8,
+                "correct": 5,
+                "accuracy": 0.625
+              },
+              "Loafers": {
+                "count": 16,
+                "correct": 6,
+                "accuracy": 0.375
+              },
+              "Sandals": {
+                "count": 3,
+                "correct": 3,
+                "accuracy": 1.0
+              },
+              "Shoes": {
+                "count": 22,
+                "correct": 20,
+                "accuracy": 0.9090909090909091
+              }
+            }
+          },
+          "side": {
+            "count": 263,
+            "top1": 0.870722433460076,
+            "top5": 0.9467680608365019,
+            "balanced_top1": 0.8528808391897478,
+            "per_class": {
+              "Ballerinas": {
+                "count": 82,
+                "correct": 79,
+                "accuracy": 0.9634146341463414
+              },
+              "Boots": {
+                "count": 25,
+                "correct": 25,
+                "accuracy": 1.0
+              },
+              "Heels": {
+                "count": 40,
+                "correct": 34,
+                "accuracy": 0.85
+              },
+              "Loafers": {
+                "count": 59,
+                "correct": 45,
+                "accuracy": 0.7627118644067796
+              },
+              "Sandals": {
+                "count": 16,
+                "correct": 11,
+                "accuracy": 0.6875
+              },
+              "Shoes": {
+                "count": 41,
+                "correct": 35,
+                "accuracy": 0.8536585365853658
+              }
+            }
+          },
+          "det": {
+            "count": 75,
+            "top1": 0.7733333333333333,
+            "top5": 0.9466666666666667,
+            "balanced_top1": 0.650375939849624,
+            "per_class": {
+              "Ballerinas": {
+                "count": 28,
+                "correct": 25,
+                "accuracy": 0.8928571428571429
+              },
+              "Boots": {
+                "count": 14,
+                "correct": 10,
+                "accuracy": 0.7142857142857143
+              },
+              "Heels": {
+                "count": 4,
+                "correct": 1,
+                "accuracy": 0.25
+              },
+              "Loafers": {
+                "count": 10,
+                "correct": 5,
+                "accuracy": 0.5
+              },
+              "Sandals": {
+                "count": 0,
+                "correct": 0,
+                "accuracy": null
+              },
+              "Shoes": {
+                "count": 19,
+                "correct": 17,
+                "accuracy": 0.8947368421052632
+              }
+            }
+          }
+        },
+        "confusion": {
+          "Ballerinas": {
+            "Ballerinas": 210,
+            "Boots": 0,
+            "Heels": 8,
+            "Loafers": 14,
+            "Sandals": 1,
+            "Shoes": 1
+          },
+          "Boots": {
+            "Ballerinas": 2,
+            "Boots": 71,
+            "Heels": 0,
+            "Loafers": 1,
+            "Sandals": 0,
+            "Shoes": 4
+          },
+          "Heels": {
+            "Ballerinas": 30,
+            "Boots": 0,
+            "Heels": 58,
+            "Loafers": 3,
+            "Sandals": 1,
+            "Shoes": 0
+          },
+          "Loafers": {
+            "Ballerinas": 40,
+            "Boots": 0,
+            "Heels": 3,
+            "Loafers": 99,
+            "Sandals": 0,
+            "Shoes": 2
+          },
+          "Sandals": {
+            "Ballerinas": 0,
+            "Boots": 0,
+            "Heels": 3,
+            "Loafers": 6,
+            "Sandals": 26,
+            "Shoes": 0
+          },
+          "Shoes": {
+            "Ballerinas": 7,
+            "Boots": 0,
+            "Heels": 1,
+            "Loafers": 8,
+            "Sandals": 0,
+            "Shoes": 107
+          }
+        },
+        "query_models": 263,
+        "query_views": 706
+      },
+      "projected": {
+        "view": {
+          "count": 706,
+          "top1": 0.8909348441926346,
+          "top5": 0.9405099150141643,
+          "balanced_top1": 0.8587811632615451,
+          "per_class": {
+            "Ballerinas": {
+              "count": 234,
+              "correct": 222,
+              "accuracy": 0.9487179487179487
+            },
+            "Boots": {
+              "count": 78,
+              "correct": 77,
+              "accuracy": 0.9871794871794872
+            },
+            "Heels": {
+              "count": 92,
+              "correct": 62,
+              "accuracy": 0.6739130434782609
+            },
+            "Loafers": {
+              "count": 144,
+              "correct": 124,
+              "accuracy": 0.8611111111111112
+            },
+            "Sandals": {
+              "count": 35,
+              "correct": 25,
+              "accuracy": 0.7142857142857143
+            },
+            "Shoes": {
+              "count": 123,
+              "correct": 119,
+              "accuracy": 0.967479674796748
+            }
+          }
+        },
+        "model_balanced": {
+          "count": 263,
+          "top1": 0.8821292775665399,
+          "top5": 0.9315589353612167,
+          "balanced_top1": 0.8578379495659364,
+          "per_class": {
+            "Ballerinas": {
+              "count": 82,
+              "accuracy": 0.9502032520325204
+            },
+            "Boots": {
+              "count": 25,
+              "accuracy": 0.99
+            },
+            "Heels": {
+              "count": 40,
+              "accuracy": 0.6708333333333333
+            },
+            "Loafers": {
+              "count": 59,
+              "accuracy": 0.8728813559322034
+            },
+            "Sandals": {
+              "count": 16,
+              "accuracy": 0.6875
+            },
+            "Shoes": {
+              "count": 41,
+              "accuracy": 0.975609756097561
+            }
+          }
+        },
+        "by_view": {
+          "main": {
+            "count": 263,
+            "top1": 0.8479087452471483,
+            "top5": 0.9125475285171103,
+            "balanced_top1": 0.8210081645307978,
+            "per_class": {
+              "Ballerinas": {
+                "count": 82,
+                "correct": 77,
+                "accuracy": 0.9390243902439024
+              },
+              "Boots": {
+                "count": 25,
+                "correct": 25,
+                "accuracy": 1.0
+              },
+              "Heels": {
+                "count": 40,
+                "correct": 18,
+                "accuracy": 0.45
+              },
+              "Loafers": {
+                "count": 59,
+                "correct": 53,
+                "accuracy": 0.8983050847457628
+              },
+              "Sandals": {
+                "count": 16,
+                "correct": 11,
+                "accuracy": 0.6875
+              },
+              "Shoes": {
+                "count": 41,
+                "correct": 39,
+                "accuracy": 0.9512195121951219
+              }
+            }
+          },
+          "pers": {
+            "count": 105,
+            "top1": 0.9047619047619048,
+            "top5": 0.9714285714285714,
+            "balanced_top1": 0.8971861471861472,
+            "per_class": {
+              "Ballerinas": {
+                "count": 42,
+                "correct": 39,
+                "accuracy": 0.9285714285714286
+              },
+              "Boots": {
+                "count": 14,
+                "correct": 14,
+                "accuracy": 1.0
+              },
+              "Heels": {
+                "count": 8,
+                "correct": 6,
+                "accuracy": 0.75
+              },
+              "Loafers": {
+                "count": 16,
+                "correct": 12,
+                "accuracy": 0.75
+              },
+              "Sandals": {
+                "count": 3,
+                "correct": 3,
+                "accuracy": 1.0
+              },
+              "Shoes": {
+                "count": 22,
+                "correct": 21,
+                "accuracy": 0.9545454545454546
+              }
+            }
+          },
+          "side": {
+            "count": 263,
+            "top1": 0.9201520912547528,
+            "top5": 0.9505703422053232,
+            "balanced_top1": 0.8942202356345597,
+            "per_class": {
+              "Ballerinas": {
+                "count": 82,
+                "correct": 81,
+                "accuracy": 0.9878048780487805
+              },
+              "Boots": {
+                "count": 25,
+                "correct": 25,
+                "accuracy": 1.0
+              },
+              "Heels": {
+                "count": 40,
+                "correct": 34,
+                "accuracy": 0.85
+              },
+              "Loafers": {
+                "count": 59,
+                "correct": 51,
+                "accuracy": 0.864406779661017
+              },
+              "Sandals": {
+                "count": 16,
+                "correct": 11,
+                "accuracy": 0.6875
+              },
+              "Shoes": {
+                "count": 41,
+                "correct": 40,
+                "accuracy": 0.975609756097561
+              }
+            }
+          },
+          "det": {
+            "count": 75,
+            "top1": 0.92,
+            "top5": 0.96,
+            "balanced_top1": 0.9242857142857144,
+            "per_class": {
+              "Ballerinas": {
+                "count": 28,
+                "correct": 25,
+                "accuracy": 0.8928571428571429
+              },
+              "Boots": {
+                "count": 14,
+                "correct": 13,
+                "accuracy": 0.9285714285714286
+              },
+              "Heels": {
+                "count": 4,
+                "correct": 4,
+                "accuracy": 1.0
+              },
+              "Loafers": {
+                "count": 10,
+                "correct": 8,
+                "accuracy": 0.8
+              },
+              "Sandals": {
+                "count": 0,
+                "correct": 0,
+                "accuracy": null
+              },
+              "Shoes": {
+                "count": 19,
+                "correct": 19,
+                "accuracy": 1.0
+              }
+            }
+          }
+        },
+        "confusion": {
+          "Ballerinas": {
+            "Ballerinas": 222,
+            "Boots": 0,
+            "Heels": 4,
+            "Loafers": 3,
+            "Sandals": 3,
+            "Shoes": 2
+          },
+          "Boots": {
+            "Ballerinas": 0,
+            "Boots": 77,
+            "Heels": 0,
+            "Loafers": 0,
+            "Sandals": 0,
+            "Shoes": 1
+          },
+          "Heels": {
+            "Ballerinas": 23,
+            "Boots": 0,
+            "Heels": 62,
+            "Loafers": 7,
+            "Sandals": 0,
+            "Shoes": 0
+          },
+          "Loafers": {
+            "Ballerinas": 11,
+            "Boots": 0,
+            "Heels": 3,
+            "Loafers": 124,
+            "Sandals": 0,
+            "Shoes": 6
+          },
+          "Sandals": {
+            "Ballerinas": 2,
+            "Boots": 0,
+            "Heels": 2,
+            "Loafers": 6,
+            "Sandals": 25,
+            "Shoes": 0
+          },
+          "Shoes": {
+            "Ballerinas": 0,
+            "Boots": 0,
+            "Heels": 0,
+            "Loafers": 4,
+            "Sandals": 0,
+            "Shoes": 119
+          }
+        },
+        "query_models": 263,
+        "query_views": 706
+      }
+    },
+    "toe_shape": {
+      "models": 263,
+      "baseline": {
+        "view": {
+          "count": 706,
+          "top1": 0.8215297450424929,
+          "top5": 0.9631728045325779,
+          "balanced_top1": 0.769256020633876,
+          "per_class": {
+            "pointed": {
+              "count": 356,
+              "correct": 325,
+              "accuracy": 0.9129213483146067
+            },
+            "round": {
+              "count": 249,
+              "correct": 192,
+              "accuracy": 0.7710843373493976
+            },
+            "square": {
+              "count": 101,
+              "correct": 63,
+              "accuracy": 0.6237623762376238
+            }
+          }
+        },
+        "model_balanced": {
+          "count": 263,
+          "top1": 0.8159062103929025,
+          "top5": 0.95595690747782,
+          "balanced_top1": 0.7488372122873764,
+          "per_class": {
+            "pointed": {
+              "count": 134,
+              "accuracy": 0.9154228855721394
+            },
+            "round": {
+              "count": 95,
+              "accuracy": 0.7649122807017544
+            },
+            "square": {
+              "count": 34,
+              "accuracy": 0.5661764705882353
+            }
+          }
+        },
+        "by_view": {
+          "main": {
+            "count": 263,
+            "top1": 0.8479087452471483,
+            "top5": 0.9619771863117871,
+            "balanced_top1": 0.7859818554287387,
+            "per_class": {
+              "pointed": {
+                "count": 134,
+                "correct": 126,
+                "accuracy": 0.9402985074626866
+              },
+              "round": {
+                "count": 95,
+                "correct": 76,
+                "accuracy": 0.8
+              },
+              "square": {
+                "count": 34,
+                "correct": 21,
+                "accuracy": 0.6176470588235294
+              }
+            }
+          },
+          "pers": {
+            "count": 105,
+            "top1": 0.8380952380952381,
+            "top5": 0.9809523809523809,
+            "balanced_top1": 0.8019079685746352,
+            "per_class": {
+              "pointed": {
+                "count": 54,
+                "correct": 50,
+                "accuracy": 0.9259259259259259
+              },
+              "round": {
+                "count": 33,
+                "correct": 25,
+                "accuracy": 0.7575757575757576
+              },
+              "square": {
+                "count": 18,
+                "correct": 13,
+                "accuracy": 0.7222222222222222
+              }
+            }
+          },
+          "side": {
+            "count": 263,
+            "top1": 0.7984790874524715,
+            "top5": 0.9467680608365019,
+            "balanced_top1": 0.7265884201284599,
+            "per_class": {
+              "pointed": {
+                "count": 134,
+                "correct": 121,
+                "accuracy": 0.9029850746268657
+              },
+              "round": {
+                "count": 95,
+                "correct": 71,
+                "accuracy": 0.7473684210526316
+              },
+              "square": {
+                "count": 34,
+                "correct": 18,
+                "accuracy": 0.5294117647058824
+              }
+            }
+          },
+          "det": {
+            "count": 75,
+            "top1": 0.7866666666666666,
+            "top5": 1.0,
+            "balanced_top1": 0.7753645047762694,
+            "per_class": {
+              "pointed": {
+                "count": 34,
+                "correct": 28,
+                "accuracy": 0.8235294117647058
+              },
+              "round": {
+                "count": 26,
+                "correct": 20,
+                "accuracy": 0.7692307692307693
+              },
+              "square": {
+                "count": 15,
+                "correct": 11,
+                "accuracy": 0.7333333333333333
+              }
+            }
+          }
+        },
+        "confusion": {
+          "pointed": {
+            "pointed": 325,
+            "round": 15,
+            "square": 16
+          },
+          "round": {
+            "pointed": 35,
+            "round": 192,
+            "square": 22
+          },
+          "square": {
+            "pointed": 20,
+            "round": 18,
+            "square": 63
+          }
+        },
+        "query_models": 263,
+        "query_views": 706
+      },
+      "projected": {
+        "view": {
+          "count": 706,
+          "top1": 0.9206798866855525,
+          "top5": 0.9631728045325779,
+          "balanced_top1": 0.8642727173759748,
+          "per_class": {
+            "pointed": {
+              "count": 356,
+              "correct": 351,
+              "accuracy": 0.9859550561797753
+            },
+            "round": {
+              "count": 249,
+              "correct": 230,
+              "accuracy": 0.9236947791164659
+            },
+            "square": {
+              "count": 101,
+              "correct": 69,
+              "accuracy": 0.6831683168316832
+            }
+          }
+        },
+        "model_balanced": {
+          "count": 263,
+          "top1": 0.9182509505703422,
+          "top5": 0.9607097591888466,
+          "balanced_top1": 0.8452203636102255,
+          "per_class": {
+            "pointed": {
+              "count": 134,
+              "accuracy": 0.9894278606965174
+            },
+            "round": {
+              "count": 95,
+              "accuracy": 0.9236842105263158
+            },
+            "square": {
+              "count": 34,
+              "accuracy": 0.6225490196078431
+            }
+          }
+        },
+        "by_view": {
+          "main": {
+            "count": 263,
+            "top1": 0.9467680608365019,
+            "top5": 0.9809885931558935,
+            "balanced_top1": 0.888946906335197,
+            "per_class": {
+              "pointed": {
+                "count": 134,
+                "correct": 133,
+                "accuracy": 0.9925373134328358
+              },
+              "round": {
+                "count": 95,
+                "correct": 92,
+                "accuracy": 0.968421052631579
+              },
+              "square": {
+                "count": 34,
+                "correct": 24,
+                "accuracy": 0.7058823529411765
+              }
+            }
+          },
+          "pers": {
+            "count": 105,
+            "top1": 0.9333333333333333,
+            "top5": 0.9523809523809523,
+            "balanced_top1": 0.8956228956228957,
+            "per_class": {
+              "pointed": {
+                "count": 54,
+                "correct": 54,
+                "accuracy": 1.0
+              },
+              "round": {
+                "count": 33,
+                "correct": 30,
+                "accuracy": 0.9090909090909091
+              },
+              "square": {
+                "count": 18,
+                "correct": 14,
+                "accuracy": 0.7777777777777778
+              }
+            }
+          },
+          "side": {
+            "count": 263,
+            "top1": 0.8783269961977186,
+            "top5": 0.9429657794676806,
+            "balanced_top1": 0.7900605332470773,
+            "per_class": {
+              "pointed": {
+                "count": 134,
+                "correct": 131,
+                "accuracy": 0.9776119402985075
+              },
+              "round": {
+                "count": 95,
+                "correct": 82,
+                "accuracy": 0.8631578947368421
+              },
+              "square": {
+                "count": 34,
+                "correct": 18,
+                "accuracy": 0.5294117647058824
+              }
+            }
+          },
+          "det": {
+            "count": 75,
+            "top1": 0.96,
+            "top5": 0.9866666666666667,
+            "balanced_top1": 0.9457516339869282,
+            "per_class": {
+              "pointed": {
+                "count": 34,
+                "correct": 33,
+                "accuracy": 0.9705882352941176
+              },
+              "round": {
+                "count": 26,
+                "correct": 26,
+                "accuracy": 1.0
+              },
+              "square": {
+                "count": 15,
+                "correct": 13,
+                "accuracy": 0.8666666666666667
+              }
+            }
+          }
+        },
+        "confusion": {
+          "pointed": {
+            "pointed": 351,
+            "round": 3,
+            "square": 2
+          },
+          "round": {
+            "pointed": 10,
+            "round": 230,
+            "square": 9
+          },
+          "square": {
+            "pointed": 4,
+            "round": 28,
+            "square": 69
+          }
+        },
+        "query_models": 263,
+        "query_views": 706
+      }
+    }
+  }
+}

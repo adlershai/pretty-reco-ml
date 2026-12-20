@@ -80,8 +80,19 @@ def validation_status(pinned: set[int], manifest: list[dict[str, Any]]) -> dict[
     overlap = sorted(pinned_ids & holdout)
     missing = sorted(model_id for model_id in pinned_ids if model_id not in by_id)
     moved = []
+    reserved_excluded = []
     for model_id in sorted(pinned_ids - holdout - set(missing)):
         row = by_id[model_id]
+        if row.get("split") == "excluded" and row.get("category") in NON_TRAINING_CATEGORIES:
+            reserved_excluded.append(
+                {
+                    "model_id": model_id,
+                    "model": row.get("model") or "",
+                    "category": row.get("category"),
+                    "split": row.get("split"),
+                }
+            )
+            continue
         if row.get("split") != "train":
             moved.append(
                 {
@@ -92,19 +103,35 @@ def validation_status(pinned: set[int], manifest: list[dict[str, Any]]) -> dict[
             )
     return {
         "pinned": len(pinned_ids),
-        "still_train": len(pinned_ids) - len(overlap) - len(missing) - len(moved),
+        "still_train": len(pinned_ids) - len(overlap) - len(missing) - len(moved) - len(reserved_excluded),
         "preserved": not overlap and not missing and not moved,
         "overlap_holdout": overlap,
         "missing_from_catalog": missing,
         "moved_off_train": moved,
+        "reserved_excluded": reserved_excluded,
     }
 
 
 def holdout_status(pinned: set[int], manifest: list[dict[str, Any]]) -> dict[str, Any]:
     """Pinned ids stay held out. Newly eligible models must not join that set."""
+    by_id = {int(row["model_id"]): row for row in manifest}
     current = {int(row["model_id"]) for row in manifest if row.get("split") == "held_out"}
     pinned_ids = {int(model_id) for model_id in pinned}
-    missing = sorted(pinned_ids - current)
+    reserved_excluded = []
+    missing = []
+    for model_id in sorted(pinned_ids - current):
+        row = by_id.get(model_id)
+        if row and row.get("split") == "excluded" and row.get("category") in NON_TRAINING_CATEGORIES:
+            reserved_excluded.append(
+                {
+                    "model_id": model_id,
+                    "model": row.get("model") or "",
+                    "category": row.get("category"),
+                    "split": row.get("split"),
+                }
+            )
+            continue
+        missing.append(model_id)
     unexpected = sorted(current - pinned_ids)
     return {
         "pinned": len(pinned_ids),
@@ -112,6 +139,7 @@ def holdout_status(pinned: set[int], manifest: list[dict[str, Any]]) -> dict[str
         "preserved": not missing and not unexpected,
         "missing_from_holdout": missing,
         "unexpected_holdout": unexpected,
+        "reserved_excluded": reserved_excluded,
     }
 
 

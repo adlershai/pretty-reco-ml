@@ -9,10 +9,13 @@ from evaluation.toe_label_review import (
     confirmation_note,
     confirmation_report,
     disagreeing_styles,
+    normalize_decisions,
+    render_decisions_csv,
     render_html,
     round_square_pairs,
     style_code,
     verified_notes,
+    write_decisions,
 )
 
 
@@ -119,5 +122,27 @@ def test_html_includes_the_criteria_and_named_cases():
     assert SIMILARITY_NOTE in page
     assert "high cosine is not a correction" in page
     assert "source manual" not in page
+    assert 'data-model="49201_B"' in page
+    assert "Save decisions" in page
+    assert "pagehide" in page
+    assert "keepalive: true" in page
+    assert "change to square" in page
     for code in CHECK_MODELS:
         assert code in page
+
+
+def test_decisions_keep_one_row_per_model_and_quote_comments(tmp_path):
+    rows = normalize_decisions(
+        [
+            {"model": "52026_005", "model_id": 9, "current_toe": "square", "decision": "", "comment": ""},
+            {"model": "51517_004", "current_toe": "round", "decision": "square", "comment": "soft, square"},
+            {"model": "51517_004", "decision": "round", "comment": "duplicate"},
+            {"model": "52199_002", "decision": "", "comment": "look again"},
+        ]
+    )
+    assert [row["model"] for row in rows] == ["51517_004", "52199_002"]
+    assert 'soft, square' in render_decisions_csv(rows)
+    assert '"soft, square"' in render_decisions_csv(rows)
+    written = write_decisions(tmp_path, rows)
+    assert written["rows"] == 2
+    assert "51517_004\tsquare\tround" in (tmp_path / "decisions.txt").read_text(encoding="utf-8")

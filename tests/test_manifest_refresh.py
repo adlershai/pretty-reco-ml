@@ -167,6 +167,31 @@ def test_detail_view_is_recorded_without_moving_the_holdout() -> None:
     assert coverage(current)["views_embedded"]["det"] == 2
 
 
+def test_reserved_girls_ids_stay_pinned_and_leave_the_cohort() -> None:
+    models = [
+        {"id": 1, "model": "A", "main_category": "WOMEN", "sub_category": "Heels", "toe_shape": "round"},
+        {"id": 2, "model": "B", "main_category": "WOMEN", "sub_category": "Heels", "toe_shape": "pointed"},
+        {"id": 3, "model": "C", "main_category": "WOMEN", "sub_category": "Heels", "toe_shape": "square"},
+        {"id": 4, "model": "GIRL-HOLD", "main_category": "CHILDREN", "sub_category": "Ballerinas", "toe_shape": "round"},
+        {"id": 5, "model": "GIRL-VAL", "main_category": "CHILDREN", "sub_category": "Ballerinas", "toe_shape": "round"},
+    ]
+    keys = [(index, "main") for index in range(1, 6)]
+    manifest = build_manifest(models, keys, held_out_ids={4}, toe_shape_status="present")
+    holdout = holdout_status({4}, manifest)
+    validation = validation_status({5}, manifest)
+    assert holdout["preserved"] is True
+    assert holdout["held_out"] == 0
+    assert holdout["reserved_excluded"][0]["model"] == "GIRL-HOLD"
+    assert validation["preserved"] is True
+    assert validation["still_train"] == 0
+    assert validation["reserved_excluded"][0]["model"] == "GIRL-VAL"
+    assert {row["model"]: row["split"] for row in manifest if row["model"] in {"A", "B", "C"}} == {
+        "A": "train",
+        "B": "train",
+        "C": "train",
+    }
+
+
 def test_pinned_validation_stays_in_train_and_out_of_holdout() -> None:
     manifest = _manifest()
     clean = validation_status({1}, manifest)
