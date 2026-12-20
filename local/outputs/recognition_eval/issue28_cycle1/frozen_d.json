@@ -1,0 +1,33 @@
+{
+  "issue": 28,
+  "selected": "D",
+  "weights": {
+    "visual": 0.7,
+    "category": 0.15,
+    "toe": 0.15
+  },
+  "selection_cohort": "validation on-feet",
+  "selection_queries": 157,
+  "validation_recall@10": {
+    "A": 0.7197452229299363,
+    "D": 0.8726114649681529
+  },
+  "no_cycle_2": true,
+  "retraining": false,
+  "further_weight_tuning": false,
+  "embedding_model": "google/siglip-base-patch16-224",
+  "manifest": "fbe934091c1d20e1",
+  "projection_config": "local/outputs/recognition_eval/projections/cycle1/config.json",
+  "projections": {
+    "sub_category_cycle1.pt": "231A5B0D2C39336D5B56B0C1D34EA4AE88AE08C538CFC9900E7382F35318EF53",
+    "toe_shape_cycle1.pt": "8956F9E21697320834443F4D41A1DBB657D8DC529FFCD7B8E3B05812715E3F85"
+  },
+  "gallery": {
+    "models": 2728,
+    "images": 7899,
+    "views": ["main", "pers", "side", "det"],
+    "onfeet_indexed": false
+  },
+  "production_ranking_changed": false,
+  "acceptance_testing": "separate issue"
+}
