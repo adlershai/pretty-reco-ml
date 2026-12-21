@@ -109,6 +109,9 @@ async def require_api_key(x_api_key: str | None = Header(default=None, alias="X-
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     logger.info("loading vision encoder")
+    logging.getLogger("embeddings.identify").setLevel(logging.INFO)
+    logging.getLogger("embeddings.online_models").setLevel(logging.INFO)
+    logging.getLogger("embeddings.watermark").setLevel(logging.INFO)
     app.state.encoder = VisionEncoder()
     logger.info("loading recommender")
     app.state.recommender = RecommenderService.load()

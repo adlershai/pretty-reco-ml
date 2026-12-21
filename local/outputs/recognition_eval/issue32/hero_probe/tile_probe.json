@@ -1,0 +1,170 @@
+[
+  {
+    "model_id": 2879,
+    "model": "49166_013",
+    "current_rank": 728,
+    "hero_rank": 3,
+    "gallery_rank": 12,
+    "tiles": [
+      {
+        "tile": "tl",
+        "box": [
+          75,
+          890,
+          376,
+          1190
+        ],
+        "rank": 6,
+        "top1": "46454_BJ",
+        "path": "local\\outputs\\recognition_eval\\issue32\\hero_probe\\2879_tile_tl.jpg"
+      },
+      {
+        "tile": "tr",
+        "box": [
+          400,
+          890,
+          704,
+          1190
+        ],
+        "rank": 9,
+        "top1": "50114_001",
+        "path": "local\\outputs\\recognition_eval\\issue32\\hero_probe\\2879_tile_tr.jpg"
+      },
+      {
+        "tile": "bl",
+        "box": [
+          75,
+          1238,
+          376,
+          1440
+        ],
+        "rank": 578,
+        "top1": "52989_002",
+        "path": "local\\outputs\\recognition_eval\\issue32\\hero_probe\\2879_tile_bl.jpg"
+      },
+      {
+        "tile": "br",
+        "box": [
+          400,
+          1238,
+          704,
+          1440
+        ],
+        "rank": 1083,
+        "top1": "40724.R",
+        "path": "local\\outputs\\recognition_eval\\issue32\\hero_probe\\2879_tile_br.jpg"
+      }
+    ],
+    "best_tile": "tl",
+    "best_tile_rank": 6,
+    "best_tile_top1": "46454_BJ"
+  },
+  {
+    "model_id": 2888,
+    "model": "52207_005",
+    "current_rank": 147,
+    "hero_rank": 1,
+    "gallery_rank": 42,
+    "tiles": [
+      {
+        "tile": "tl",
+        "box": [
+          75,
+          890,
+          376,
+          1190
+        ],
+        "rank": 1,
+        "top1": "52207_005",
+        "path": "local\\outputs\\recognition_eval\\issue32\\hero_probe\\2888_tile_tl.jpg"
+      },
+      {
+        "tile": "tr",
+        "box": [
+          400,
+          890,
+          704,
+          1190
+        ],
+        "rank": 156,
+        "top1": "53272_002",
+        "path": "local\\outputs\\recognition_eval\\issue32\\hero_probe\\2888_tile_tr.jpg"
+      },
+      {
+        "tile": "bl",
+        "box": [
+          75,
+          1238,
+          376,
+          1440
+        ],
+        "rank": 213,
+        "top1": "51737_G",
+        "path": "local\\outputs\\recognition_eval\\issue32\\hero_probe\\2888_tile_bl.jpg"
+      }
+    ],
+    "best_tile": "tl",
+    "best_tile_rank": 1,
+    "best_tile_top1": "52207_005"
+  },
+  {
+    "model_id": 2899,
+    "model": "54158_001",
+    "current_rank": 2160,
+    "hero_rank": 480,
+    "gallery_rank": 19,
+    "tiles": [
+      {
+        "tile": "tl",
+        "box": [
+          75,
+          890,
+          376,
+          1190
+        ],
+        "rank": 337,
+        "top1": "52344_C",
+        "path": "local\\outputs\\recognition_eval\\issue32\\hero_probe\\2899_tile_tl.jpg"
+      },
+      {
+        "tile": "tr",
+        "box": [
+          400,
+          890,
+          704,
+          1190
+        ],
+        "rank": 11,
+        "top1": "53564_001",
+        "path": "local\\outputs\\recognition_eval\\issue32\\hero_probe\\2899_tile_tr.jpg"
+      },
+      {
+        "tile": "bl",
+        "box": [
+          75,
+          1238,
+          376,
+          1440
+        ],
+        "rank": 400,
+        "top1": "51074_F",
+        "path": "local\\outputs\\recognition_eval\\issue32\\hero_probe\\2899_tile_bl.jpg"
+      },
+      {
+        "tile": "br",
+        "box": [
+          400,
+          1238,
+          704,
+          1440
+        ],
+        "rank": 326,
+        "top1": "50320_F",
+        "path": "local\\outputs\\recognition_eval\\issue32\\hero_probe\\2899_tile_br.jpg"
+      }
+    ],
+    "best_tile": "tr",
+    "best_tile_rank": 11,
+    "best_tile_top1": "53564_001"
+  }
+]

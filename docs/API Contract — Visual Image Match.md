@@ -59,6 +59,12 @@ Footwear:
 }
 ```
 
+`match` is null until `/match/image/decide`, except a hidden packshot code that passes the watermark thresholds. In that case `status` is `match`, `verifier` is null, and `watermark.accepted` is true.
+
+When the watermark is weak, missing, or names a model that is not currently online, recognition continues. Shop screenshots use the hero, or the first non-lifestyle product tile, scored with frozen D. Other inputs keep the existing crop path. Recognition keeps its Top-10, then drops codes that are not currently online. The reply can contain 10 codes or fewer. If neither path produces an online code, `status` is `uncertain` and `candidates` is empty.
+
+`watermark` records decode score, gap, accept or fallback, and the reason. Thresholds default to score `0.40` and gap `0.08` (`WATERMARK_MIN_SCORE`, `WATERMARK_MIN_GAP`).
+
 `match` is null until `/match/image/decide`. SigLIP cosine on `candidates` is retrieval similarity, not identity confidence.
 
 When `image_kind` is `garbage`, `order`, or `delivery_notice`, `verifier` is null and `candidates` is empty. Garbage requires positive irrelevance: junk/garbage prompt score beats footwear by `GARBAGE_MARGIN` (0.05). A failed shoe-crop, low catalog similarity, or a scene label of garbage without that margin is not garbage. Inconclusive frames use `image_kind=unknown` with `unknown_fallback=true` and still run product retrieval + identity verification (`status=needs_verification` when candidates exist, otherwise `uncertain`). `image_kind` is `shoe` | `order` | `delivery_notice` | `garbage` | `unknown`.

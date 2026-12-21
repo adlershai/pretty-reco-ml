@@ -1,0 +1,235 @@
+{
+  "selected": "D",
+  "weights": {
+    "visual": 0.7,
+    "category": 0.15,
+    "toe": 0.15
+  },
+  "embedding_model": "google/siglip-base-patch16-224",
+  "projections": {
+    "sub_category": "231A5B0D2C39336D5B56B0C1D34EA4AE88AE08C538CFC9900E7382F35318EF53",
+    "toe_shape": "8956F9E21697320834443F4D41A1DBB657D8DC529FFCD7B8E3B05812715E3F85"
+  },
+  "runtime_seconds": 184.043,
+  "production_ranking_changed": false,
+  "rule": {
+    "product_hero": "hero",
+    "lifestyle_hero": "first non-lifestyle product tile",
+    "lifestyle_check": "corner_std > 4",
+    "score": "selected image only"
+  },
+  "gallery": {
+    "images": 7899,
+    "models": 2728,
+    "onfeet_indexed": false
+  },
+  "holdout": {
+    "queries": 75,
+    "current": {
+      "queries": 75,
+      "scored": 75,
+      "out_of_catalog": 0,
+      "not_run": 0,
+      "coverage": 1.0,
+      "primary_metric": "recall@10",
+      "recall@1": 0.10666666666666667,
+      "recall@5": 0.28,
+      "recall@10": 0.3333333333333333,
+      "mrr": 0.19030168749598636,
+      "category_mismatch_rate": null,
+      "toe_shape_mismatch_rate": null,
+      "verifier": {
+        "ran": 0,
+        "accuracy": null,
+        "abstention": null,
+        "false_acceptance": null
+      }
+    },
+    "revised": {
+      "queries": 75,
+      "scored": 75,
+      "out_of_catalog": 0,
+      "not_run": 0,
+      "coverage": 1.0,
+      "primary_metric": "recall@10",
+      "recall@1": 0.25333333333333335,
+      "recall@5": 0.52,
+      "recall@10": 0.5866666666666667,
+      "mrr": 0.37002484199122293,
+      "category_mismatch_rate": null,
+      "toe_shape_mismatch_rate": null,
+      "verifier": {
+        "ran": 0,
+        "accuracy": null,
+        "abstention": null,
+        "false_acceptance": null
+      }
+    },
+    "paired": {
+      "gain_count": 20,
+      "loss_count": 1,
+      "gains": [
+        {
+          "query_id": "screenshot:2879",
+          "model": "49166_013",
+          "before": 728,
+          "after": 3
+        },
+        {
+          "query_id": "screenshot:2885",
+          "model": "52010_006",
+          "before": 48,
+          "after": 10
+        },
+        {
+          "query_id": "screenshot:2888",
+          "model": "52207_005",
+          "before": 147,
+          "after": 1
+        },
+        {
+          "query_id": "screenshot:2889",
+          "model": "53073_006",
+          "before": 780,
+          "after": 10
+        },
+        {
+          "query_id": "screenshot:2898",
+          "model": "54101_003",
+          "before": 17,
+          "after": 3
+        },
+        {
+          "query_id": "screenshot:2900",
+          "model": "54158_002",
+          "before": 940,
+          "after": 2
+        },
+        {
+          "query_id": "screenshot:2937",
+          "model": "52792_006",
+          "before": 383,
+          "after": 2
+        },
+        {
+          "query_id": "screenshot:2940",
+          "model": "53483_004",
+          "before": 234,
+          "after": 3
+        },
+        {
+          "query_id": "screenshot:2941",
+          "model": "53603_001",
+          "before": 971,
+          "after": 2
+        },
+        {
+          "query_id": "screenshot:2943",
+          "model": "53429_004",
+          "before": 144,
+          "after": 1
+        },
+        {
+          "query_id": "screenshot:2946",
+          "model": "53803_003",
+          "before": 690,
+          "after": 1
+        },
+        {
+          "query_id": "screenshot:2948",
+          "model": "53886_001",
+          "before": 65,
+          "after": 2
+        },
+        {
+          "query_id": "screenshot:2953",
+          "model": "49872_009",
+          "before": 708,
+          "after": 7
+        },
+        {
+          "query_id": "screenshot:2955",
+          "model": "53153_003",
+          "before": 305,
+          "after": 9
+        },
+        {
+          "query_id": "screenshot:2967",
+          "model": "49610_A",
+          "before": 24,
+          "after": 1
+        },
+        {
+          "query_id": "screenshot:2968",
+          "model": "49612_001",
+          "before": 46,
+          "after": 1
+        },
+        {
+          "query_id": "screenshot:2977",
+          "model": "53820_001",
+          "before": 14,
+          "after": 1
+        },
+        {
+          "query_id": "screenshot:2980",
+          "model": "45554_007",
+          "before": 51,
+          "after": 2
+        },
+        {
+          "query_id": "screenshot:2983",
+          "model": "53162_001",
+          "before": 259,
+          "after": 5
+        },
+        {
+          "query_id": "screenshot:2986",
+          "model": "53483_005",
+          "before": 842,
+          "after": 1
+        }
+      ],
+      "losses": [
+        {
+          "query_id": "screenshot:2942",
+          "model": "50322_084",
+          "before": 3,
+          "after": 26
+        }
+      ]
+    },
+    "lifestyle_heroes": 9,
+    "product_heroes": 66,
+    "no_suitable_tile": 0,
+    "no_suitable_tile_cases": [],
+    "layout_failures": [],
+    "rank_mismatches_vs_issue32": [],
+    "rank_mismatches_vs_issue31": []
+  },
+  "wati": {
+    "queries": 61,
+    "preprocessing": "match_image",
+    "current": {
+      "queries": 61,
+      "scored": 61,
+      "out_of_catalog": 0,
+      "not_run": 0,
+      "coverage": 1.0,
+      "primary_metric": "recall@10",
+      "recall@1": 0.4426229508196721,
+      "recall@5": 0.5901639344262295,
+      "recall@10": 0.6229508196721312,
+      "mrr": 0.5018036351767012,
+      "category_mismatch_rate": null,
+      "toe_shape_mismatch_rate": null,
+      "verifier": {
+        "ran": 0,
+        "accuracy": null,
+        "abstention": null,
+        "false_acceptance": null
+      }
+    },
+    "rank_mismatches": []
+  }
+}

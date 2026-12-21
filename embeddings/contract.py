@@ -99,6 +99,18 @@ class ImageMatchPreprocessing(BaseModel):
     crop_jpeg_base64: str | None = None
 
 
+class WatermarkRead(BaseModel):
+    model: str | None = None
+    score: float | None = None
+    gap: float | None = None
+    runner_up: str | None = None
+    accepted: bool = False
+    reason: str = ""
+    target: str = ""
+    min_score: float = 0.40
+    min_gap: float = 0.08
+
+
 class ImageMatchResponse(BaseModel):
     status: Literal[
         "needs_verification",
@@ -120,6 +132,7 @@ class ImageMatchResponse(BaseModel):
     unknown_fallback: bool = False
     order: OrderExtract | None = None
     delivery: DeliveryExtract | None = None
+    watermark: WatermarkRead | None = None
 
 
 class ImageMatchDecideRequest(BaseModel):

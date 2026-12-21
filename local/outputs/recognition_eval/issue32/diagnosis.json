@@ -1,0 +1,178 @@
+{
+  "selected": "D",
+  "weights": {
+    "visual": 0.7,
+    "category": 0.15,
+    "toe": 0.15
+  },
+  "embedding_model": "google/siglip-base-patch16-224",
+  "projections": {
+    "sub_category": "231A5B0D2C39336D5B56B0C1D34EA4AE88AE08C538CFC9900E7382F35318EF53",
+    "toe_shape": "8956F9E21697320834443F4D41A1DBB657D8DC529FFCD7B8E3B05812715E3F85"
+  },
+  "runtime_seconds": 241.386,
+  "production_ranking_changed": false,
+  "holdout": {
+    "queries": 75,
+    "current": {
+      "queries": 75,
+      "scored": 75,
+      "out_of_catalog": 0,
+      "not_run": 0,
+      "coverage": 1.0,
+      "primary_metric": "recall@10",
+      "recall@1": 0.10666666666666667,
+      "recall@5": 0.28,
+      "recall@10": 0.3333333333333333,
+      "mrr": 0.19030168749598636,
+      "category_mismatch_rate": null,
+      "toe_shape_mismatch_rate": null,
+      "verifier": {
+        "ran": 0,
+        "accuracy": null,
+        "abstention": null,
+        "false_acceptance": null
+      }
+    },
+    "full": {
+      "queries": 75,
+      "scored": 75,
+      "out_of_catalog": 0,
+      "not_run": 0,
+      "coverage": 1.0,
+      "primary_metric": "recall@10",
+      "recall@1": 0.09333333333333334,
+      "recall@5": 0.21333333333333335,
+      "recall@10": 0.29333333333333333,
+      "mrr": 0.1676811337727547,
+      "category_mismatch_rate": null,
+      "toe_shape_mismatch_rate": null,
+      "verifier": {
+        "ran": 0,
+        "accuracy": null,
+        "abstention": null,
+        "false_acceptance": null
+      }
+    },
+    "oracle": {
+      "queries": 75,
+      "scored": 75,
+      "out_of_catalog": 0,
+      "not_run": 0,
+      "coverage": 1.0,
+      "primary_metric": "recall@10",
+      "recall@1": 0.36,
+      "recall@5": 0.5466666666666666,
+      "recall@10": 0.6533333333333333,
+      "mrr": 0.451346301182275,
+      "category_mismatch_rate": null,
+      "toe_shape_mismatch_rate": null,
+      "verifier": {
+        "ran": 0,
+        "accuracy": null,
+        "abstention": null,
+        "false_acceptance": null
+      }
+    },
+    "cases": {
+      "retrieval_failure": 1,
+      "crop_or_extraction_gap": 25,
+      "screenshot_top10": 25,
+      "screenshot_retrieval_gap": 24
+    },
+    "rank_mismatches_vs_issue31": []
+  },
+  "mechanism": "Current crop proposals do not isolate the product. On these tall shop screenshots the only extra crop is a near-full page panel. Original catalog views retrieve 74 of 75 models in Top-10 after self-exclusion. Of the 49 screenshot misses whose original view is Top-10, 25 recover when the best product region is scored and 24 still miss. Full-frame scoring is worse than the current crop path and loses WATI Top-10 hits.",
+  "wati": {
+    "queries": 61,
+    "current": {
+      "queries": 61,
+      "scored": 61,
+      "out_of_catalog": 0,
+      "not_run": 0,
+      "coverage": 1.0,
+      "primary_metric": "recall@10",
+      "recall@1": 0.4426229508196721,
+      "recall@5": 0.5901639344262295,
+      "recall@10": 0.6229508196721312,
+      "mrr": 0.5018036351767012,
+      "category_mismatch_rate": null,
+      "toe_shape_mismatch_rate": null,
+      "verifier": {
+        "ran": 0,
+        "accuracy": null,
+        "abstention": null,
+        "false_acceptance": null
+      }
+    },
+    "full": {
+      "queries": 61,
+      "scored": 61,
+      "out_of_catalog": 0,
+      "not_run": 0,
+      "coverage": 1.0,
+      "primary_metric": "recall@10",
+      "recall@1": 0.32786885245901637,
+      "recall@5": 0.45901639344262296,
+      "recall@10": 0.5081967213114754,
+      "mrr": 0.3992580431185737,
+      "category_mismatch_rate": null,
+      "toe_shape_mismatch_rate": null,
+      "verifier": {
+        "ran": 0,
+        "accuracy": null,
+        "abstention": null,
+        "false_acceptance": null
+      }
+    },
+    "paired": {
+      "gain_count": 0,
+      "loss_count": 7,
+      "gains": [],
+      "losses": [
+        {
+          "query_id": "wati:748",
+          "model": "52010_006",
+          "before": 5,
+          "after": 79
+        },
+        {
+          "query_id": "wati:885",
+          "model": "51591_017",
+          "before": 1,
+          "after": 12
+        },
+        {
+          "query_id": "wati:969",
+          "model": "53698_003",
+          "before": 4,
+          "after": 526
+        },
+        {
+          "query_id": "wati:1897",
+          "model": "49872_011",
+          "before": 1,
+          "after": 20
+        },
+        {
+          "query_id": "wati:1992",
+          "model": "53235_010",
+          "before": 1,
+          "after": 60
+        },
+        {
+          "query_id": "wati:2098",
+          "model": "53955_001",
+          "before": 1,
+          "after": 15
+        },
+        {
+          "query_id": "wati:9056",
+          "model": "49612_001",
+          "before": 1,
+          "after": 25
+        }
+      ]
+    }
+  }
+}
