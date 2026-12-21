@@ -455,13 +455,13 @@ def run_match(
 ) -> dict[str, Any]:
     from embeddings.worker import decode_image
 
-    retrieve_top = max(int(top), verify_top_value(verify_top))
+    from embeddings.identify import identify_image
+
     image = decode_image(image_bytes)
-    result = match_image(image, encoder, catalog, top=retrieve_top)
-    return match_result_to_dict(
-        result,
-        image_size=image.size,
-        image=image,
-        catalog=catalog,
+    return identify_image(
+        image,
+        encoder,
+        catalog,
+        top=top,
         verify_top=verify_top,
     )
