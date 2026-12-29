@@ -6,9 +6,9 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from embeddings.catalog_index import CatalogIndex
-from embeddings.identify import identify_image, online_top10
+from embeddings.identify import identify_image, online_spelling, online_top10
 from embeddings.vision_encoder import EMBEDDING_DIMENSION
-from embeddings.watermark import hide_code
+from embeddings.watermark import WatermarkRead, hide_code
 from evaluation.image_match import CatalogImage
 
 
@@ -88,6 +88,32 @@ def test_watermark_hit_returns_online_code(monkeypatch) -> None:
     assert payload["match"]["model"] == "40724_001"
     assert payload["verifier"] is None
     assert payload["watermark"]["accepted"] is True
+
+
+def test_pink_retry_reads_hero_after_failed_decode() -> None:
+    image = Image.new("RGB", (945, 2048), (248, 248, 248))
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((0, 0, 944, 360), fill=(20, 20, 22))
+    draw.rectangle((0, 380, 944, 470), fill=(255, 255, 255))
+    hero = hide_code(Image.new("RGB", (1024, 1024), (233, 224, 225)), "40724_001")
+    image.paste(hero.resize((795, 795), Image.Resampling.LANCZOS), (75, 500))
+    payload = identify_image(
+        image,
+        FakeEncoder(),
+        _catalog(),
+        online_loader=lambda: {"40724_001", "49438_006"},
+    )
+    assert payload["status"] == "match"
+    assert payload["match"]["model"] == "40724_001"
+    assert payload["watermark"]["accepted"] is True
+    assert payload["watermark"]["target"] == "pink_hero"
+
+
+def test_decoded_stamp_uses_the_online_spelling() -> None:
+    read = WatermarkRead("40724_R", 0.7, 0.02, "40724_S", True, "thresholds_passed")
+    codes = ["40724_R", "40724.R", "40724_S"]
+    assert online_spelling(read, codes, {"40724.R"}).model == "40724.R"
+    assert online_spelling(read, codes, {"40724_S"}).model == "40724_R"
 
 
 def test_offline_watermark_falls_back_and_filters_top10(monkeypatch) -> None:

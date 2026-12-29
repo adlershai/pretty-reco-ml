@@ -32,6 +32,13 @@ SHOP_HERO_MEAN = 200.0
 SHOP_TILE_MEAN = 200.0
 SHOP_PALE_TILES = 3
 BRIGHT_ROW = 180.0
+PINK_STEP = 5
+PINK_ROW = 0.45
+PINK_MIN_SIDE = 80
+PINK_MIN_WIDTH_FRAC = 0.6
+PINK_EDGE_FILL = 0.9
+PINK_TOP_CORNER_STD = 3.0
+PINK_MEAN = 180.0
 
 
 @dataclass(frozen=True)
@@ -186,6 +193,81 @@ def bright_packshot_crop(image: Image.Image) -> Image.Image | None:
     side = min(width, band)
     left = (width - side) // 2
     return rgb.crop((left, top, left + side, top + side))
+
+
+def _pink_mask(image: Image.Image) -> np.ndarray:
+    array = np.asarray(image.convert("RGB"), dtype=np.int16)
+    red, green, blue = array[:, :, 0], array[:, :, 1], array[:, :, 2]
+    return (
+        (red > 210)
+        & (red < 248)
+        & (green > 200)
+        & (green < 242)
+        & (blue > 200)
+        & (blue < 242)
+        & (np.abs(red - green) < 20)
+        & (np.abs(green - blue) < 16)
+        & (red >= green)
+    )
+
+
+def _top_corner_std(image: Image.Image, corner: int = 40) -> float:
+    luma, _sat = luma_sat(image)
+    height, width = luma.shape
+    size = min(corner, height, width)
+    patches = (luma[:size, :size], luma[:size, -size:])
+    return float(np.concatenate([patch.ravel() for patch in patches]).std())
+
+
+def _pink_square(mask: np.ndarray, row: np.ndarray, hit: int) -> CropBox | None:
+    height, width = mask.shape
+    top = hit
+    while top > 0 and hit - top < PINK_STEP and row[top - 1] >= PINK_ROW:
+        top -= 1
+    edge = mask[min(height - 1, top + 2)]
+    cols = np.where(edge)[0]
+    if cols.size == 0:
+        return None
+    left, right = int(cols[0]), int(cols[-1]) + 1
+    side = right - left
+    if side < max(PINK_MIN_SIDE, int(width * PINK_MIN_WIDTH_FRAC)):
+        return None
+    if float(edge[left:right].mean()) < PINK_EDGE_FILL:
+        return None
+    bottom = top + side
+    if bottom > height:
+        return None
+    inside = float(mask[bottom - 3, left:right].mean())
+    if inside < PINK_ROW:
+        return None
+    if bottom + 3 < height and float(mask[bottom + 3, left:right].mean()) >= PINK_ROW:
+        return None
+    return CropBox(left, top, right, bottom, "pink_hero")
+
+
+def pink_packshot_crop(image: Image.Image) -> tuple[Image.Image, CropBox] | None:
+    """Find the packshot canvas on a tall screenshot by scanning down for pink rows."""
+    rgb = image.convert("RGB")
+    width, height = rgb.size
+    if height <= width * 1.2:
+        return None
+    mask = _pink_mask(rgb)
+    row = mask.mean(axis=1)
+    y = 0
+    while y < height - PINK_MIN_SIDE:
+        if row[y] < PINK_ROW:
+            y += PINK_STEP
+            continue
+        box = _pink_square(mask, row, y)
+        if box is not None:
+            crop = crop_image(rgb, box)
+            if _mean_luma(crop) >= PINK_MEAN and _top_corner_std(crop) <= PINK_TOP_CORNER_STD:
+                return crop, box
+            y = box.bottom + PINK_STEP
+            continue
+        while y < height and row[y] >= PINK_ROW:
+            y += PINK_STEP
+    return None
 
 
 def watermark_target(image: Image.Image, shop: ShopSelection) -> tuple[Image.Image, str]:

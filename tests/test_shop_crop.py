@@ -7,7 +7,12 @@ from pathlib import Path
 import pytest
 from PIL import Image, ImageDraw
 
-from embeddings.shop_crop import select_shop_packshot, shop_layout_applicable, watermark_target
+from embeddings.shop_crop import (
+    pink_packshot_crop,
+    select_shop_packshot,
+    shop_layout_applicable,
+    watermark_target,
+)
 
 SHOP = Path("local/outputs/recognition_eval/dataset/screenshots/screenshot_2879.jpg")
 LIFESTYLE = Path("local/outputs/recognition_eval/dataset/screenshots/screenshot_2953.jpg")
@@ -55,6 +60,50 @@ def test_lifestyle_hero_uses_first_packshot_tile() -> None:
     assert shop.layout_ok is True
     assert shop.hero_lifestyle is True
     assert shop.selected == "tl"
+
+
+def _browser_shop_shot() -> Image.Image:
+    image = Image.new("RGB", (945, 2048), (248, 248, 248))
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((0, 0, 944, 360), fill=(20, 20, 22))
+    draw.rectangle((75, 500, 869, 1294), fill=(233, 224, 225))
+    draw.rectangle((75, 1340, 400, 1660), fill=(233, 224, 225))
+    return image
+
+
+def test_pink_detector_finds_hero_below_browser_chrome() -> None:
+    image = _browser_shop_shot()
+    found = pink_packshot_crop(image)
+    assert found is not None
+    crop, box = found
+    assert box.as_list() == [75, 500, 870, 1295]
+    assert crop.size == (795, 795)
+
+
+def test_pink_detector_rejects_lifestyle_top_corners() -> None:
+    image = Image.new("RGB", (945, 2048), (248, 248, 248))
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((0, 0, 944, 360), fill=(20, 20, 22))
+    draw.rectangle((75, 500, 869, 1294), fill=(233, 224, 225))
+    draw.rectangle((75, 510, 180, 620), fill=(40, 70, 90))
+    draw.rectangle((760, 510, 869, 620), fill=(30, 30, 30))
+    assert pink_packshot_crop(image) is None
+
+
+def test_pink_detector_finds_the_exact_top_edge() -> None:
+    image = Image.new("RGB", (945, 2048), (248, 248, 248))
+    ImageDraw.Draw(image).rectangle((75, 511, 869, 1305), fill=(233, 224, 225))
+    found = pink_packshot_crop(image)
+    assert found is not None
+    assert found[1].as_list() == [75, 511, 870, 1306]
+
+
+def test_pink_detector_ignores_a_tile_grid() -> None:
+    image = Image.new("RGB", (780, 1688), (255, 255, 255))
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((75, 400, 376, 700), fill=(233, 224, 225))
+    draw.rectangle((400, 400, 704, 700), fill=(233, 224, 225))
+    assert pink_packshot_crop(image) is None
 
 
 def test_whatsapp_screenshot_is_not_treated_as_a_shop_page() -> None:
