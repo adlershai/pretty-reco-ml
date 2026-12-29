@@ -63,7 +63,9 @@ Footwear:
 
 The decoder reads the hidden code against the full catalog. When that read fails, it scans the screenshot from the top for the pink packshot canvas and tries again on that crop (`watermark.target` is `pink_hero`).
 
-When the watermark is weak, missing, or names a model that is not currently online, recognition continues. Shop screenshots use the hero, or the first non-lifestyle product tile, scored with frozen D. Other screenshots use the pink packshot crop when one was found, and otherwise keep the existing crop path. Recognition keeps its Top-10, then drops codes that are not currently online. The reply can contain 10 codes or fewer. If neither path produces an online code, `status` is `uncertain` and `candidates` is empty.
+Dot and underscore spellings of a code produce the same stamp. When several catalog codes share that stamp, they are treated as one model only if they have the same `model_id`. Otherwise the read is rejected with reason `ambiguous_stamp`.
+
+When the watermark is weak, missing, ambiguous, or names a model that is not currently online, recognition continues. If the pink retry was selected as the watermark target, recognition uses that same crop, scored with frozen D. Otherwise shop screenshots use the hero, or the first non-lifestyle product tile, scored with frozen D. Other screenshots use the pink packshot crop when one was found, and otherwise keep the existing crop path. Recognition keeps its Top-10, then drops codes that are not currently online. The reply can contain 10 codes or fewer. If neither path produces an online code, `status` is `uncertain` and `candidates` is empty.
 
 `watermark` records decode score, gap, character gap, accept or fallback, and the reason. `char_gap` is how much better the winner fits than its closest competitors on the characters where their codes differ. Thresholds default to score `0.40`, gap `0.003`, and character gap `0.02` (`WATERMARK_MIN_SCORE`, `WATERMARK_MIN_GAP`, `WATERMARK_MIN_CHAR_GAP`).
 

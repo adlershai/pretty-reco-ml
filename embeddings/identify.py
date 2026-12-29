@@ -97,13 +97,27 @@ def _decode(image: Image.Image, codes: list[str]) -> WatermarkRead:
     )
 
 
-def online_spelling(read: WatermarkRead, codes: list[str], online: set[str]) -> WatermarkRead:
-    """Map a decoded stamp to the online catalog spelling when dot and underscore twins exist."""
-    if not read.model or read.model in online:
+def resolve_stamp_identity(
+    read: WatermarkRead, catalog: CatalogIndex, codes: list[str], online: set[str]
+) -> WatermarkRead:
+    """Resolve dot and underscore spellings that share one stamp.
+
+    Spellings map to each other only when they share a model_id. Distinct
+    identities cannot be told apart from the stamp, so the read is rejected.
+    """
+    if not read.accepted:
         return read
     text = stamp_text(read.model)
-    for code in codes:
-        if code in online and stamp_text(code) == text:
+    spellings = [code for code in codes if stamp_text(code) == text]
+    if len(spellings) < 2:
+        return read
+    ids = {model_id_for(catalog, code) for code in spellings}
+    if None in ids or len(ids) > 1:
+        return replace(read, accepted=False, reason="ambiguous_stamp")
+    if read.model in online:
+        return read
+    for code in spellings:
+        if code in online:
             return replace(read, model=code)
     return read
 
@@ -272,7 +286,7 @@ def identify_image(
                 read = pink_read
                 target_name = "pink_hero"
     if online is not None:
-        read = online_spelling(read, codes, online)
+        read = resolve_stamp_identity(read, catalog, codes, online)
     reason = read.reason
     accepted = False
     if online is None:
@@ -316,8 +330,11 @@ def identify_image(
     if online is None:
         return unknown_payload(base, watermark=watermark, reason=reason)
 
-    fallback_crop = shop.crop if shop.crop is not None else pink_crop
-    fallback_box = shop.box if shop.box is not None else pink_box
+    if target_name == "pink_hero" and pink_crop is not None and pink_box is not None:
+        fallback_crop, fallback_box = pink_crop, pink_box
+    else:
+        fallback_crop = shop.crop if shop.crop is not None else pink_crop
+        fallback_box = shop.box if shop.box is not None else pink_box
     if fallback_crop is not None and fallback_box is not None:
         if frozen_d_available():
             hits = search_frozen_d(fallback_crop, encoder, catalog, top=DEFAULT_TOP)
