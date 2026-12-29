@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from dataclasses import replace
 from typing import Any
 
 from PIL import Image
@@ -17,10 +18,17 @@ from embeddings.match_image import (
 )
 from embeddings.online_models import load_online_models
 from embeddings.relevance import IMAGE_KIND_DELIVERY, IMAGE_KIND_GARBAGE, IMAGE_KIND_ORDER
-from embeddings.shop_crop import select_shop_packshot, watermark_target
+from embeddings.shop_crop import pink_packshot_crop, select_shop_packshot, watermark_target
 from embeddings.verifier import build_verifier_request, crop_jpeg_base64, verify_top_value
 from embeddings.vision_encoder import VisionEncoder
-from embeddings.watermark import WatermarkRead, decode_watermark, min_gap, min_score
+from embeddings.watermark import (
+    WatermarkRead,
+    decode_watermark,
+    min_char_gap,
+    min_gap,
+    min_score,
+    stamp_text,
+)
 from evaluation.image_match import ModelHit
 
 logger = logging.getLogger("embeddings.identify")
@@ -72,13 +80,50 @@ def watermark_payload(read: WatermarkRead, *, accepted: bool, reason: str, targe
         "model": read.model or None,
         "score": round(float(read.score), 4),
         "gap": round(float(read.gap), 4),
+        "char_gap": None if read.char_gap is None else round(float(read.char_gap), 4),
         "runner_up": read.runner_up or None,
         "accepted": accepted,
         "reason": reason,
         "target": target,
         "min_score": min_score(),
         "min_gap": min_gap(),
+        "min_char_gap": min_char_gap(),
     }
+
+
+def _decode(image: Image.Image, codes: list[str]) -> WatermarkRead:
+    return decode_watermark(
+        image, codes, score_cut=min_score(), gap_cut=min_gap(), char_cut=min_char_gap()
+    )
+
+
+def resolve_stamp_identity(
+    read: WatermarkRead, catalog: CatalogIndex, codes: list[str], online: set[str]
+) -> WatermarkRead:
+    """Resolve dot and underscore spellings that share one stamp.
+
+    Spellings map to each other only when they share a model_id. Distinct
+    identities cannot be told apart from the stamp, so the read is rejected.
+    """
+    if not read.accepted:
+        return read
+    text = stamp_text(read.model)
+    spellings = [code for code in codes if stamp_text(code) == text]
+    if len(spellings) < 2:
+        return read
+    ids = {model_id_for(catalog, code) for code in spellings}
+    if None in ids or len(ids) > 1:
+        return replace(read, accepted=False, reason="ambiguous_stamp")
+    if read.model in online:
+        return read
+    for code in spellings:
+        if code in online:
+            return replace(read, model=code)
+    return read
+
+
+def _same_crop(first: Image.Image, second: Image.Image) -> bool:
+    return first.size == second.size and first.convert("RGB").tobytes() == second.convert("RGB").tobytes()
 
 
 def unknown_payload(
@@ -220,8 +265,28 @@ def identify_image(
     shop = select_shop_packshot(image)
     target_image, target_name = watermark_target(image, shop)
     codes = catalog_codes(catalog)
-    read = decode_watermark(target_image, codes, score_cut=min_score(), gap_cut=min_gap())
+    read = _decode(target_image, codes)
     online = online_loader()
+    pink_crop = None
+    pink_box = None
+    if not read.accepted:
+        pink = pink_packshot_crop(image)
+        if pink is not None and not _same_crop(target_image, pink[0]):
+            pink_crop, pink_box = pink
+            pink_read = _decode(pink_crop, codes)
+            logger.info(
+                "watermark pink retry score=%.4f gap=%.4f accepted=%s reason=%s model=%s",
+                pink_read.score,
+                pink_read.gap,
+                pink_read.accepted,
+                pink_read.reason,
+                pink_read.model,
+            )
+            if pink_read.accepted or pink_read.score > read.score:
+                read = pink_read
+                target_name = "pink_hero"
+    if online is not None:
+        read = resolve_stamp_identity(read, catalog, codes, online)
     reason = read.reason
     accepted = False
     if online is None:
@@ -235,9 +300,10 @@ def identify_image(
         reason = "accepted"
     watermark = watermark_payload(read, accepted=accepted, reason=reason, target=target_name)
     logger.info(
-        "watermark score=%.4f gap=%.4f accepted=%s reason=%s model=%s target=%s",
+        "watermark score=%.4f gap=%.4f char_gap=%s accepted=%s reason=%s model=%s target=%s",
         read.score,
         read.gap,
+        None if read.char_gap is None else round(read.char_gap, 4),
         accepted,
         reason,
         read.model,
@@ -245,7 +311,9 @@ def identify_image(
     )
 
     if accepted:
-        if shop.box is not None:
+        if target_name == "pink_hero" and pink_box is not None:
+            crop = pink_box
+        elif shop.box is not None:
             crop = shop.box
         else:
             width, height = image.size
@@ -262,12 +330,17 @@ def identify_image(
     if online is None:
         return unknown_payload(base, watermark=watermark, reason=reason)
 
-    if shop.crop is not None and shop.box is not None:
+    if target_name == "pink_hero" and pink_crop is not None and pink_box is not None:
+        fallback_crop, fallback_box = pink_crop, pink_box
+    else:
+        fallback_crop = shop.crop if shop.crop is not None else pink_crop
+        fallback_box = shop.box if shop.box is not None else pink_box
+    if fallback_crop is not None and fallback_box is not None:
         if frozen_d_available():
-            hits = search_frozen_d(shop.crop, encoder, catalog, top=DEFAULT_TOP)
+            hits = search_frozen_d(fallback_crop, encoder, catalog, top=DEFAULT_TOP)
             ranked = [hit_payload(hit) for hit in hits]
         else:
-            vector = encoder.encode_batch([shop.crop])[0]
+            vector = encoder.encode_batch([fallback_crop])[0]
             ranked = [hit_payload(hit) for hit in catalog.search_models(vector, top=DEFAULT_TOP)]
             watermark = dict(watermark)
             watermark["reason"] = "frozen_d_unavailable"
@@ -277,7 +350,7 @@ def identify_image(
             image=image,
             catalog=catalog,
             candidates=filtered,
-            crop=shop.box,
+            crop=fallback_box,
             watermark=watermark,
             verify_top=verify_top,
         )
