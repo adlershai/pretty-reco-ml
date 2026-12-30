@@ -30,8 +30,35 @@ from embeddings.watermark import (
     stamp_text,
 )
 from evaluation.image_match import ModelHit
+from watermark_v2.config import CYCLE1
+from watermark_v2.detect import decode as decode_v2
+from watermark_v2.detect import make_codebook
 
 logger = logging.getLogger("embeddings.identify")
+_V2_BOOKS: dict[tuple[int, ...], Any] = {}
+
+
+def v2_codebook(catalog: CatalogIndex):
+    """Full-catalog V2 codebook. Model ids outside the 14-bit range are left out, never truncated."""
+    ids = tuple(sorted({int(row.model_id) for row in catalog.rows if row.model_id is not None}))
+    book = _V2_BOOKS.get(ids)
+    if book is None:
+        dropped = [i for i in ids if i > 16383 or i < 0]
+        if dropped:
+            logger.warning("watermark v2 skipped %s model ids outside 0..16383: %s", len(dropped), dropped[:10])
+        book = make_codebook(ids, CYCLE1)
+        _V2_BOOKS.clear()
+        _V2_BOOKS[ids] = book
+    return book
+
+
+def codes_for_id(catalog: CatalogIndex, model_id: int) -> list[str]:
+    codes: list[str] = []
+    for row in catalog.rows:
+        model = str(row.model).strip()
+        if row.model_id is not None and int(row.model_id) == model_id and model and model not in codes:
+            codes.append(model)
+    return codes
 
 DOCUMENT_KINDS = {IMAGE_KIND_ORDER, IMAGE_KIND_DELIVERY, IMAGE_KIND_GARBAGE}
 
@@ -145,7 +172,8 @@ def unknown_payload(
         }
     )
     logger.info(
-        "watermark fallback unknown score=%s gap=%s reason=%s",
+        "watermark fallback unknown version=%s score=%s gap=%s reason=%s",
+        watermark.get("version"),
         watermark.get("score"),
         watermark.get("gap"),
         reason,
@@ -232,7 +260,8 @@ def apply_online_fallback(
         }
     )
     logger.info(
-        "watermark fallback recognition score=%s gap=%s kept=%s reason=%s",
+        "watermark fallback recognition version=%s score=%s gap=%s kept=%s reason=%s",
+        watermark.get("version"),
         watermark.get("score"),
         watermark.get("gap"),
         len(candidates),
@@ -265,8 +294,64 @@ def identify_image(
     shop = select_shop_packshot(image)
     target_image, target_name = watermark_target(image, shop)
     codes = catalog_codes(catalog)
-    read = _decode(target_image, codes)
     online = online_loader()
+
+    # V2 first. A V2 image never falls through to V1.
+    v2 = decode_v2(image, v2_codebook(catalog), CYCLE1)
+    if v2.present:
+        v2_codes = codes_for_id(catalog, v2.model_id) if v2.model_id is not None else []
+        live = [code for code in v2_codes if online is not None and code in online]
+        if online is None:
+            v2_reason = "online_list_unavailable"
+        elif not v2.accepted:
+            v2_reason = v2.reason
+        elif not v2_codes:
+            v2_reason = "unknown_identity"
+        elif not live:
+            v2_reason = "model_offline"
+        else:
+            v2_reason = "accepted"
+        v2_model = live[0] if v2_reason == "accepted" else (v2_codes[0] if v2_codes else None)
+        watermark = {
+            "version": "v2",
+            "model": v2_model,
+            "model_id": v2.model_id,
+            "score": round(float(v2.score), 4),
+            "z": round(float(v2.z), 2),
+            "margin": round(float(v2.margin), 4),
+            "accepted": v2_reason == "accepted",
+            "reason": v2_reason,
+            "target": "full",
+        }
+        logger.info(
+            "watermark version=v2 model=%s model_id=%s z=%.2f score=%.4f accepted=%s reason=%s",
+            v2_model,
+            v2.model_id,
+            v2.z,
+            v2.score,
+            watermark["accepted"],
+            v2_reason,
+        )
+        if v2_reason == "accepted":
+            read = WatermarkRead(v2_model, float(v2.score), 0.0, "", True, "accepted")
+            width, height = image.size
+            return watermark_match_payload(
+                base,
+                image=image,
+                catalog=catalog,
+                read=read,
+                crop=CropBox(0, 0, width, height, "watermark_v2"),
+                watermark=watermark,
+            )
+        if online is None:
+            return unknown_payload(base, watermark=watermark, reason=v2_reason)
+        return _recognition_fallback(
+            base, image=image, catalog=catalog, encoder=encoder, result=result, shop=shop,
+            pink_crop=None, pink_box=None, target_name="", online=online, watermark=watermark,
+            verify_top=verify_top,
+        )
+
+    read = _decode(target_image, codes)
     pink_crop = None
     pink_box = None
     if not read.accepted:
@@ -299,8 +384,10 @@ def identify_image(
         accepted = True
         reason = "accepted"
     watermark = watermark_payload(read, accepted=accepted, reason=reason, target=target_name)
+    watermark["version"] = "v1" if read.accepted or read.score >= min_score() else "none"
     logger.info(
-        "watermark score=%.4f gap=%.4f char_gap=%s accepted=%s reason=%s model=%s target=%s",
+        "watermark version=%s score=%.4f gap=%.4f char_gap=%s accepted=%s reason=%s model=%s target=%s",
+        watermark["version"],
         read.score,
         read.gap,
         None if read.char_gap is None else round(read.char_gap, 4),
@@ -330,6 +417,28 @@ def identify_image(
     if online is None:
         return unknown_payload(base, watermark=watermark, reason=reason)
 
+    return _recognition_fallback(
+        base, image=image, catalog=catalog, encoder=encoder, result=result, shop=shop,
+        pink_crop=pink_crop, pink_box=pink_box, target_name=target_name, online=online,
+        watermark=watermark, verify_top=verify_top,
+    )
+
+
+def _recognition_fallback(
+    base: dict[str, Any],
+    *,
+    image: Image.Image,
+    catalog: CatalogIndex,
+    encoder: VisionEncoder,
+    result,
+    shop,
+    pink_crop,
+    pink_box,
+    target_name: str,
+    online: set[str],
+    watermark: dict[str, Any],
+    verify_top: int | None,
+) -> dict[str, Any]:
     if target_name == "pink_hero" and pink_crop is not None and pink_box is not None:
         fallback_crop, fallback_box = pink_crop, pink_box
     else:
