@@ -7,7 +7,7 @@ from typing import Any, Sequence
 
 import pandas as pd
 
-from inference.ranking import HISTORICAL_EVAL_LIMITATION
+from recommend.ranking import HISTORICAL_EVAL_LIMITATION
 
 RANKING_COLUMNS = (
     "model",

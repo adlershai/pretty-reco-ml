@@ -40,7 +40,7 @@ from embeddings.verifier import (
     verify_top_value,
 )
 from embeddings.vision_encoder import VisionEncoder
-from evaluation.image_match import ModelHit
+from embeddings.image_match import ModelHit
 
 DEFAULT_TOP = 10
 SCORE_TIE = 1e-6

@@ -10,11 +10,11 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader
 
-from training.config import TrainConfig
-from training.dataset import TwoTowerDataset, collate_batch
-from training.feature_encoders import FeatureEncoders
-from training.metrics import format_metrics, ranking_metrics
-from training.two_tower import TwoTowerModel, in_batch_softmax_loss
+from recommend.config import TrainConfig
+from recommend.dataset import TwoTowerDataset, collate_batch
+from recommend.feature_encoders import FeatureEncoders
+from recommend.metrics import format_metrics, ranking_metrics
+from recommend.two_tower import TwoTowerModel, in_batch_softmax_loss
 
 logger = logging.getLogger("pretty-reco-ml.training")
 

@@ -1,9 +1,9 @@
 """Train and compare compact two-tower recommenders.
 
 Usage:
-    python -m training.train --snapshot local/snapshots/<timestamp>
-    python -m training.train --snapshot local/snapshots/<timestamp>/dataset --embedding-dim 128
-    python -m training.train --snapshot local/snapshots/<timestamp> --compare 64,128
+    python -m recommend.train --snapshot local/snapshots/<timestamp>
+    python -m recommend.train --snapshot local/snapshots/<timestamp>/dataset --embedding-dim 128
+    python -m recommend.train --snapshot local/snapshots/<timestamp> --compare 64,128
 """
 
 from __future__ import annotations
@@ -24,18 +24,18 @@ from torch.utils.data import DataLoader
 
 from data.config import DEFAULT_SNAPSHOT_ROOT, LEGACY_SNAPSHOT_ROOT, REPO_ROOT, load_dotenv
 from data.schemas import OBSERVATION_START
-from training.config import (
+from recommend.config import (
     DEFAULT_EMBEDDING_DIMS,
     EXPLORATORY_EMBEDDING_DIM,
     RECALL_MARGIN,
     TrainConfig,
 )
-from training.dataset import TwoTowerDataset, collate_batch, load_catalog, load_split, resolve_snapshot_paths
-from training.feature_encoders import FeatureEncoders, parse_json_map
-from training.artifact import load_artifact, save_artifact
-from training.metrics import format_metrics
-from training.trainer import catalog_eval_rows, encode_catalog, evaluate, select_device, train_model
-from training.two_tower import TwoTowerModel
+from recommend.dataset import TwoTowerDataset, collate_batch, load_catalog, load_split, resolve_snapshot_paths
+from recommend.feature_encoders import FeatureEncoders, parse_json_map
+from recommend.artifact import load_artifact, save_artifact
+from recommend.metrics import format_metrics
+from recommend.trainer import catalog_eval_rows, encode_catalog, evaluate, select_device, train_model
+from recommend.two_tower import TwoTowerModel
 
 logger = logging.getLogger("pretty-reco-ml.training")
 

@@ -13,8 +13,8 @@ from typing import Any, Iterable, Sequence
 import numpy as np
 import torch
 
-from evaluation.image_match import CatalogImage, l2_normalize
-from training.metric_projection import LinearProjection
+from embeddings.image_match import CatalogImage, l2_normalize
+from embeddings.linear_projection import LinearProjection
 
 CONFIGS = {
     "A": {"visual": 1.0, "category": 0.0, "toe": 0.0},

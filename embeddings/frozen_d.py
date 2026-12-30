@@ -10,16 +10,16 @@ from typing import Any
 import numpy as np
 import torch
 
-from data.config import LOCAL_ROOT
+from data.config import REPO_ROOT
 from embeddings.catalog_index import CatalogIndex
 from embeddings.vision_encoder import VisionEncoder
-from evaluation.combined_similarity import CONFIGS, normalize_rows, project_matrix, rank_combined
-from evaluation.image_match import ModelHit
-from training.metric_projection import LinearProjection
+from embeddings.combined_similarity import CONFIGS, normalize_rows, project_matrix, rank_combined
+from embeddings.image_match import ModelHit
+from embeddings.linear_projection import LinearProjection
 
 logger = logging.getLogger("embeddings.frozen_d")
 
-CYCLE1_DIR = LOCAL_ROOT / "outputs" / "recognition_eval" / "projections" / "cycle1"
+CYCLE1_DIR = REPO_ROOT / "artifacts" / "frozen_d_cycle1"
 CHECKPOINT_SHA256 = {
     "sub_category": "231A5B0D2C39336D5B56B0C1D34EA4AE88AE08C538CFC9900E7382F35318EF53",
     "toe_shape": "8956F9E21697320834443F4D41A1DBB657D8DC529FFCD7B8E3B05812715E3F85",

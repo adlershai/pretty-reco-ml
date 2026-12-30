@@ -1,8 +1,8 @@
 """Fit like_score isotonic calibrator from historical purchase pairs.
 
 Usage:
-    python -m inference.fit_like_calibrator --latest
-    python -m inference.fit_like_calibrator --snapshot local/snapshots/<timestamp>
+    python -m recommend.fit_like_calibrator --latest
+    python -m recommend.fit_like_calibrator --snapshot local/snapshots/<timestamp>
 """
 
 from __future__ import annotations
@@ -18,11 +18,11 @@ from torch.utils.data import DataLoader
 
 from data.config import DEFAULT_SNAPSHOT_ROOT, load_dotenv
 from data.dataset_builder import find_latest_snapshot
-from inference.like_score import CALIBRATOR_FILENAME, LikeCalibrator
-from inference.recommender import DEFAULT_ARTIFACT
-from training.artifact import load_artifact
-from training.dataset import TwoTowerDataset, collate_batch, load_catalog, load_split, resolve_snapshot_paths
-from training.trainer import catalog_eval_rows, encode_catalog, select_device
+from recommend.like_score import CALIBRATOR_FILENAME, LikeCalibrator
+from recommend.recommender import DEFAULT_ARTIFACT
+from recommend.artifact import load_artifact
+from recommend.dataset import TwoTowerDataset, collate_batch, load_catalog, load_split, resolve_snapshot_paths
+from recommend.trainer import catalog_eval_rows, encode_catalog, select_device
 
 logger = logging.getLogger("pretty-reco-ml.like-score")
 

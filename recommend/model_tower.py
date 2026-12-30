@@ -6,8 +6,8 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from training.config import MODEL_CATEGORICAL_FIELDS, TrainConfig, categorical_embedding_dim
-from training.feature_encoders import FeatureEncoders
+from recommend.config import MODEL_CATEGORICAL_FIELDS, TrainConfig, categorical_embedding_dim
+from recommend.feature_encoders import FeatureEncoders
 
 
 class ModelTower(nn.Module):

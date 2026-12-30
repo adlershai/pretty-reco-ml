@@ -5,8 +5,7 @@ from __future__ import annotations
 import numpy as np
 import torch
 
-from evaluation.issue28_cycle1 import association_decision
-from evaluation.combined_similarity import (
+from embeddings.combined_similarity import (
     CONFIGS,
     aggregate_combined,
     combine_view_score,
@@ -17,8 +16,8 @@ from evaluation.combined_similarity import (
     rank_combined,
     view_scores,
 )
-from evaluation.image_match import CatalogImage, aggregate_models_max, rank_catalog_images
-from training.metric_projection import LinearProjection
+from embeddings.image_match import CatalogImage, aggregate_models_max, rank_catalog_images
+from embeddings.linear_projection import LinearProjection
 
 
 def _row(model: str, view: str, vector: list[float], model_id: int) -> CatalogImage:
@@ -103,30 +102,6 @@ def test_split_isolation_rejects_holdout_and_indexed_onfeet() -> None:
     assert "gallery contains onfeet" in errors
     assert any("not in validation" in error for error in errors)
     assert any("in holdout" in error for error in errors)
-
-
-def test_exact_filename_wins_when_the_other_spelling_is_a_different_model() -> None:
-    accepted, status = association_decision(
-        "40724.W",
-        2494,
-        {
-            "status": "ambiguous",
-            "model": "40724.W",
-            "model_id": 2494,
-            "matches": [
-                {"model": "40724.W", "model_id": 2494},
-                {"model": "40724_W", "model_id": 1828},
-            ],
-        },
-    )
-    assert accepted
-    assert status == "exact_distinct_alias_spelling"
-    rejected, _ = association_decision(
-        "40724.W",
-        2494,
-        {"status": "alias", "model": "40724_W", "model_id": 1828, "matches": []},
-    )
-    assert not rejected
 
 
 def test_view_scores_use_one_query_against_each_catalog_view() -> None:

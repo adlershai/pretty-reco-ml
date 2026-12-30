@@ -5,10 +5,10 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from inference.csv_models import ANONYMOUS_CUSTOMER_ID
-from inference.customers import encode_customer_vectors
-from inference.models import encode_catalog_models, missing_attributes, model_status_rows
-from inference.ranking import (
+from recommend.csv_models import ANONYMOUS_CUSTOMER_ID
+from recommend.customers import encode_customer_vectors
+from recommend.models import encode_catalog_models, missing_attributes, model_status_rows
+from recommend.ranking import (
     CUSTOMER_TOP_MODELS,
     enrich_customer_ranking,
     overlap_stats,
@@ -16,11 +16,11 @@ from inference.ranking import (
     rank_models_for_customers,
     score_matrix,
 )
-from inference.sanity import check_customer_ranking, check_vectors
+from recommend.sanity import check_customer_ranking, check_vectors
 from tests.two_tower_fixtures import make_model, unit_visual
-from training.config import UNKNOWN_TOKEN
-from training.dataset import CatalogModel
-from training.feature_encoders import categorical_string
+from recommend.config import UNKNOWN_TOKEN
+from recommend.dataset import CatalogModel
+from recommend.feature_encoders import categorical_string
 
 
 def _l2(matrix: np.ndarray) -> np.ndarray:

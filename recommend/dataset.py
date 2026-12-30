@@ -13,8 +13,8 @@ from torch.utils.data import Dataset
 
 from data.dataset_builder import combine_visual_embeddings, parse_embedding
 from data.schemas import DATASET_TEST, DATASET_TRAIN, DATASET_VALIDATION, MODEL_FEATURE_COLUMNS, SNAPSHOT_MODELS
-from training.config import MODEL_CATEGORICAL_FIELDS, TrainConfig
-from training.feature_encoders import FeatureEncoders, parse_json_map
+from recommend.config import MODEL_CATEGORICAL_FIELDS, TrainConfig
+from recommend.feature_encoders import FeatureEncoders, parse_json_map
 
 
 @dataclass(frozen=True)

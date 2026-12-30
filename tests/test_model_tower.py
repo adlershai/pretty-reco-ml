@@ -4,7 +4,7 @@ import numpy as np
 import torch
 
 from tests.two_tower_fixtures import make_model, tiny_batch
-from training.model_tower import categoricals_from_batch
+from recommend.model_tower import categoricals_from_batch
 
 
 def test_model_tower_output_shape_and_norm() -> None:

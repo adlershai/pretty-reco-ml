@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from evaluation.image_match import (
+from embeddings.image_match import (
     CatalogImage,
     ImageHit,
     ModelHit,

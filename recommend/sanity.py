@@ -7,7 +7,7 @@ from typing import Any, Sequence
 
 import numpy as np
 
-from inference.csv_models import ANONYMOUS_CUSTOMER_ID
+from recommend.csv_models import ANONYMOUS_CUSTOMER_ID
 
 
 def check_vectors(vectors: np.ndarray, *, dim: int, name: str, atol: float = 1e-3) -> None:

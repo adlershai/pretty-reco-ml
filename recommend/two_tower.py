@@ -9,10 +9,10 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from training.config import TrainConfig
-from training.customer_tower import CustomerTower
-from training.feature_encoders import FeatureEncoders, parse_json_map
-from training.model_tower import ModelTower, categoricals_from_batch
+from recommend.config import TrainConfig
+from recommend.customer_tower import CustomerTower
+from recommend.feature_encoders import FeatureEncoders, parse_json_map
+from recommend.model_tower import ModelTower, categoricals_from_batch
 
 
 class TwoTowerModel(nn.Module):
@@ -58,7 +58,7 @@ class TwoTowerModel(nn.Module):
         return vector.squeeze(0).detach().cpu().numpy().astype(np.float32)
 
     def encode_customer(self, customer_input: Mapping[str, Any], device: torch.device | None = None) -> np.ndarray:
-        from training.dataset import collate_batch
+        from recommend.dataset import collate_batch
 
         self.eval()
         row = _customer_row_from_input(customer_input, self.encoders, self.config.max_history)

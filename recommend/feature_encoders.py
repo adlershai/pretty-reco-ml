@@ -8,7 +8,7 @@ from typing import Any, Iterable, Mapping, Sequence
 
 import numpy as np
 
-from training.config import (
+from recommend.config import (
     MODEL_CATEGORICAL_FIELDS,
     NUMERIC_FEATURE_NAMES,
     PAD_TOKEN,

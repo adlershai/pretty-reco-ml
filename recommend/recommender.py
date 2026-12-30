@@ -14,17 +14,17 @@ import torch
 from data.config import DEFAULT_SNAPSHOT_ROOT, REPO_ROOT
 from data.dataset_builder import find_latest_snapshot, load_snapshot_frames
 from data.db_client import DbApiClient
-from training.artifact import load_artifact
-from training.dataset import CatalogModel, load_catalog
-from training.trainer import select_device
-from training.two_tower import TwoTowerModel
+from recommend.artifact import load_artifact
+from recommend.dataset import CatalogModel, load_catalog
+from recommend.trainer import select_device
+from recommend.two_tower import TwoTowerModel
 
-from inference.customers import build_current_customers, encode_customer_vectors
-from inference.like_score import LikeCalibrator, load_calibrator
-from inference.models import catalog_from_rows, encode_catalog_models, fetch_model_representation
-from inference.ranking import score_matrix
-from inference.recency import rank_customers_with_recency
-from inference.sanity import check_vectors
+from recommend.customers import build_current_customers, encode_customer_vectors
+from recommend.like_score import LikeCalibrator, load_calibrator
+from recommend.models import catalog_from_rows, encode_catalog_models, fetch_model_representation
+from recommend.ranking import score_matrix
+from recommend.recency import rank_customers_with_recency
+from recommend.sanity import check_vectors
 
 logger = logging.getLogger("pretty-reco-ml.recommender")
 

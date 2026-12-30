@@ -6,9 +6,9 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from training.config import TrainConfig
-from training.feature_encoders import FeatureEncoders
-from training.model_tower import ModelTower, categoricals_from_batch
+from recommend.config import TrainConfig
+from recommend.feature_encoders import FeatureEncoders
+from recommend.model_tower import ModelTower, categoricals_from_batch
 
 
 class CustomerTower(nn.Module):

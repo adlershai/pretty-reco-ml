@@ -8,9 +8,9 @@ from typing import Any
 
 import torch
 
-from training.config import TrainConfig
-from training.feature_encoders import FeatureEncoders
-from training.two_tower import TwoTowerModel
+from recommend.config import TrainConfig
+from recommend.feature_encoders import FeatureEncoders
+from recommend.two_tower import TwoTowerModel
 
 
 def save_artifact(

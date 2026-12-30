@@ -8,7 +8,7 @@ from typing import Any, Sequence
 
 import numpy as np
 
-from inference.csv_models import ANONYMOUS_CUSTOMER_ID
+from recommend.csv_models import ANONYMOUS_CUSTOMER_ID
 
 RECENCY_EXCLUDE_DAYS = 60
 DAYS_1Y = 365

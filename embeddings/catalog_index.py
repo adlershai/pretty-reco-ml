@@ -14,7 +14,7 @@ from data.config import LOCAL_ROOT, load_dotenv
 from data.db_client import DbApiClient
 from data.schemas import MODEL_VIEW
 from embeddings.vision_encoder import EMBEDDING_DIMENSION, SIGLIP_MODEL_ID
-from evaluation.image_match import (
+from embeddings.image_match import (
     CatalogImage,
     ImageHit,
     ModelHit,

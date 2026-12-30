@@ -9,10 +9,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from inference.csv_models import ANONYMOUS_CUSTOMER_ID, read_model_codes
-from inference.customers import build_current_customers
-from inference.sanity import check_history_excludes_new_models
-from training.dataset import CatalogModel
+from recommend.csv_models import ANONYMOUS_CUSTOMER_ID, read_model_codes
+from recommend.customers import build_current_customers
+from recommend.sanity import check_history_excludes_new_models
+from recommend.dataset import CatalogModel
 
 
 def test_read_model_codes_skips_blank_and_header(tmp_path: Path) -> None:

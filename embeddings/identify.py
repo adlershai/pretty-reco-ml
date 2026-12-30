@@ -29,7 +29,7 @@ from embeddings.watermark import (
     min_score,
     stamp_text,
 )
-from evaluation.image_match import ModelHit
+from embeddings.image_match import ModelHit
 from watermark_v2.config import CYCLE1
 from watermark_v2.detect import decode as decode_v2
 from watermark_v2.detect import make_codebook

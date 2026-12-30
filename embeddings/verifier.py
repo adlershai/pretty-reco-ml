@@ -12,7 +12,7 @@ from typing import Any
 from PIL import Image
 
 from embeddings.isolate import CropBox, crop_image
-from evaluation.image_match import catalog_image_url
+from embeddings.image_match import catalog_image_url
 
 DEFAULT_VERIFY_TOP = 10
 VERIFY_TOP_ENV = "MATCH_VERIFY_TOP"

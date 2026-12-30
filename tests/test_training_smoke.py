@@ -3,9 +3,9 @@ from __future__ import annotations
 import torch
 
 from tests.two_tower_fixtures import make_model, tiny_batch
-from training.artifact import load_artifact, save_artifact
-from training.metrics import ranking_metrics
-from training.two_tower import in_batch_softmax_loss
+from recommend.artifact import load_artifact, save_artifact
+from recommend.metrics import ranking_metrics
+from recommend.two_tower import in_batch_softmax_loss
 
 
 def test_one_batch_forward_backward() -> None:

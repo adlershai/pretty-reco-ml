@@ -1,8 +1,8 @@
 """Encode current customers and new models, then rank who to contact.
 
 Usage:
-    python -m inference.run --new-models path/to/load.csv --latest
-    python -m inference.run --new-models path/to/load.csv --snapshot local/snapshots/<timestamp>
+    python -m recommend.run --new-models path/to/load.csv --latest
+    python -m recommend.run --new-models path/to/load.csv --snapshot local/snapshots/<timestamp>
 """
 
 from __future__ import annotations
@@ -16,25 +16,25 @@ from typing import Any
 from data.config import DEFAULT_OUTPUT_ROOT, DEFAULT_SNAPSHOT_ROOT, REPO_ROOT, load_dotenv
 from data.dataset_builder import find_latest_snapshot, load_snapshot_frames
 from data.db_client import DbApiClient
-from training.artifact import load_artifact
-from training.dataset import load_catalog
-from training.trainer import select_device
+from recommend.artifact import load_artifact
+from recommend.dataset import load_catalog
+from recommend.trainer import select_device
 
-from inference.csv_models import read_model_codes
-from inference.customers import build_current_customers, encode_customer_vectors
-from inference.export import (
+from recommend.csv_models import read_model_codes
+from recommend.customers import build_current_customers, encode_customer_vectors
+from recommend.export import (
     MATCH_COLUMNS,
     RANKING_COLUMNS,
     write_csv,
     write_top_customers_markdown,
 )
-from inference.models import (
+from recommend.models import (
     catalog_from_rows,
     encode_catalog_models,
     fetch_model_representation,
     model_status_rows,
 )
-from inference.ranking import (
+from recommend.ranking import (
     CUSTOMER_TOP_MODELS,
     EXPORT_TOP_K,
     enrich_customer_ranking,
@@ -45,7 +45,7 @@ from inference.ranking import (
     score_matrix,
     unique_customers_in_top,
 )
-from inference.sanity import check_customer_ranking, check_history_excludes_new_models, check_vectors
+from recommend.sanity import check_customer_ranking, check_history_excludes_new_models, check_vectors
 
 logger = logging.getLogger("pretty-reco-ml.inference")
 

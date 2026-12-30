@@ -10,7 +10,7 @@ from embeddings.identify import identify_image, online_top10
 from embeddings.shop_crop import pink_packshot_crop, select_shop_packshot
 from embeddings.vision_encoder import EMBEDDING_DIMENSION
 from embeddings.watermark import WatermarkRead, hide_code
-from evaluation.image_match import CatalogImage, ModelHit
+from embeddings.image_match import CatalogImage, ModelHit
 
 
 def _unit(values: list[float], dim: int = EMBEDDING_DIMENSION) -> np.ndarray:

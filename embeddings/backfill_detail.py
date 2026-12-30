@@ -24,7 +24,7 @@ from embeddings.catalog_index import load_models_by_id
 from embeddings.catalog_integrity import write_embedding
 from embeddings.vision_encoder import SIGLIP_MODEL_ID, VisionEncoder
 from embeddings.worker import configure_logging, decode_image, download_image_bytes, sha256_hex
-from evaluation.image_match import CatalogImage, catalog_image_url
+from embeddings.image_match import CatalogImage, catalog_image_url
 
 BATCH = 12
 REPORT_DIR = LOCAL_ROOT / "outputs" / "recognition_eval" / "det_backfill"

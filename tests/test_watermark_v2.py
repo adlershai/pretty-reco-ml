@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from evaluation.issue37_degrade import offset, partial_top, publish, shot
+from tests.watermark_v2_degrade import offset, partial_top, publish, shot
 from watermark_v2.coding import payload_bits, payload_valid
 from watermark_v2.config import CYCLE1
 from watermark_v2.detect import decode, make_codebook

@@ -1,7 +1,7 @@
 """Offline report: raw similarity vs like_score after the 60-day serving cut.
 
 Usage:
-    python -m inference.report_like_score --new-models path/to/load.csv --latest
+    python -m recommend.report_like_score --new-models path/to/load.csv --latest
 """
 
 from __future__ import annotations
@@ -15,9 +15,9 @@ from typing import Any
 import numpy as np
 
 from data.config import DEFAULT_OUTPUT_ROOT, DEFAULT_SNAPSHOT_ROOT, load_dotenv
-from inference.csv_models import read_model_codes
-from inference.ranking import rank_customers_for_model
-from inference.recency import (
+from recommend.csv_models import read_model_codes
+from recommend.ranking import rank_customers_for_model
+from recommend.recency import (
     BUCKET_1Y_3Y,
     BUCKET_181_365,
     BUCKET_3Y_PLUS,
@@ -26,7 +26,7 @@ from inference.recency import (
     recency_distribution,
     rank_customers_with_recency,
 )
-from inference.recommender import DEFAULT_ARTIFACT, DEFAULT_LIMIT, RecommenderService
+from recommend.recommender import DEFAULT_ARTIFACT, DEFAULT_LIMIT, RecommenderService
 
 logger = logging.getLogger("pretty-reco-ml.like-score")
 

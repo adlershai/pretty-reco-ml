@@ -13,7 +13,7 @@ from embeddings.match_image import (
     match_result_to_dict,
 )
 from embeddings.vision_encoder import EMBEDDING_DIMENSION
-from evaluation.image_match import CatalogImage
+from embeddings.image_match import CatalogImage
 
 
 def _unit(values: list[float], dim: int = EMBEDDING_DIMENSION) -> np.ndarray:

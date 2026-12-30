@@ -4,8 +4,8 @@ import numpy as np
 import torch
 
 from tests.two_tower_fixtures import example_model, make_model, tiny_batch
-from training.artifact import load_artifact, save_artifact
-from training.two_tower import in_batch_softmax_loss
+from recommend.artifact import load_artifact, save_artifact
+from recommend.two_tower import in_batch_softmax_loss
 
 
 def test_towers_share_configured_dimension() -> None:

@@ -19,12 +19,12 @@ from data.dataset_builder import (
     observed_tenure_days,
     prepare_purchases,
 )
-from training.config import TrainConfig
-from training.dataset import CatalogModel, collate_batch
-from training.feature_encoders import FeatureEncoders
-from training.two_tower import TwoTowerModel
+from recommend.config import TrainConfig
+from recommend.dataset import CatalogModel, collate_batch
+from recommend.feature_encoders import FeatureEncoders
+from recommend.two_tower import TwoTowerModel
 
-from inference.csv_models import ANONYMOUS_CUSTOMER_ID
+from recommend.csv_models import ANONYMOUS_CUSTOMER_ID
 
 EXCLUDE_NO_PURCHASES = "no_purchases"
 EXCLUDE_ANONYMOUS = "anonymous"

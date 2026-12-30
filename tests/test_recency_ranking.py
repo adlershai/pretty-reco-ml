@@ -6,9 +6,9 @@ from datetime import date, timedelta
 
 import numpy as np
 
-from inference.csv_models import ANONYMOUS_CUSTOMER_ID
-from inference.ranking import rank_customers_for_model
-from inference.recency import (
+from recommend.csv_models import ANONYMOUS_CUSTOMER_ID
+from recommend.ranking import rank_customers_for_model
+from recommend.recency import (
     days_since_last_purchase,
     is_excluded_recent,
     rank_customers_with_recency,

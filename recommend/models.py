@@ -10,10 +10,10 @@ import torch
 from data.dataset_builder import combine_visual_embeddings, parse_embedding
 from data.db_client import DbApiClient
 from data.schemas import MODEL_FEATURE_COLUMNS, VISUAL_EMBEDDING_COLUMNS
-from training.config import TrainConfig, UNKNOWN_TOKEN
-from training.dataset import CatalogModel, collate_batch
-from training.feature_encoders import FeatureEncoders, categorical_string
-from training.two_tower import TwoTowerModel
+from recommend.config import TrainConfig, UNKNOWN_TOKEN
+from recommend.dataset import CatalogModel, collate_batch
+from recommend.feature_encoders import FeatureEncoders, categorical_string
+from recommend.two_tower import TwoTowerModel
 
 REQUIRED_MODEL_FIELDS = MODEL_FEATURE_COLUMNS
 MODEL_REPRESENTATION_PROC = "get_reco_model_representation"
