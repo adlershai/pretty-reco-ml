@@ -21,7 +21,7 @@ from data.db_client import DbApiClient
 from embeddings.catalog_index import load_catalog_rows
 from embeddings.vision_encoder import SIGLIP_MODEL_ID, VisionEncoder
 from embeddings.worker import configure_logging, decode_image, download_image_bytes, sha256_hex
-from evaluation.image_match import CatalogImage, catalog_image_url
+from embeddings.image_match import CatalogImage, catalog_image_url
 
 logger = logging.getLogger("embeddings.catalog_integrity")
 

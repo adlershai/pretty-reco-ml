@@ -8,10 +8,10 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from inference.csv_models import ANONYMOUS_CUSTOMER_ID
-from inference.like_score import LikeCalibrator, load_calibrator
-from inference.recency import rank_customers_with_recency
-from inference.recommender import DEFAULT_ARTIFACT
+from recommend.csv_models import ANONYMOUS_CUSTOMER_ID
+from recommend.like_score import LikeCalibrator, load_calibrator
+from recommend.recency import rank_customers_with_recency
+from recommend.recommender import DEFAULT_ARTIFACT
 
 
 TODAY = date(2026, 8, 31)

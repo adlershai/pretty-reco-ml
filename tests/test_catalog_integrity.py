@@ -6,7 +6,7 @@ import numpy as np
 
 from embeddings.catalog_integrity import audit_row
 from embeddings.vision_encoder import EMBEDDING_DIMENSION
-from evaluation.image_match import CatalogImage
+from embeddings.image_match import CatalogImage
 
 
 def _row(image_hash: str) -> CatalogImage:

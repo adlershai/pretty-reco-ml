@@ -63,7 +63,7 @@ from embeddings.worker import DEFAULT_BATCH_SIZE, run
 from embeddings.catalog_index import CatalogIndex, load_catalog_index
 from embeddings.catalog_refresh import CatalogRefreshService
 from embeddings.match_image import DEFAULT_TOP, decide_match, run_match
-from inference.recommender import (
+from recommend.recommender import (
     MODEL_VERSION,
     ModelNotEncodableError,
     ModelNotFoundError,

@@ -13,7 +13,7 @@ import app as app_module
 from embeddings.catalog_index import CatalogIndex
 from embeddings.catalog_refresh import CatalogRefreshService, validate_catalog
 from embeddings.vision_encoder import EMBEDDING_DIMENSION
-from evaluation.image_match import CatalogImage
+from embeddings.image_match import CatalogImage
 
 
 def _vector(seed: float) -> np.ndarray:

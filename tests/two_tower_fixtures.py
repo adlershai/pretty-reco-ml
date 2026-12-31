@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import numpy as np
 
-from training.config import MODEL_CATEGORICAL_FIELDS, TrainConfig
-from training.dataset import collate_batch
-from training.feature_encoders import FeatureEncoders
-from training.two_tower import TwoTowerModel
+from recommend.config import MODEL_CATEGORICAL_FIELDS, TrainConfig
+from recommend.dataset import collate_batch
+from recommend.feature_encoders import FeatureEncoders
+from recommend.two_tower import TwoTowerModel
 
 VISUAL_DIM = 8
 

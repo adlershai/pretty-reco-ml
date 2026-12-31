@@ -10,7 +10,7 @@ from embeddings.identify import identify_image, online_top10
 from embeddings.shop_crop import pink_packshot_crop, select_shop_packshot
 from embeddings.vision_encoder import EMBEDDING_DIMENSION
 from embeddings.watermark import WatermarkRead, hide_code
-from evaluation.image_match import CatalogImage, ModelHit
+from embeddings.image_match import CatalogImage, ModelHit
 
 
 def _unit(values: list[float], dim: int = EMBEDDING_DIMENSION) -> np.ndarray:
@@ -189,6 +189,72 @@ def test_fallback_keeps_the_shop_crop_when_pink_is_not_selected(monkeypatch) -> 
     assert payload["watermark"]["target"] == f"shop_{shop.selected}"
     assert payload["preprocessing"]["crop"] == shop.box.as_list()
     assert seen[0].tobytes() == shop.crop.tobytes()
+
+
+def test_v2_packshot_matches_before_v1() -> None:
+    from watermark_v2.embed import embed
+
+    image = embed(Image.new("RGB", (1024, 1024), (233, 224, 225)), 1)
+    payload = identify_image(image, FakeEncoder(), _catalog(), online_loader=lambda: {"40724_001"})
+    assert payload["status"] == "match"
+    assert payload["match"]["model"] == "40724_001"
+    assert payload["watermark"]["version"] == "v2"
+    assert payload["watermark"]["accepted"] is True
+
+
+def test_failed_v2_read_skips_v1(monkeypatch) -> None:
+    from watermark_v2.detect import V2Read
+
+    monkeypatch.setattr(
+        "embeddings.identify.decode_v2",
+        lambda *_args, **_kwargs: V2Read(None, False, "below_threshold", z=5.6, present=True),
+    )
+    called = []
+    monkeypatch.setattr("embeddings.identify._decode", lambda *_args: called.append(1))
+    image = hide_code(Image.new("RGB", (1024, 1024), (233, 224, 225)), "40724_001")
+    payload = identify_image(image, FakeEncoder(), _catalog(), online_loader=lambda: {"40724_001"})
+    assert called == []
+    assert payload["watermark"]["version"] == "v2"
+    assert payload["watermark"]["accepted"] is False
+    assert payload["status"] != "match"
+
+
+def test_offline_v2_falls_back_without_trying_v1() -> None:
+    from watermark_v2.embed import embed
+
+    image = embed(Image.new("RGB", (1024, 1024), (233, 224, 225)), 1)
+    payload = identify_image(image, FakeEncoder(), _catalog(), online_loader=lambda: {"49438_006"})
+    assert payload["watermark"]["version"] == "v2"
+    assert payload["watermark"]["accepted"] is False
+    assert payload["watermark"]["reason"] == "model_offline"
+    assert payload["status"] != "match"
+
+
+def test_disagreeing_v2_copies_do_not_commit(monkeypatch) -> None:
+    from watermark_v2.detect import V2Read
+
+    monkeypatch.setattr(
+        "embeddings.identify.decode_v2",
+        lambda *_args, **_kwargs: V2Read(None, False, "copies_disagree", z=7.0, present=True),
+    )
+    called = []
+    monkeypatch.setattr("embeddings.identify._decode", lambda *_args: called.append(1))
+    payload = identify_image(
+        Image.new("RGB", (1024, 1024), (233, 224, 225)),
+        FakeEncoder(),
+        _catalog(),
+        online_loader=lambda: {"40724_001"},
+    )
+    assert called == []
+    assert payload["match"] is None
+    assert payload["watermark"]["reason"] == "copies_disagree"
+
+
+def test_v1_packshot_still_matches_when_v2_is_absent() -> None:
+    image = hide_code(Image.new("RGB", (1024, 1024), (233, 224, 225)), "40724_001")
+    payload = identify_image(image, FakeEncoder(), _catalog(), online_loader=lambda: {"40724_001"})
+    assert payload["status"] == "match"
+    assert payload["watermark"]["version"] == "v1"
 
 
 def test_offline_watermark_falls_back_and_filters_top10(monkeypatch) -> None:

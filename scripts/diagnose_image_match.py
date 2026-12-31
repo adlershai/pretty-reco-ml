@@ -31,7 +31,7 @@ from embeddings.catalog_index import load_catalog_rows
 from embeddings.query_image import run_query
 from embeddings.vision_encoder import SIGLIP_MODEL_ID, VisionEncoder
 from embeddings.worker import decode_image, download_image_bytes, sha256_hex
-from evaluation.image_match import (
+from embeddings.image_match import (
     IMAGE_TYPES,
     CatalogImage,
     ImageHit,

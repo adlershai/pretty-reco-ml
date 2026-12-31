@@ -1,6 +1,6 @@
 """fetch_model_representation uses type=proc, not raw SQL."""
 
-from inference.models import MODEL_REPRESENTATION_PROC, fetch_model_representation
+from recommend.models import MODEL_REPRESENTATION_PROC, fetch_model_representation
 
 
 class FakeClient:

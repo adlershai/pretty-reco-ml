@@ -9,7 +9,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 import app as app_module
-from inference.recommender import (
+from recommend.recommender import (
     DEFAULT_LIMIT,
     MAX_LIMIT,
     MODEL_VERSION,
@@ -17,8 +17,8 @@ from inference.recommender import (
     ModelNotFoundError,
     normalize_limit,
 )
-from inference.ranking import rank_customers_for_model
-from inference.sanity import check_vectors
+from recommend.ranking import rank_customers_for_model
+from recommend.sanity import check_vectors
 from embeddings.text_similarity import DEFAULT_TEXT_MODEL
 
 

@@ -100,6 +100,10 @@ class ImageMatchPreprocessing(BaseModel):
 
 
 class WatermarkRead(BaseModel):
+    version: str = "v1"
+    model_id: int | None = None
+    z: float | None = None
+    margin: float | None = None
     model: str | None = None
     score: float | None = None
     gap: float | None = None
