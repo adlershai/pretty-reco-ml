@@ -38,9 +38,21 @@ MySQL
 - vision encoding
 - embedding generation
 - training-data loading through the DB API (no direct MySQL)
-- later model training
-- later evaluation
-- later inference
+- customer recommendation
+- packshot watermark stamp and decode
+
+## Folder layout
+
+```text
+app.py                 HTTP service
+embeddings/            image identification, catalog, frozen D
+watermark_v2/          V2 packshot watermark
+recommend/             customer ranking and the two-tower model
+data/                  DB API client and training-data loading
+artifacts/             shipped weights, including frozen D
+tests/                 service tests
+local/                 gitignored research, caches, snapshots, and outputs
+```
 
 ## Local setup
 
@@ -125,30 +137,30 @@ Do not publish port 8000. On **adler**, Nginx should proxy `https://ai.adler-bac
 Set `RECO_API_KEY` in the environment (see `.env.example`). Never commit the key. Pretty memory reads `PRETTY_MEMORY_SNAPSHOT_DIR/current.json` (default `/home/ubuntu/pretty-memory`). Missing snapshot on a cold start → 503 `snapshot_not_loaded`. A failed 04:00 reload keeps the previous live index. CRM `review_status` values are `unreviewed`, `draft`, and `approved`; approved ranks above unreviewed. Retrieval eval is separate from pytest. It uses the same production `TextEncoder` (`intfloat/multilingual-e5-small`) and `PrettyMemoryIndex` path as `/memory/recognize` and `/memory/similar`:
 
 ```bash
-python -m evaluation.pretty_memory_eval
+python local/research/pretty_memory_eval.py
 ```
 
-It reports `hit@1`, `hit@3`, `recall@5`, and queries per mode (`recognition` vs `case`) from `evaluation/pretty_memory_fixture.json`. First run downloads the embedding weights. The result is a baseline of real retrieval, not a guaranteed-pass test.
+It reports `hit@1`, `hit@3`, `recall@5`, and queries per mode (`recognition` vs `case`) from `local/research/pretty_memory_fixture.json`. First run downloads the embedding weights. The result is a baseline of real retrieval, not a guaranteed-pass test.
 
 Catalog visual matching uses per-view 768-d SigLIP vectors (`main` / `pers` / `side` / `det` stay separate; model score is the best view). A model without a detail photo is valid. On-feet and inspiration photos stay out of the index. The verifier still compares main, perspective, and side only. Tall screenshots are cropped to pale product panels before encoding. Audit/refresh stale CDN hashes:
 
 ```bash
 python -m embeddings.catalog_integrity --audit --models 52160_001,52792_006
 python -m embeddings.catalog_integrity --refresh-stale --models 52160_001
-python -m evaluation.refresh_training_manifest
-python -m evaluation.match_benchmark
-python -m evaluation.verifier_eval
-python -m evaluation.pretty_memory_eval
+python local/research/refresh_training_manifest.py
+python local/research/match_benchmark.py
+python local/research/verifier_eval.py
+python local/research/pretty_memory_eval.py
 ```
 
-`python -m evaluation.refresh_training_manifest` is the first step of a recognition training cycle. It rebuilds the model-level manifest from the current catalog, existing SigLIP rows, and the pinned 264 holdout ids. New eligible models join the training pool. The command writes a versioned manifest and a coverage report under `local/outputs/recognition_eval/manifests/`, and it does not encode images or rebuild the recognition index.
+`python local/research/refresh_training_manifest.py` is the first step of a recognition training cycle. It rebuilds the model-level manifest from the current catalog, existing SigLIP rows, and the pinned 264 holdout ids. New eligible models join the training pool. The command writes a versioned manifest and a coverage report under `local/outputs/recognition_eval/manifests/`, and it does not encode images or rebuild the recognition index.
 
 The evaluation dataset and frozen SigLIP baseline use that manifest. Validation ids are persisted in `data/metric_validation_ids.json` and are taken only from the training pool. Shop screenshots are exact SKU matches on prettyballerinas.co.il. Held-out packshots are structural diagnostics and are not counted as identity hits.
 
 ```bash
-python -m evaluation.build_recognition_dataset
-python -m evaluation.product_screenshots
-python -m evaluation.siglip_baseline
+python local/research/build_recognition_dataset.py
+python local/research/product_screenshots.py
+python local/research/siglip_baseline.py
 ```
 
 `product_screenshots` needs Playwright and Chromium in the evaluation environment (`pip install playwright` and `playwright install chromium`). That package is not part of the production service install.
@@ -156,7 +168,7 @@ python -m evaluation.siglip_baseline
 The Winter 2026 packshot diagnostic searches only the stored embeddings of the models in that folder. It does not change the production index:
 
 ```bash
-python -m evaluation.w26_packshot_diagnostic --images local/outputs/w26_packshots/files
+python local/research/w26_packshot_diagnostic.py --images local/outputs/w26_packshots/files
 ```
 
 ```bash
@@ -215,6 +227,16 @@ Expected: three embeddings for `40724_001` (`main`, `pers`, `side`), exit code 0
 
 If a view is missing on the CDN (CloudFront often returns HTTP 403 for absent objects), that view is recorded as `IMAGE_NOT_FOUND` and other views still succeed.
 
+## Packshot watermark
+
+New 1024 packshots are stamped with the V2 model id before WebP conversion. Existing V1 collections are not restamped. The stamp reads model ids from `get_reco_model_codes`, not from the embedding catalog. Filename codes match the DB model code exactly, except the listed legacy spellings such as `35663_I` → `35663.I` and `40724_R` → `40724.R`. An unresolved filename is skipped and reported.
+
+```bash
+python -m watermark_v2.stamp_packshots --dir PATH
+```
+
+`POST /match/image` checks V2 first. A V2 image never falls through to V1. If V2 is absent, the V1 reader runs. A failed watermark read falls back to image recognition.
+
 Tests (downloads `40724_001` at runtime; the image is not committed):
 
 ```bash
@@ -252,7 +274,7 @@ ML purchase history starts on **2019-01-01**. Pre-2019 rows are dropped before s
 
 ```bash
 python -m data.dataset_builder --snapshot local/snapshots/<timestamp> --output-dirname dataset_2019 --train-end 2026-04-27T21:00:00+00:00 --validation-end 2026-06-26T21:00:00+00:00
-python -m training.train --snapshot local/snapshots/<timestamp>/dataset_2019 --embedding-dim 64 --artifact-dir artifacts/the_pretty_model_2019_v1
+python -m recommend.train --snapshot local/snapshots/<timestamp>/dataset_2019 --embedding-dim 64 --artifact-dir artifacts/the_pretty_model_2019_v1
 ```
 
 Each training row is a positive pair: customer history **before** time T plus the model purchased at T. The first purchase per customer is kept in the raw snapshot for later cold-start use, but it is not a sequential training example. Missing target models and models without a usable visual vector are counted and excluded.
@@ -266,9 +288,9 @@ This step does not train a model.
 Train the compact two-tower recommender from a prepared dataset (no MySQL):
 
 ```bash
-python -m training.train --latest
-python -m training.train --snapshot local/snapshots/<timestamp> --compare 64,128
-python -m training.train --snapshot local/snapshots/<timestamp>/dataset --embedding-dim 128
+python -m recommend.train --latest
+python -m recommend.train --snapshot local/snapshots/<timestamp> --compare 64,128
+python -m recommend.train --snapshot local/snapshots/<timestamp>/dataset --embedding-dim 128
 ```
 
 Default comparison is 64D vs 128D. 256D is optional (`--include-256`). The selected artifact is written to `artifacts/the_pretty_model_v1/`. Training dumps stay gitignored; the promoted v1 weights are committed so Adler can serve ranking once the CRM API exists.
@@ -282,8 +304,8 @@ After a customer purchase, re-run the Customer Tower only. After a new shoe is a
 Score current customers against cold-start new shoes with the frozen `the_pretty_model_v1` artifact. This does **not** retrain.
 
 ```bash
-python -m inference.run --new-models path/to/load.csv --latest
-python -m inference.run --new-models path/to/load.csv --snapshot local/snapshots/<timestamp>
+python -m recommend.run --new-models path/to/load.csv --latest
+python -m recommend.run --new-models path/to/load.csv --snapshot local/snapshots/<timestamp>
 ```
 
 `--new-models` is a headerless CSV; column A is the model code. New catalog rows (visual + categoricals) are loaded through the DB API (`type=proc` `get_reco_model_representation`). Customer history comes from the latest snapshot. New model codes are not inserted into history.
@@ -303,8 +325,8 @@ Historical shoe→customer Recall@K is **not** computed here: it would re-encode
 The ranking HTTP contract is `GET /recommend/customers/{model}`. The model returns `like_score` (0–1 taste affinity from an isotonic map of raw cosine). Recency does not change `like_score`. Customers who purchased in the last 60 days are dropped as a serving rule, then the rest are sorted by `like_score`. Default `limit` is 100 (max 200). Year filters live in CRM.
 
 ```bash
-python -m inference.fit_like_calibrator --latest
-python -m inference.report_like_score --new-models path/to/load.csv --latest
+python -m recommend.fit_like_calibrator --latest
+python -m recommend.report_like_score --new-models path/to/load.csv --latest
 ```
 
 This writes `local/outputs/like_score_report.md`. Snapshots, ranking dumps, and caches stay under gitignored `local/`. Weaviate, store UI, and automatic outreach remain out of scope.
@@ -342,7 +364,7 @@ Upsert rules:
 The index file is `ANALYST_MEMORY_INDEX_DIR/index.sqlite` (default `/home/ubuntu/analyst-memory`). A process restart loads that file. One process shares a single index instance and its lock. Reconcile stages rows first; search keeps the previous namespace until `commit`, which replaces the namespace in one transaction. `expected_count` must match the staged rows, so a partial upload cannot commit. A staged version older than the live version, or the same version with different text, status, or dates, rejects the commit and leaves the searchable namespace unchanged. A live memory that was added or changed after the session began, and is missing from the staged set, also rejects the commit. Rows that still match the snapshot taken at `begin` can be removed. Abort discards the stage. A normal upsert is not a rebuild.
 
 ```bash
-python -m evaluation.analyst_memory_eval
+python local/research/analyst_memory_eval.py
 ```
 
 That report lists neighbor memories for a small reviewed set (paraphrase, opposing evidence, same company on another development). It is a retrieval readout, not a match decision.
